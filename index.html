@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="44">
+<meta name="app-version" content="45">
 <title>Irregular Verbs</title>
 <meta name="author" content="Adela Moreno Vega y Carlos Moreno Otto">
 <meta name="copyright" content="© 2026 Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados.">
@@ -569,6 +569,34 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:34px}
   .ver{padding:4px 8px;font-size:11.5px}
 }
 @media (max-width:345px){#ver{display:none}}
+
+/* v45: portada más corta */
+.resume{margin:0 0 6px}
+.resbtn{width:100%;display:flex;align-items:center;gap:14px;border:0;border-radius:22px;min-height:76px;padding:12px 18px;background:var(--btn);color:#fff;text-align:left;box-shadow:0 4px 0 var(--btn-d);transition:transform .1s,box-shadow .1s}
+.resbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btn-d)}
+.rplay{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px}
+.rtxt{display:flex;flex-direction:column;min-width:0}
+.rtxt b{font-size:20px;font-weight:900;line-height:1.15}
+.rtxt small{font-size:14px;font-weight:700;opacity:.92;line-height:1.3;overflow-wrap:anywhere}
+.progbtn{width:100%;display:flex;align-items:center;gap:10px;margin-top:18px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;min-height:52px;padding:0 16px;font-weight:800;font-size:15px;text-align:left;box-shadow:0 3px 0 var(--line)}
+.progbtn .pch{margin-left:auto;font-size:22px;color:var(--soft)}
+.gcard .n .gbar{display:block;height:6px;border-radius:99px;background:var(--line);margin:5px auto 0;width:70%;overflow:hidden}
+.gcard .n .gbar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+#p-progreso.panel{background:none;box-shadow:none;padding:0}
+.showmore{display:block;margin:10px auto 0;border:0;background:var(--paper);color:var(--ink);font-weight:900;font-size:14.5px;border-radius:999px;min-height:44px;padding:0 18px;box-shadow:0 2px 0 var(--line)}
+.glist .gitem.more{display:none}
+.glist.open .gitem.more{display:flex}
+@media (max-width:720px){
+  .gcard:not([data-g=all]) small:not(.n){display:none}
+  .gcard{position:relative}
+  .gcard.on::after,.gcard[data-g=all].on::after{content:"✓";position:absolute;top:-7px;right:-5px;margin:0;padding:1px 8px;font-size:13px;box-shadow:0 0 0 3px var(--bg)}
+  .gcard[data-g=all] small:not(.n){display:block}
+  .modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mode{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:4px;padding:10px 4px;min-height:92px;align-content:center}
+  .mode .e{grid-row:auto}
+  .mode .t{font-size:14.5px}
+  .mode small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style>
@@ -773,7 +801,6 @@ const IK = (function(){
     <button class="logo" id="home" aria-label="Ir al inicio"><span class="chips" aria-hidden="true"><i style="background:var(--inf)"></i><i style="background:var(--past)"></i><i style="background:var(--part)"></i></span>Irregular Verbs</button>
     <div class="topr">
       <span class="offline hidden" id="offline">Sin conexión</span>
-      <span class="ver" id="ver"></span>
       <button class="iconbtn" id="achBtn" aria-label="Logros">🏆<b id="achN"></b></button>
       <button class="iconbtn" id="setBtn" aria-label="Ajustes">⚙️</button>
     </div>
@@ -781,13 +808,25 @@ const IK = (function(){
 
   <!-- INICIO -->
   <main id="v-home">
+    <div class="resume">
+      <button class="resbtn" id="resBtn" type="button"><span class="rplay" aria-hidden="true">▶</span><span class="rtxt"><b id="resT">Empezar</b><small id="resS"></small></span></button>
+    </div>
+    <div class="step">¿Qué verbos quieres practicar?</div>
+    <div class="groups" id="grpSeg" role="group" aria-label="Grupo de verbos">
+      <button data-g="all" class="gcard on" aria-pressed="true"><span class="blocks" aria-hidden="true"><i class="x">?</i><i class="x">?</i><i class="x">?</i></span><b>Todos</b><small>Los verbos mezclados</small><span class="w" lang="en">write · wrote · written</span><small class="n" id="gn-all"></small></button>
+      <button data-g="AAA" class="gcard" aria-pressed="false"><span class="blocks" aria-hidden="true"><i class="a">A</i><i class="a">A</i><i class="a">A</i></span><b>No cambian</b><small>Las tres formas son iguales</small><span class="w" lang="en">cut · cut · cut</span><small class="n" id="gn-AAA"></small></button>
+      <button data-g="ABB" class="gcard" aria-pressed="false"><span class="blocks" aria-hidden="true"><i class="a">A</i><i class="b">B</i><i class="b">B</i></span><b>Pasado = participio</b><small>Pasado y participio iguales</small><span class="w" lang="en">bring · brought · brought</span><small class="n" id="gn-ABB"></small></button>
+      <button data-g="ABA" class="gcard" aria-pressed="false"><span class="blocks" aria-hidden="true"><i class="a">A</i><i class="b">B</i><i class="a">A</i></span><b>Participio = infinitivo</b><small>El participio vuelve al infinitivo</small><span class="w" lang="en">come · came · come</span><small class="n" id="gn-ABA"></small></button>
+      <button data-g="ABC" class="gcard" aria-pressed="false"><span class="blocks" aria-hidden="true"><i class="a">A</i><i class="b">B</i><i class="c">C</i></span><b>Las tres distintas</b><small>Tres formas diferentes</small><span class="w" lang="en">sing · sang · sung</span><small class="n" id="gn-ABC"></small></button>
+    </div>
+
     <div class="tabs" id="homeTabs" role="tablist" aria-label="Qué quieres hacer">
       <span class="pill" aria-hidden="true"></span>
       <button role="tab" id="tabLearn" data-t="aprender" aria-controls="learnBox"><span aria-hidden="true">📚</span> Aprender</button>
       <button role="tab" id="tabPlay" data-t="jugar" aria-controls="playBox"><span aria-hidden="true">🎮</span> Jugar</button>
     </div>
     <div id="learnBox" role="tabpanel" aria-labelledby="tabLearn">
-    <div class="step" style="margin-top:4px">¿Cómo quieres practicar?</div>
+    <div class="step" style="margin-top:4px">¿Cómo quieres practicarlos?</div>
     <nav class="modes" id="nav" aria-label="Modos">
       <button class="mode" data-v="estudiar"><span class="e" aria-hidden="true">📖</span><span class="t">Estudiar</span><small>La tabla con frases y audio</small></button>
       <button class="mode" data-v="tarjetas"><span class="e" aria-hidden="true">🃏</span><span class="t">Tarjetas</span><small>Gira y comprueba si te lo sabes</small></button>
@@ -801,42 +840,7 @@ const IK = (function(){
       <div class="step" style="margin-top:4px">¿A qué quieres jugar?</div>
       <div id="playInner"></div>
     </div>
-    <div class="step" style="margin-top:22px">¿Qué verbos quieres practicar?</div>
-    <div class="groups" id="grpSeg" role="group" aria-label="Grupo de verbos">
-      <button data-g="all" class="gcard on" aria-pressed="true"><span class="blocks" aria-hidden="true"><i class="x">?</i><i class="x">?</i><i class="x">?</i></span><b>Todos</b><small>Los verbos mezclados</small><span class="w" lang="en">write · wrote · written</span><small class="n" id="gn-all"></small></button>
-      <button data-g="AAA" class="gcard" aria-pressed="false"><span class="blocks" aria-hidden="true"><i class="a">A</i><i class="a">A</i><i class="a">A</i></span><b>No cambian</b><small>Las tres formas son iguales</small><span class="w" lang="en">cut · cut · cut</span><small class="n" id="gn-AAA"></small></button>
-      <button data-g="ABB" class="gcard" aria-pressed="false"><span class="blocks" aria-hidden="true"><i class="a">A</i><i class="b">B</i><i class="b">B</i></span><b>Pasado = participio</b><small>Pasado y participio iguales</small><span class="w" lang="en">bring · brought · brought</span><small class="n" id="gn-ABB"></small></button>
-      <button data-g="ABA" class="gcard" aria-pressed="false"><span class="blocks" aria-hidden="true"><i class="a">A</i><i class="b">B</i><i class="a">A</i></span><b>Participio = infinitivo</b><small>El participio vuelve al infinitivo</small><span class="w" lang="en">come · came · come</span><small class="n" id="gn-ABA"></small></button>
-      <button data-g="ABC" class="gcard" aria-pressed="false"><span class="blocks" aria-hidden="true"><i class="a">A</i><i class="b">B</i><i class="c">C</i></span><b>Las tres distintas</b><small>Tres formas diferentes</small><span class="w" lang="en">sing · sang · sung</span><small class="n" id="gn-ABC"></small></button>
-    </div>
-
-
-    <div class="step">Tus 88 verbos</div>
-    <section class="hero">
-      <div>
-        <h1 id="hello">¡Hola, Adela!</h1>
-        <p class="sub">Cada verbo tiene tres formas, cada una con su color. Cuando domines un verbo, se pondrá verde en tu muro.</p>
-        <div class="train" id="train" lang="en"></div>
-        <div class="nums">
-          <div><b id="sMaster">0</b>dominados</div>
-          <div><b id="sStreak">0</b>racha</div>
-          <div class="nb"><b id="sBest">0</b>mejor racha</div>
-          <div><b id="sReview">0</b>por repasar</div>
-        </div>
-      </div>
-      <div class="wallbox">
-        <div class="wall short" id="wall" lang="en" aria-label="Tus 88 verbos. Toca uno para verlo."></div>
-        <button class="wmore" id="wmore">Ver los 88 verbos ▾</button>
-        <div class="tinfo hidden" id="tinfo"></div>
-        <div class="legend" id="legend">
-          <span><i style="background:rgba(255,255,255,.3)"></i>sin practicar</span>
-          <span><i style="background:var(--bad)"></i>✗ fallado</span>
-          <span><i style="background:var(--p2)"></i>practicando</span>
-          <span><i style="background:var(--p3)"></i>casi</span>
-          <span><i style="background:var(--ok)"></i>✓ dominado</span>
-        </div>
-      </div>
-    </section>
+    <button class="progbtn" id="progBtn" type="button"><span aria-hidden="true">📊</span><span id="progT">Mi progreso</span><span aria-hidden="true" class="pch">›</span></button>
   </main>
 
   <!-- PANTALLA DE EJERCICIO -->
@@ -901,6 +905,33 @@ const IK = (function(){
     </section>
 
     <section id="p-game" class="panel hidden"></section>
+    <section id="p-progreso" class="panel flat hidden">
+    <section class="hero">
+      <div>
+        <h1 id="hello">¡Hola, Adela!</h1>
+        <p class="sub">Cada verbo tiene tres formas, cada una con su color. Cuando domines un verbo, se pondrá verde en tu muro.</p>
+        <div class="train" id="train" lang="en"></div>
+        <div class="nums">
+          <div><b id="sMaster">0</b>dominados</div>
+          <div><b id="sStreak">0</b>racha</div>
+          <div class="nb"><b id="sBest">0</b>mejor racha</div>
+          <div><b id="sReview">0</b>por repasar</div>
+        </div>
+      </div>
+      <div class="wallbox">
+        <div class="wall short" id="wall" lang="en" aria-label="Tus 88 verbos. Toca uno para verlo."></div>
+        <button class="wmore" id="wmore">Ver los 88 verbos ▾</button>
+        <div class="tinfo hidden" id="tinfo"></div>
+        <div class="legend" id="legend">
+          <span><i style="background:rgba(255,255,255,.3)"></i>sin practicar</span>
+          <span><i style="background:var(--bad)"></i>✗ fallado</span>
+          <span><i style="background:var(--p2)"></i>practicando</span>
+          <span><i style="background:var(--p3)"></i>casi</span>
+          <span><i style="background:var(--ok)"></i>✓ dominado</span>
+        </div>
+      </div>
+    </section>
+    </section>
     <section id="p-logros" class="panel hidden"></section>
     <section id="p-ajustes" class="panel hidden"></section>
   </main>
@@ -909,7 +940,7 @@ const IK = (function(){
 </div>
 
 <script>
-const APP_VERSION=Number(document.querySelector('meta[name="app-version"]').content), APP_DATE="23/11/2026";
+const APP_VERSION=Number(document.querySelector('meta[name="app-version"]').content), APP_DATE="07/12/2026";
 const RAW = [
 ["be","/biː/","was / were","/wɒz/, /wɜː(r)/","been","/biːn/","ser, estar",1],
 ["beat","/biːt/","beat","/biːt/","beaten","/ˈbiːtn/","golpear, vencer",1],
@@ -1341,11 +1372,10 @@ V.forEach(v=>{
   v.group=v.part==="—"?"OTHER":same(i,p)&&same(p,pp)?"AAA":same(p,pp)?"ABB":same(i,pp)?"ABA":"ABC";
 });
 const GNAME={all:"Todos",AAA:"No cambian",ABB:"Pasado = participio",ABA:"Participio = infinitivo",ABC:"Las tres distintas"};
-let SET="all",view="inicio";
+let SET=S.grp&&["all","AAA","ABB","ABA","ABC"].includes(S.grp)?S.grp:(Object.keys(S.lv||{}).length?"all":"ABB"),view="inicio";
 const pool=()=>V.filter(v=>SET==="all"||v.group===SET);
-["all","AAA","ABB","ABA","ABC"].forEach(g=>{$("gn-"+g).textContent=(g==="all"?V.length:V.filter(v=>v.group===g).length)+" verbos";});
 function setGroup(g){
-  SET=g;
+  SET=g;S.grp=g;save();
   [...$("grpSeg").children].forEach(x=>{x.classList.toggle("on",x.dataset.g===g);x.setAttribute("aria-pressed",x.dataset.g===g);});
   $("grpSel").value=g;
   stats();
@@ -1374,19 +1404,37 @@ function showTile(){
 }
 function closeTile(){selTile=-1;[...$("wall").children].forEach(x=>x.classList.remove("sel"));$("tinfo").classList.add("hidden");$("legend").classList.remove("hidden");}
 function stats(changed){
-  const inSet=new Set(pool());
+  const inSet=new Set(V);
   V.forEach((v,i)=>{const t=$("m"+i);t.className="l"+lv(v)+(inSet.has(v)?"":" dim")+(i===selTile?" sel":"");t.setAttribute("aria-label",`${v.inf}: ${LVLTXT[lv(v)]}`);});
   if(changed){const t=$("m"+V.indexOf(changed));t.classList.add("pop");setTimeout(()=>t.classList.remove("pop"),400);}
   if(selTile>=0)showTile();
-  const p=pool();
-  $("sMaster").textContent=`${p.filter(v=>lv(v)===4).length}/${p.length}`;
+  $("sMaster").textContent=`${V.filter(v=>lv(v)===4).length}/${V.length}`;
   $("sStreak").textContent=S.streak;$("sBest").textContent=S.best;
   const nf=V.filter(v=>lv(v)===1).length;
   $("sReview").textContent=nf;
   $("failBadge").textContent=nf;$("failBadge").classList.toggle("hidden",!nf);
+  ["all","AAA","ABB","ABA","ABC"].forEach(g=>{
+    const gp=V.filter(v=>g==="all"||v.group===g),m=gp.filter(v=>lv(v)===4).length;
+    $("gn-"+g).innerHTML=(m?`${m} de ${gp.length} dominados<span class="gbar" aria-hidden="true"><i style="width:${m/gp.length*100}%"></i></span>`:`${gp.length} verbos`);
+  });
+  const tm=nMastered();
+  $("progT").textContent=tm?`Mi progreso: ${tm} de ${V.length} dominados`:"Mi progreso";
+  resumeInfo();
 
 }
 function trainOf(v){$("train").innerHTML=`<span class="a">${v.inf}</span><span class="b">${v.past}</span><span class="c">${v.part==="—"?"–":v.part}</span>`;}
+
+// ---------- v45: «Seguir» ----------
+const MODE_NAME={estudiar:"Estudiar",tarjetas:"Tarjetas",escribir:"Escribir",elegir:"Elegir",examen:"Examen"};
+const GRP_NAME={all:"Todos los verbos",AAA:"No cambian",ABB:"Pasado = participio",ABA:"Participio = infinitivo",ABC:"Las tres distintas"};
+function resumeInfo(){
+  const m=MODE_NAME[S.mode]?S.mode:"tarjetas",first=!S.mode;
+  $("resT").textContent=(first?"Empezar":"Seguir")+" · "+MODE_NAME[m];
+  $("resS").textContent=GRP_NAME[SET]+" · "+pool().length+" verbos";
+  return m;
+}
+$("resBtn").onclick=()=>go(resumeInfo());
+$("progBtn").onclick=()=>go("progreso");
 
 // ---------- tema ----------
 const TNAME={auto:"Automático",light:"Claro",dark:"Oscuro"};
@@ -1412,7 +1460,7 @@ function applyTheme(){
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);}catch(e){}
 
 // ---------- navegación (con el botón Atrás del móvil) ----------
-const TITLES={juegos:"🎮 Jugar",traduce:"🔀 Une las parejas",unir:"🔗 Une las tres formas",torre:"🧱 Ordena la torre",hueco:"🎯 Arrastra al hueco",crono:"⏱️ Contrarreloj",parejas:"🧩 Parejas de tres",ahorcado:"🔤 Ahorcado",duelo:"⚔️ Duelo",estudiar:"📖 Estudiar",tarjetas:"🃏 Tarjetas",escribir:"✍️ Escribir",elegir:"🎯 Elegir",examen:"📝 Examen",fallos:"🔁 Mis fallos",logros:"🏆 Logros",ajustes:"⚙️ Ajustes"};
+const TITLES={juegos:"🎮 Jugar",traduce:"🔀 Une las parejas",unir:"🔗 Une las tres formas",torre:"🧱 Ordena la torre",hueco:"🎯 Arrastra al hueco",crono:"⏱️ Contrarreloj",parejas:"🧩 Parejas de tres",ahorcado:"🔤 Ahorcado",duelo:"⚔️ Duelo",estudiar:"📖 Estudiar",tarjetas:"🃏 Tarjetas",escribir:"✍️ Escribir",elegir:"🎯 Elegir",examen:"📝 Examen",fallos:"🔁 Mis fallos",progreso:"📊 Mi progreso",logros:"🏆 Logros",ajustes:"⚙️ Ajustes"};
 function setTab(t){
   S.homeTab=t;save();
   const play=t==="jugar";
@@ -1456,13 +1504,15 @@ function render(force){
   document.documentElement.classList.toggle("play",!!PLAY[view]||(home&&S.homeTab==="jugar"));
   if(home){stats();setTab(S.homeTab==="jugar"?"jugar":"aprender");window.scrollTo(0,0);return;}
   $("stitle").textContent=TITLES[view];
-  $("grpSel").classList.toggle("hidden",["fallos","logros","ajustes","parejas"].includes(view));
+  $("grpSel").classList.toggle("hidden",["fallos","logros","ajustes","parejas","progreso"].includes(view));
   const show=id=>$(id).classList.remove("hidden");
   if(view==="estudiar"){show("p-estudiar");renderRows();}
   if(view==="tarjetas"){show("p-tarjetas");startCards();}
   if(view==="elegir"){show("p-elegir");startChoice();}
   if(["escribir","examen","fallos"].includes(view)){show("p-write");quizStart(view);}
   if(PLAY[view]){show("p-game");PLAY[view]();}
+  if(view==="progreso"){show("p-progreso");stats();}
+  if(MODE_NAME[view]){S.mode=view;save();}
   if(view==="logros"){show("p-logros");renderAch();}
   if(view==="ajustes"){show("p-ajustes");renderSettings();}
   window.scrollTo(0,0);
@@ -1682,7 +1732,7 @@ const GAMES=[
  ["traduce","🔀","Une las parejas","Une cada palabra en inglés con su significado en castellano, y al revés.",r=>`${r} parejas`],
  ["duelo","⚔️","Duelo","Dos jugadores en el mismo móvil: gana quien acierte antes.",null]
 ];
-let GAME=null,DAILY=null,AUTOSTART=false,PRACTICE=null;
+let GAME=null,DAILY=null,AUTOSTART=false,PRACTICE=null,gamesOpen=false;
 function stopGame(){
   if(!GAME)return;
   GAME.running=false;GAME.timers.forEach(t=>{clearTimeout(t);clearInterval(t);});
@@ -1842,9 +1892,11 @@ function renderGames(el=$("playInner")){
   el.innerHTML=`<div class="daily ${done?"done":""}"><div class="dl"><b>🗓️ Reto del día</b><span>${gd[1]} ${gd[2]} con 10 verbos de hoy</span><span class="ds">${done?"✅ Completado hoy":"Mañana habrá otro"} · 🔥 ${st} ${st===1?"día":"días"} seguidos</span></div>
       <button class="btn ${done?"w":"v"}" id="gDaily">${done?"Jugar otra vez":"Jugar el reto"}</button></div>
     <div class="pick" style="justify-content:flex-start;margin:0 0 14px"><button class="btn w" id="gQuick">🎲 Partida rápida</button></div>
-    <div class="glist">${GAMES.map(([id,ico,name,desc,fmt])=>`<button class="gitem" data-g="${id}"><span class="e" aria-hidden="true">${ico}</span><span><b>${name}</b><small>${desc}</small>${fmt?`<span class="gr">🏅 ${recText(id)}</span>`:""}</span></button>`).join("")}</div>
+    <div class="glist${gamesOpen?" open":""}" id="glist">${GAMES.map(([id,ico,name,desc,fmt],k)=>`<button class="gitem${k>=3?" more":""}" data-g="${id}"><span class="e" aria-hidden="true">${ico}</span><span><b>${name}</b><small>${desc}</small>${fmt?`<span class="gr">🏅 ${recText(id)}</span>`:""}</span></button>`).join("")}</div>
+    <button class="showmore" id="gMore" aria-expanded="${gamesOpen}">${gamesOpen?"Ver menos ▴":`Ver los ${GAMES.length} juegos ▾`}</button>
     <p class="tip">Los juegos usan el grupo de verbos elegido arriba. Tus aciertos cuentan para el muro (menos en Parejas y Duelo).</p>`;
   el.querySelectorAll(".gitem").forEach(b=>b.onclick=()=>go(b.dataset.g));
+  el.querySelector("#gMore").onclick=e=>{gamesOpen=!gamesOpen;el.querySelector("#glist").classList.toggle("open",gamesOpen);e.currentTarget.textContent=gamesOpen?"Ver menos ▴":`Ver los ${GAMES.length} juegos ▾`;e.currentTarget.setAttribute("aria-expanded",gamesOpen);};
   el.querySelector("#gDaily").onclick=()=>{DAILY=d;go(d.game);};
   el.querySelector("#gQuick").onclick=()=>{AUTOSTART=true;go(pick(["crono","parejas","ahorcado","unir","torre","hueco","traduce"]));};
 }
@@ -2441,6 +2493,7 @@ function confetti(){
 
 // ---------- versión, actualizaciones y modo sin conexión ----------
 const CHANGELOG={
+  45:["🏠 Portada más corta: un botón «Seguir» te lleva donde lo dejaste.","Los grupos de verbos van arriba y cada uno enseña tu avance.","📊 El muro de verbos y las rachas están en «Mi progreso».","🎮 En Jugar se ven tres juegos; el resto se despliega."],
   44:["📲 Ayuda para instalar al día con iOS 27: el botón de tres rayas dentro de la barra de la dirección"],
   43:["En Ajustes: «Buscar actualizaciones», novedades, autores y aviso.","Arreglado: Ajustes salía en blanco en los móviles sin voces en inglés.","Ayuda para instalarla con los pasos de tu móvil (iPhone, iPad o Android).","Iconos para todos los tamaños e imagen al compartir el enlace."],
   15:["Tu progreso se ve en un muro con los 88 verbos."],
@@ -2463,7 +2516,6 @@ const CHANGELOG={
   23:["Los grupos de verbos se ven mejor: cada uno enseña su patrón con bloques de colores (A A A, A B B, A B A, A B C) y un ejemplo."],
   18:["Nueva pantalla de inicio: eliges los verbos y el modo, y el ejercicio ocupa toda la pantalla.","Colores más claros: cada forma del verbo tiene su color, el verde es acierto y el rojo es fallo.","Nuevo botón ⚙️ Ajustes: tema, sonidos, voz, copia de seguridad y empezar de cero.","Botones más grandes y textos más fáciles de leer."]
 };
-$("ver").textContent="v"+APP_VERSION;
 $("foot").textContent=`Irregular Verbs · versión ${APP_VERSION} (${APP_DATE}) · Letra Nunito (SIL Open Font License)`;
 const ONLINE_HOST=IK.EN_WEB;
 const loadedAt=Date.now();let lastTouch=0;
@@ -2531,7 +2583,7 @@ if(ONLINE_HOST&&"serviceWorker" in navigator){navigator.serviceWorker.register("
 const h=new Date().getHours();
 $("hello").textContent=h<14?"¡Buenos días, Adela!":h<21?"¡Buenas tardes, Adela!":"¡Buenas noches, Adela!";
 try{speechSynthesis.getVoices();}catch(e){}
-applyTheme();applyTextSize();netState();setGroup("all");checkAch(true);
+applyTheme();applyTextSize();netState();setGroup(SET);checkAch(true);
 trainOf(V[Math.random()*V.length|0]);
 render();showNews();
 if(S.iosTipDone)try{localStorage.setItem("verbos-install-hide","1")}catch(e){}
