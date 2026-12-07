@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="47">
+<meta name="app-version" content="48">
 <title>Irregular Verbs</title>
 <meta name="author" content="Adela Moreno Vega y Carlos Moreno Otto">
 <meta name="copyright" content="© 2026 Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados.">
@@ -640,6 +640,7 @@ html.easy .f b,html.easy .back .f b,html.easy .opt,html.easy .ltile,html.easy .t
 :root[data-theme=dark] .fix.near{color:#FFE08A}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fix.near{color:#FFE08A}}
 
+.sronly{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .resume .resbtn+.resbtn{margin-top:10px}
 .resbtn.alt{background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--line);border:2px solid var(--line);min-height:64px}
 .resbtn.alt .rplay{background:var(--row);color:var(--ink)}
@@ -648,8 +649,8 @@ html.easy .f b,html.easy .back .f b,html.easy .opt,html.easy .ltile,html.easy .t
 .mine>summary .pch{margin-left:auto;font-size:22px;color:var(--soft);transition:transform .2s}
 .mine[open]>summary .pch{transform:rotate(90deg)}
 .chg{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;background:rgba(255,212,59,.45);border-radius:4px;padding:0 1px}
-:root[data-theme=dark] .chg{background:rgba(255,212,59,.25)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chg{background:rgba(255,212,59,.25)}}
+:root[data-theme=dark] .chg{background:rgba(255,212,59,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chg{background:rgba(255,212,59,.14)}}
 html:not(.hl) .chg{background:none;text-decoration:none}
 .famv{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
 .famchip{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;min-height:44px;padding:4px 12px;font-weight:700;font-size:15px;line-height:1.3;text-align:left}
@@ -853,7 +854,8 @@ const IK = (function(){
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="toasts" role="status" aria-live="polite"></div>
 <div class="wrap">
-  <div class="top">
+  <div class="top" role="banner">
+    <h1 class="sronly">Irregular Verbs: verbos irregulares de inglés</h1>
     <button class="logo" id="home" aria-label="Ir al inicio"><span class="chips" aria-hidden="true"><i style="background:var(--inf)"></i><i style="background:var(--past)"></i><i style="background:var(--part)"></i></span>Irregular Verbs</button>
     <div class="topr">
       <span class="offline hidden" id="offline">Sin conexión</span>
@@ -1835,7 +1837,7 @@ function quizCheck(){
   Q.checked=true;mark(v,res);if(res!=="near")tone(res===true);
   if(res===true){Q.ok++;trainOf(v);}else if(res==="near")(Q.near=Q.near||[]).push(v);else Q.wrong.push(v);
   const m=$("qMsg");m.className="say "+(res===true?"ok":res==="near"?"near":"bad");
-  m.textContent=res===true?cheer():res==="near"?"¡Casi! Te sabes el verbo; solo falla una letra. Mira cómo se escribe.":(firstHint||"Casi. Mira la corrección en rojo.");
+  m.textContent=res===true?cheer():res==="near"?"¡Casi! Te sabes el verbo; solo falla una letra.":(firstHint||"Casi. Mira la corrección en rojo.");
   $("qEx").innerHTML=exHTML(v);$("qEx").classList.remove("hidden");
   $("qGo").textContent="Siguiente";$("qGo").focus();
   if(res===true)sayAll(v);
@@ -2697,6 +2699,7 @@ function confetti(){
 
 // ---------- versión, actualizaciones y modo sin conexión ----------
 const CHANGELOG={
+  48:["🎨 Más contraste al marcar lo que cambia en modo oscuro y un mensaje de «Casi» más corto."],
   47:["⭐ Botón «Hoy»: 5 verbos, unos 3 minutos, sin prisa. La portada es más corta: lo demás está en «Elegir yo qué practicar».","✍️ Si fallas solo una letra, sale «¡Casi!»: no pierdes la racha ni bajas de nivel, y en el examen cuenta medio punto.","🎨 Se marca la parte que cambia (s<u>a</u>ng) y las pronunciaciones escritas salen ocultas. Letra más espaciada y, si quieres, «Letra fácil de leer».","⏱️ Ajustes → Ritmo: más tiempo en los juegos con cuenta atrás, sin trampas de ortografía y «Siguiente» a tu ritmo en Elegir.","🔊 Nuevas «Familias» de verbos que suenan y se escriben parecido."],
   46:["💡 Nueva pantalla «Las tres formas»: qué son el infinitive, el past simple y el past participle y para qué se usa cada uno, con ejemplos.","Sale sola la primera vez y siempre la tienes en la portada y en Ajustes."],
   45:["🏠 Portada más corta: un botón «Seguir» te lleva donde lo dejaste.","Los grupos de verbos van arriba y cada uno enseña tu avance.","📊 El muro de verbos y las rachas están en «Mi progreso».","🎮 En Jugar se ven tres juegos; el resto se despliega."],
