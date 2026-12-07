@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="49">
+<meta name="app-version" content="50">
 <title>Irregular Verbs</title>
 <meta name="author" content="Adela Moreno Vega y Carlos Moreno Otto">
 <meta name="copyright" content="© 2026 Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados.">
@@ -915,6 +915,7 @@ const IK = (function(){
       <button class="mode" data-v="tarjetas"><span class="e" aria-hidden="true">🃏</span><span class="t">Tarjetas</span><small>Gira y comprueba si te lo sabes</small></button>
       <button class="mode" data-v="escribir"><span class="e" aria-hidden="true">✍️</span><span class="t">Escribir</span><small>Escribe las formas que faltan</small></button>
       <button class="mode" data-v="elegir"><span class="e" aria-hidden="true">🎯</span><span class="t">Elegir</span><small>Elige la respuesta correcta</small></button>
+      <button class="mode" data-v="hueco"><span class="e" aria-hidden="true">💬</span><span class="t">Frases</span><small>Elige la forma correcta en contexto</small></button>
       <button class="mode" data-v="examen"><span class="e" aria-hidden="true">📝</span><span class="t">Examen</span><small>10 o 20 verbos con nota</small></button>
       <button class="mode" data-v="familias"><span class="e" aria-hidden="true">🔊</span><span class="t">Familias</span><small>Verbos que suenan y se escriben parecido</small></button>
       <button class="mode" data-v="fallos"><span class="e" aria-hidden="true">🔁</span><span class="t">Mis fallos<i class="badge hidden" id="failBadge"></i></span><small>Repasa lo que has fallado</small></button>
@@ -993,7 +994,7 @@ const IK = (function(){
     <section id="p-game" class="panel hidden"></section>
     <section id="p-familias" class="panel hidden"></section>
     <section id="p-formas" class="panel hidden">
-      <p class="fintro">Cada verbo tiene <b>tres formas</b>. En los verbos regulares, las dos últimas acaban en <i lang="en">-ed</i> (<span lang="en">work · worked · worked</span>). En los irregulares cambian, y por eso hay que aprenderlos de memoria: son los 88 de esta app.</p>
+      <p class="fintro">En esta app practicamos <b>tres formas</b>: la forma base, el pasado y el participio. En los verbos regulares, el pasado y el participio suelen formarse con <i lang="en">-ed</i> (<span lang="en">work · worked · worked</span>). Los irregulares siguen otros patrones: algunos cambian y otros se escriben igual, como <span lang="en">cut · cut · cut</span>. Aprende sus patrones y repásalos a tu ritmo.</p>
       <article class="fcard a">
         <h3><span class="fchip" aria-hidden="true">1</span><span lang="en">Infinitive</span><small>la forma del diccionario</small></h3>
         <p class="fex" lang="en">to write = escribir</p>
@@ -1013,7 +1014,7 @@ const IK = (function(){
         </ul>
       </article>
       <article class="fcard c">
-        <h3><span class="fchip" aria-hidden="true">3</span><span lang="en">Past participle</span><small>la que va con un auxiliar</small></h3>
+        <h3><span class="fchip" aria-hidden="true">3</span><span lang="en">Past participle</span><small>se usa con auxiliares y también como adjetivo</small></h3>
         <p class="fex" lang="en">written = escrito</p>
         <ul>
           <li><span lang="en">Present perfect</span>, <span lang="en">have / has</span> + participle (he escrito): <span lang="en">I have <b>written</b> three letters.</span></li>
@@ -1029,7 +1030,7 @@ const IK = (function(){
     <section class="hero">
       <div>
         <h1 id="hello">¡Hola, Adela!</h1>
-        <p class="sub">Cada verbo tiene tres formas, cada una con su color. Cuando domines un verbo, se pondrá verde en tu muro.</p>
+        <p class="sub">Aquí practicamos tres formas de cada verbo, cada una con su color. Cuando domines un verbo, se pondrá verde en tu muro.</p>
         <div class="train" id="train" lang="en"></div>
         <div class="nums">
           <div><b id="sMaster">0</b>dominados</div>
@@ -1351,9 +1352,9 @@ let persistAsked=false;
 function askPersist(){if(persistAsked)return;persistAsked=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}}
 const lv=v=>S.lv[v.inf]??0;
 // v47: ritmo y lectura
-const TMODES={normal:["Normal",1],mas:["Más tiempo",1.5],calm:["Sin prisa",2.5]};
+const TMODES={normal:["Normal",1],mas:["Más tiempo",1.5],calm:["Sin prisa",2.5],libre:["Sin límite",1]};
 const TL=n=>Math.round(n*(TMODES[S.tmode]||TMODES.normal)[1]);
-const PEN=n=>S.tmode==="calm"?0:S.tmode==="mas"?n/2:n;
+const PEN=n=>(S.tmode==="calm"||S.tmode==="libre")?0:S.tmode==="mas"?n/2:n;
 const penTxt=n=>PEN(n)?` −${String(PEN(n)).replace(".",",")} s`:"";
 const TIMED=["crono","unir","traduce"];
 function applyReading(){
@@ -1399,7 +1400,7 @@ function regular(inf){
 function hint(v,k,ans){
   const a=norm(ans);
   if(!a)return "Te faltó esta forma.";
-  if(regular(v.inf).has(a))return "Es irregular: no se forma con -ed.";
+  if(regular(v.inf).has(a))return `Es irregular: no se forma con -ed. Fíjate: ${v.inf} → ${firstForm(v[k])}.`;
   const t=opts(v[k]);
   const other=k==="past"?"part":"past";
   if(v[other]!=="—"&&opts(v[other]).includes(a))return k==="past"?"Esa es el participio, no el pasado.":"Esa es el pasado, no el participio.";
@@ -1846,7 +1847,7 @@ function quizQ(){
     <div class="ask"><span class="es">${v.es}</span><div class="big" lang="en">${v[FORMS[given][0]]}</div><div class="how">Escribe las formas que faltan</div></div>
     <form id="qf" autocomplete="off"><div class="slots">${FORMS.map(([k,l,c],i)=>`<div class="slot ${c}"><label for="f${i}">${l}</label>
       <input id="f${i}" lang="en" ${i===given||v[k]==="—"?"readonly":""} value="${i===given?v[k]:(v[k]==="—"?"–":"")}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
-      <div class="fix" id="s${i}"></div></div>`).join("")}</div>
+      <div class="fix" id="s${i}" aria-live="polite"></div></div>`).join("")}</div>
     <div class="row-btns"><button type="button" class="btn w" id="qSpk" aria-label="Escuchar">🔊</button>${Q.mode!=="examen"?`<button type="button" class="btn w" id="qHint">💡 Pista</button>`:""}<button class="btn v" id="qGo">Comprobar</button></div>
     </form><div class="say" id="qMsg" role="status" aria-live="polite"></div><div class="after hidden" id="qEx"></div>`;
   const free=[0,1,2].filter(i=>!$("f"+i).readOnly);
@@ -1886,13 +1887,13 @@ function quizQ(){
   $("qf").onsubmit=e=>{e.preventDefault();Q.checked?quizNext():quizCheck();};
 }
 function quizCheck(){
-  const{v}=Q.cur;let all=true,anyBad=false,firstHint="";
+  const{v}=Q.cur;let all=true,anyBad=false,firstHint="",wrongForms=[];
   FORMS.forEach(([k],i)=>{
     const inp=$("f"+i);if(inp.readOnly)return;
     const ok=correct(inp.value,v[k]);
     inp.readOnly=true;
     if(ok){inp.classList.add("ok");return;}
-    all=false;const h=hint(v,k,inp.value);
+    all=false;wrongForms.push([k,FORMS[i][1]]);const h=hint(v,k,inp.value);
     const near=h.startsWith("Casi");
     if(near)inp.classList.add("near");else{inp.classList.add("bad");anyBad=true;inp.parentElement.classList.add("shake");}
     if(!firstHint)firstHint=h;
@@ -1904,8 +1905,19 @@ function quizCheck(){
   Q.checked=true;mark(v,res==="help"?"near":res);if(res!=="near")tone(res===true||res==="help");
   if(res===true||res==="help"){Q.ok++;trainOf(v);if(res==="help")(Q.helped=Q.helped||[]).push(v);}else if(res==="near")(Q.near=Q.near||[]).push(v);else Q.wrong.push(v);
   const m=$("qMsg");m.className="say "+(res===true||res==="help"?"ok":res==="near"?"near":"bad");
-  m.textContent=res==="help"?"¡Bien! Con ayuda no sube de nivel: la próxima, sin pista.":res===true?cheer():res==="near"?"¡Casi! Te sabes el verbo; solo falla una letra.":(firstHint||"Casi. Mira la corrección en rojo.");
+  m.textContent=res==="help"?"¡Bien! Con ayuda no sube de nivel: la próxima, sin pista.":res===true?cheer():res==="near"?"¡Casi! Revisa la escritura y compara con la forma correcta.":(firstHint||"Mira la forma correcta y compárala con tu respuesta.");
   $("qEx").innerHTML=exHTML(v);$("qEx").classList.remove("hidden");
+  if(wrongForms.length&&Q.mode!=="examen"){
+    const area=document.createElement("div");
+    area.innerHTML=`<button type="button" class="btn w" id="retryShow">Practicar otra vez</button><div id="retryArea" class="hidden"></div>`;
+    $("qEx").appendChild(area);
+    $("retryShow").onclick=()=>{
+      $("retryShow").classList.add("hidden");const r=$("retryArea");r.classList.remove("hidden");
+      r.innerHTML=`<p>Escribe otra vez. Es práctica: no cambia el resultado anterior.</p>${wrongForms.map(([k,l])=>`<div class="slot"><label for="retry-${k}">${l}</label><input id="retry-${k}" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false"></div>`).join("")}<button type="button" class="btn w" id="retryCheck">Comprobar de nuevo</button><p id="retryMsg" role="status" aria-live="polite"></p>`;
+      $("retryCheck").onclick=()=>{const ok=wrongForms.every(([k])=>correct($("retry-"+k).value,v[k]));$("retryMsg").textContent=ok?"¡Bien! Las formas están bien escritas.":"Revisa las formas correctas de arriba y vuelve a intentarlo.";};
+      $("retry-"+wrongForms[0][0]).focus();
+    };
+  }
   $("qGo").textContent="Siguiente";$("qGo").focus();
   if(res===true||res==="help")sayAll(v);
   if($("qHint"))$("qHint").disabled=true;
@@ -2052,6 +2064,7 @@ function trapsFor(v,k){            // respuestas falsas creíbles para v[k]
 }
 function makeTrap(v){
   const f=[v.inf,v.past,v.part];const o=[];
+  if(!S.traps){const k=v.part==="—"?"past":pick(["past","part"]),i=k==="past"?1:2; const alternatives=V.flatMap(x=>[firstForm(x.inf),firstForm(x.past),firstForm(x.part)]).filter(x=>x!=="—"&&!opts(v[k]).includes(norm(x)));f[i]=pick(alternatives);return f;}
   const k=v.part==="—"?"past":pick(["past","part"]);const i=k==="past"?1:2;
   const reg=[...regular(v.inf)].filter(r=>!opts(v[k]).includes(r));
   if(reg.length)o.push(()=>{f[i]=pick(reg);});
@@ -2162,10 +2175,10 @@ function renderGames(el=$("playInner")){
 // ===== 2. Contrarreloj: correcto o trampa =====
 function playCrono(){
   const G=newGame("crono");
-  gameIntro("crono",["Verás un verbo con sus tres formas.","Pulsa <b style='color:var(--ok-x)'>✓ Correcto</b> si está bien o <b style='color:var(--bad-x)'>✗ Trampa</b> si hay algo mal. "+(S.traps?" Ojo con las faltas de ortografía.":"")+"","Con el teclado: flecha derecha = correcto, flecha izquierda = trampa.","Aciertos seguidos multiplican los puntos."+(PEN(3)?" Cada fallo resta "+String(PEN(3)).replace(".",",")+" segundos.":" Los fallos no restan tiempo.")],"",()=>countdown(start));
+  gameIntro("crono",["Verás un verbo con sus tres formas.","Pulsa <b style='color:var(--ok-x)'>✓ Correcto</b> si está bien o <b style='color:var(--bad-x)'>✗ Trampa</b> si hay algo mal. "+(S.traps?" Ojo con las faltas de ortografía.":"")+"","Con el teclado: flecha derecha = correcto, flecha izquierda = trampa.","Aciertos seguidos multiplican los puntos."+(PEN(3)?" Cada fallo resta "+String(PEN(3)).replace(".",",")+" segundos.":" Los fallos no restan tiempo.")],"",()=>S.tmode==="libre"?start():countdown(start));
   function start(){
     G.running=true;G.score=0;let combo=0,T0=TL(60),left=T0,item=null,lock=false,lastTick=Date.now();
-    $("p-game").innerHTML=`<div class="ghud"><span>⭐ <b id="gScore">0</b></span><span id="gCombo"></span><span>⏱️ <b id="gTime">${T0}</b> s</span>${pauseButton()}</div>
+    $("p-game").innerHTML=`<div class="ghud"><span>⭐ <b id="gScore">0</b></span><span id="gCombo"></span>${S.tmode==="libre"?`<button class="btn w" id="gFinish">Terminar</button><span class="hidden"><b id="gTime">${T0}</b></span>`:`<span>⏱️ <b id="gTime">${T0}</b> s</span>`}${pauseButton()}</div>
       <div class="track"><i id="gBar" style="width:100%"></i></div>
       <div class="ask"><span class="es" id="cEs2"></span><div id="cTrip"></div></div>
       <div class="tfbtns"><button class="btn r tf" id="tfNo">✗ Trampa</button><button class="btn g tf" id="tfYes">✓ Correcto</button></div>
@@ -2188,9 +2201,10 @@ function playCrono(){
     }
     $("tfYes").onclick=()=>answer(true);$("tfNo").onclick=()=>answer(false);
     gOn(document,"keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();answer(true);}if(e.key==="ArrowLeft"){e.preventDefault();answer(false);}});
-    GI(()=>{const now=Date.now();if(!G.paused)left-=(now-lastTick)/1000;lastTick=now;
+    GI(()=>{if(!G.running)return;const now=Date.now();if(!G.paused&&S.tmode!=="libre")left-=(now-lastTick)/1000;lastTick=now;
       $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/T0*100)+"%";
       if(left<=0&&G.running){G.running=false;gameOver("crono",G.score,"Puntos",G.score,false);}},100);
+    if($("gFinish"))$("gFinish").onclick=()=>{G.running=false;gameOver("crono",G.score,"Puntos",G.score,false);};
     next();
   }
 }
@@ -2252,7 +2266,7 @@ function playHangman(){
         <div class="hint" id="hHint"></div>
         <div class="kbd" id="kbd">${kb.map(r=>`<div>${r.split("").map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>`).join("")}</div>
         <div class="row-btns" style="margin-top:12px"><button class="btn w" id="hHintBtn">💡 Pista (cuesta un globo)</button></div>
-        <div class="say" id="hMsg" role="status" aria-live="polite"></div>`;
+        <div class="say" id="hMsg" role="status" aria-live="polite"></div><div class="row-btns"><button class="btn w" id="hAudio" type="button">🔊 Escuchar frase completa (pista)</button><button class="btn v hidden" id="hNext" type="button">Siguiente</button></div>`;
       const draw=()=>{$("hWord").innerHTML=[...w].map(c=>`<span class="${got.has(c)?"on":""}">${got.has(c)?c:"_"}</span>`).join("");};draw();
       const balloons=()=>{$("hBal").textContent="🎈".repeat(Math.max(0,6-miss))+"💥".repeat(Math.min(6,miss));};
       const lost=()=>{mark(v,false);missed(v);[...w].forEach(x=>got.add(x));draw();
@@ -2359,10 +2373,10 @@ function makeDraggable(el,zoneSel,onDrop,onTap){
 // ===== 7. Une las tres formas =====
 function playLink(){
   const G=newGame("unir");
-  gameIntro("unir",["En el tablero hay fichas con las formas de 3 verbos, mezcladas.","Une con el dedo las tres formas de un verbo <b>en orden</b>: infinitivo → pasado → participio. También puedes tocarlas una a una.","Cada verbo unido suma un punto. Tienes "+TL(60)+" segundos."],"",()=>countdown(start));
+  gameIntro("unir",["En el tablero hay fichas con las formas de 3 verbos, mezcladas.","Une con el dedo las tres formas de un verbo <b>en orden</b>: infinitivo → pasado → participio. También puedes tocarlas una a una.","Cada verbo unido suma un punto. "+(S.tmode==="libre"?"Sin límite de tiempo: pulsa Terminar cuando quieras.":"Tienes "+TL(60)+" segundos.")],"",()=>S.tmode==="libre"?start():countdown(start));
   function start(){
     G.running=true;G.score=0;let T0=TL(60),left=T0,lastTick=Date.now(),path=[],board=[],drawing=false,combo=0;
-    $("p-game").innerHTML=`<div class="ghud"><span>🔗 <b id="gScore">0</b></span><span id="gCombo"></span><span>⏱️ <b id="gTime">${T0}</b> s</span>${pauseButton()}</div>
+    $("p-game").innerHTML=`<div class="ghud"><span>🔗 <b id="gScore">0</b></span><span id="gCombo"></span>${S.tmode==="libre"?`<button class="btn w" id="gFinish">Terminar</button><span class="hidden"><b id="gTime">${T0}</b></span>`:`<span>⏱️ <b id="gTime">${T0}</b> s</span>`}${pauseButton()}</div>
       <div class="track"><i id="gBar" style="width:100%"></i></div>
       <div class="lboard" id="lb"><svg class="lline" id="lline" aria-hidden="true"></svg><div class="lgrid" id="lg"></div></div>
       <div class="say" id="lMsg" role="status" aria-live="polite">Une infinitivo → pasado → participio</div>`;
@@ -2417,9 +2431,10 @@ function playLink(){
     gOn(lg,"pointerup",stop);gOn(lg,"pointercancel",stop);
     gOn(lg,"keydown",e=>{const t=e.target.closest(".ltile");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();add(+t.dataset.i);}});
     gOn(window,"resize",draw);
-    GI(()=>{const now=Date.now();if(!G.paused)left-=(now-lastTick)/1000;lastTick=now;
+    GI(()=>{if(!G.running)return;const now=Date.now();if(!G.paused&&S.tmode!=="libre")left-=(now-lastTick)/1000;lastTick=now;
       $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/T0*100)+"%";
       if(left<=0&&G.running){G.running=false;gameOver("unir",G.score,"Verbos unidos",G.score,false);}},100);
+    if($("gFinish"))$("gFinish").onclick=()=>{G.running=false;gameOver("unir",G.score,"Verbos unidos",G.score,false);};
     newBoard();
   }
 }
@@ -2499,20 +2514,21 @@ function playGap(){
     $("p-game").innerHTML=`<div class="qtop"><span id="hCount"></span><span id="hOk"></span></div><div class="track"><i id="gBar" style="width:0"></i></div>
       <div class="hsent" id="hs" lang="en"></div>
       <div class="hchips" id="hc" lang="en"></div>
-      <div class="say" id="hMsg" role="status" aria-live="polite"></div>`;
+      <div class="say" id="hMsg" role="status" aria-live="polite"></div><div class="row-btns"><button class="btn w" id="hAudio" type="button">🔊 Escuchar frase completa (pista)</button><button class="btn v hidden" id="hNext" type="button">Siguiente</button></div>`;
     const P=gPool(v=>v.part!=="—");
     function next(){
       if(n>=10){G.running=false;const nota=ok;gameOver("hueco",String(nota),"Aciertos de 10",nota,false);return;}
-      lock=false;$("hMsg").textContent="";
+      lock=false;G.hAssisted=false;$("hMsg").textContent="";$("hNext").classList.add("hidden");
       let v,k,g,tries=0;
       do{v=pick(P);k=askForm(v);g=gapSentence(v,k);}while(!g&&tries++<50);
-      cur={v,k,g};
+      cur={v,k,g};$("hAudio").onclick=()=>{if(!lock)G.hAssisted=true;sayText(g.plain);};
       $("hCount").textContent=`Frase ${n+1} de 10`;$("hOk").textContent=`${ok} aciertos`;$("gBar").style.width=n*10+"%";
       $("hs").innerHTML=g.html.replace("@@GAP@@",`<span class="gap" id="gap" tabindex="-1">&nbsp;</span> <small class="gapv">(${v.inf})</small>`)+(g.es?`<span class="hes" lang="es">${g.es}</span>`:"");
       // trampa principal: la otra forma del mismo verbo; luego -ed, infinitivo o faltas
       const other=k==="past"?v.part:v.past;const fakes=[];
       if(other!=="—"&&!opts(v[k]).includes(norm(firstForm(other))))fakes.push(firstForm(other));
-      shuffle(trapsFor(v,k)).forEach(t=>{if(fakes.length<2&&!fakes.includes(t))fakes.push(t);});
+      const candidates=S.traps?trapsFor(v,k):[v.inf,...V.flatMap(x=>[firstForm(x.past),firstForm(x.part)])];
+      shuffle(candidates).forEach(t=>{if(fakes.length<2&&t!=="—"&&!opts(v[k]).includes(norm(t))&&!fakes.some(x=>norm(x)===norm(t)))fakes.push(t);});
       const chips=shuffle([firstForm(v[k]),...fakes.slice(0,2)]);
       $("hc").innerHTML=chips.map(c=>`<button class="hchip">${c}</button>`).join("");
       [...$("hc").children].forEach(b=>makeDraggable(b,".gap",()=>answer(b),()=>answer(b)));
@@ -2520,15 +2536,14 @@ function playGap(){
     function answer(b){
       if(lock||!G.running)return;lock=true;n++;
       const {v,k}=cur;const right=correct(b.textContent,v[k]);
-      mark(v,right);tone(right,ok+1);buzz(right);
+      mark(v,right&&G.hAssisted?"near":right);tone(right,ok+1);buzz(right);
       const gap=$("gap");gap.textContent=right?b.textContent:firstForm(v[k]);gap.classList.add(right?"ok":"bad",FCLS[k]);
       [...$("hc").children].forEach(x=>{x.disabled=true;if(correct(x.textContent,v[k]))x.classList.add("ok");});
-      if(right){ok++;G.score=ok;b.classList.add("ok");burst(gap);$("hMsg").className="say ok";$("hMsg").textContent=cheer();}
+      if(right){ok++;G.score=ok;b.classList.add("ok");burst(gap);$("hMsg").className="say ok";$("hMsg").textContent=G.hAssisted?"¡Bien! Has escuchado la frase como pista.":cheer();}
       else{b.classList.add("bad");missed(v);const h=hint(v,k,b.textContent);
         $("hMsg").className="say bad";$("hMsg").textContent=h||(k==="past"?"Aquí va el pasado (past simple).":"Aquí va el participio (past participle).");}
       $("hOk").textContent=`${ok} aciertos`;
-      sayText(cur.g.plain);
-      GT(next,right?1700:2600);
+      $("hNext").classList.remove("hidden");$("hNext").onclick=next;$("hNext").focus();
     }
     next();
   }
@@ -2537,10 +2552,10 @@ function playGap(){
 // ===== 10. Une las parejas (traducción) =====
 function playTranslate(){
   const G=newGame("traduce");
-  gameIntro("traduce",["Dos columnas: palabras en inglés (en cualquier forma: infinitivo, pasado o participio) y su significado en castellano.","Toca una de cada lado para unirlas, o arrastra una línea de una a otra.","Cada 5 parejas cambia la dirección: castellano a la izquierda e inglés a la derecha.","Tienes "+TL(90)+" segundos."+(PEN(2)?" Cada error resta "+String(PEN(2)).replace(".",",")+" segundos.":" Los errores no restan tiempo.")],"",()=>countdown(start));
+  gameIntro("traduce",["Dos columnas: palabras en inglés (en cualquier forma: infinitivo, pasado o participio) y su significado en castellano.","Toca una de cada lado para unirlas, o arrastra una línea de una a otra.","Cada 5 parejas cambia la dirección: castellano a la izquierda e inglés a la derecha.",(S.tmode==="libre"?"Sin límite de tiempo: pulsa Terminar cuando quieras.":"Tienes "+TL(90)+" segundos.")+(PEN(2)?" Cada error resta "+String(PEN(2)).replace(".",",")+" segundos.":" Los errores no restan tiempo.")],"",()=>S.tmode==="libre"?start():countdown(start));
   function start(){
     G.running=true;G.score=0;let T0=TL(90),left=T0,lastTick=Date.now(),round=0,sel=null,pairs=[],done=0,combo=0,dragLine=null;
-    $("p-game").innerHTML=`<div class="ghud"><span>🔀 <b id="gScore">0</b></span><span id="gCombo"></span><span>⏱️ <b id="gTime">${T0}</b> s</span>${pauseButton()}</div>
+    $("p-game").innerHTML=`<div class="ghud"><span>🔀 <b id="gScore">0</b></span><span id="gCombo"></span>${S.tmode==="libre"?`<button class="btn w" id="gFinish">Terminar</button><span class="hidden"><b id="gTime">${T0}</b></span>`:`<span>⏱️ <b id="gTime">${T0}</b> s</span>`}${pauseButton()}</div>
       <div class="track"><i id="gBar" style="width:100%"></i></div>
       <div class="tdir" id="tDir"></div>
       <div class="tboard" id="tb"><svg class="lline tlines" id="tl" aria-hidden="true"></svg><div class="tcol" id="tcL"></div><div class="tcol" id="tcR"></div></div>
@@ -2610,9 +2625,10 @@ function playTranslate(){
     gOn(tb,"keydown",e=>{const t=e.target.closest(".ttr");if(!t||!(e.key==="Enter"||e.key===" "))return;e.preventDefault();
       if(sel&&sel.dataset.side!==t.dataset.side)tryMatch(sel,t);else select(t);});
     gOn(window,"resize",()=>{$("tl").innerHTML="";[...$("tcL").children].filter(x=>x.classList.contains("ok")).forEach(a=>{const b=[...$("tcR").children].find(y=>y.dataset.i===a.dataset.i);if(b)lineBetween(a,b,"ok");});});
-    GI(()=>{const now=Date.now();if(!G.paused)left-=(now-lastTick)/1000;lastTick=now;
+    GI(()=>{if(!G.running)return;const now=Date.now();if(!G.paused&&S.tmode!=="libre")left-=(now-lastTick)/1000;lastTick=now;
       $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/T0*100)+"%";
       if(left<=0&&G.running){G.running=false;gameOver("traduce",G.score,"Parejas unidas",G.score,false);}},100);
+    if($("gFinish"))$("gFinish").onclick=()=>{G.running=false;gameOver("traduce",G.score,"Parejas unidas",G.score,false);};
     newRound();
   }
 }
@@ -2688,7 +2704,7 @@ function renderSettings(){
     <button class="switch" id="hlSw" role="switch" aria-checked="${S.hl!==false}"><i></i>Marcar lo que cambia: ${S.hl!==false?"Sí":"No"}</button>
     <p style="margin:6px 0 0">En <span lang="en">s<span class="chg">a</span>ng</span> se marca la parte que cambia respecto a <span lang="en">sing</span>.</p></div>
   <div class="set"><h3>Ritmo</h3><p>Tiempo en los juegos con cuenta atrás.</p>
-    <div class="seg" id="tmSeg" role="group" aria-label="Tiempo en los juegos">${["normal","mas","calm"].map(t=>`<button data-m="${t}" class="${(S.tmode||"normal")===t?"on":""}" aria-pressed="${(S.tmode||"normal")===t}">${TMODES[t][0]}<small>${{normal:"el de siempre",mas:"×1,5",calm:"×2,5, sin restar"}[t]}</small></button>`).join("")}</div>
+    <div class="seg" id="tmSeg" role="group" aria-label="Tiempo en los juegos">${["normal","mas","calm","libre"].map(t=>`<button data-m="${t}" class="${(S.tmode||"normal")===t?"on":""}" aria-pressed="${(S.tmode||"normal")===t}">${TMODES[t][0]}<small>${{normal:"el de siempre",mas:"×1,5",calm:"×2,5, sin restar",libre:"termina cuando quieras"}[t]}</small></button>`).join("")}</div>
     <p style="margin:10px 0 14px">Con más tiempo no cuentan los récords de esos juegos.</p>
     <button class="switch" id="autoSw" role="switch" aria-checked="${!!S.autonext}"><i></i>Pasar sola a la siguiente pregunta: ${S.autonext?"Sí":"No"}</button>
     <p style="margin:6px 0 14px">Si está en «No», tú pulsas «Siguiente» cuando termines de leer.</p>
@@ -2872,3 +2888,4 @@ IK.init({nombre:"Irregular Verbs",clave:"verbos",version:String(APP_VERSION),onN
 </script>
 </body>
 </html>
+
