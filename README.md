@@ -17,7 +17,7 @@ Se publica con GitHub Pages: https://indalo-apps.github.io/verbos-adela/
 Adela Moreno Vega y Carlos Moreno Otto.
 
 ## Licencia
-Todos los derechos reservados. Se permite usar la app publicada con fines personales y educativos; no se permite copiar, modificar ni distribuir el código o los contenidos sin autorización de los autores. Texto completo en [LICENSE](LICENSE). La letra Nunito tiene licencia SIL Open Font License (ver `fonts-OFL-Nunito.txt`).
+Todos los derechos reservados. Se permite usar la app publicada con fines personales y educativos; no se permite copiar, modificar ni distribuir el código o los contenidos sin autorización de los autores. Texto completo en [LICENSE](LICENSE). Las letras Nunito y Lexend tienen licencia SIL Open Font License (ver `fonts-OFL-Nunito.txt` y `fonts-OFL-Lexend.txt`).
 
 ## Aviso
 Esta app es una ayuda para repasar y puede contener errores. En caso de error o duda, la fuente fiable es el material oficial de la asignatura de Inglés (libro de texto y apuntes del profesorado).

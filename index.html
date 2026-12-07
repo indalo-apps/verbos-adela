@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="46">
+<meta name="app-version" content="47">
 <title>Irregular Verbs</title>
 <meta name="author" content="Adela Moreno Vega y Carlos Moreno Otto">
 <meta name="copyright" content="© 2026 Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados.">
@@ -82,7 +82,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(600px 400px at 100% 0%,var(--glow1) 0,transparent 70%),radial-gradient(500px 400px at 0% 100%,var(--glow2) 0,transparent 70%);}
-h1,h2,h3{letter-spacing:-.02em;margin:0}
+h1,h2,h3{letter-spacing:0;margin:0}
 button,select{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input,textarea{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:10px}
@@ -95,7 +95,7 @@ input,textarea{-webkit-tap-highlight-color:transparent}
 
 /* barra superior */
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
-.logo{font-weight:900;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;white-space:nowrap;border:0;background:none;padding:6px 0;min-height:44px}
+.logo{font-weight:900;font-size:20px;letter-spacing:0;display:flex;align-items:center;gap:8px;white-space:nowrap;border:0;background:none;padding:6px 0;min-height:44px}
 .logo .chips{display:inline-flex;gap:3px}
 .logo .chips i{width:10px;height:22px;border-radius:5px;display:block}
 .topr{display:flex;align-items:center;gap:6px}
@@ -233,7 +233,7 @@ input,textarea{-webkit-tap-highlight-color:transparent}
 .track i{display:block;height:100%;background:var(--inf);border-radius:10px;transition:width .4s}
 .ask{text-align:center;margin-bottom:22px}
 .ask .es{display:inline-block;background:var(--bg);border-radius:999px;padding:4px 14px;font-weight:700;color:var(--soft);font-size:14.5px}
-.ask .big{font-weight:900;font-size:clamp(34px,7vw,56px);letter-spacing:-.03em;line-height:1.15;margin:10px 0 4px}
+.ask .big{font-weight:900;font-size:clamp(34px,7vw,56px);letter-spacing:.02em;line-height:1.15;margin:10px 0 4px}
 .ask .how{color:var(--soft);font-size:14.5px}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .slot label{display:block;font-weight:900;font-size:13.5px;margin:0 0 6px 6px}
@@ -267,7 +267,7 @@ input,textarea{-webkit-tap-highlight-color:transparent}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
 .front{background:var(--inf);color:#fff;box-shadow:0 6px 0 var(--inf-d)}
 .front .es{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14.5px}
-.front .big{font-weight:900;font-size:46px;margin:14px 0 6px;letter-spacing:-.03em}
+.front .big{font-weight:900;font-size:46px;margin:14px 0 6px;letter-spacing:.02em}
 .front .turn{position:absolute;bottom:16px;font-size:13px;opacity:.85}
 .back{background:var(--paper);transform:rotateY(180deg);box-shadow:0 6px 0 var(--line);border:3px solid var(--line);gap:10px}
 .back .f{width:100%;max-width:280px;min-height:0;padding:10px 14px;text-align:center}
@@ -286,7 +286,7 @@ input,textarea{-webkit-tap-highlight-color:transparent}
 .center{text-align:center}
 .center p{color:var(--soft);max-width:46ch;margin:10px auto 20px}
 .pick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.grade{font-weight:900;font-size:110px;line-height:1;letter-spacing:-.05em;margin:6px 0}
+.grade{font-weight:900;font-size:110px;line-height:1;letter-spacing:0;margin:6px 0}
 .misses{display:flex;flex-direction:column;gap:6px;max-width:520px;margin:18px auto}
 .misses .esrow{grid-column:1/-1;min-height:0;padding:0 6px 2px;text-align:left}
 .misses .vrow{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -614,6 +614,46 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:34px}
 .fcard.a li b{color:var(--inf-x)}.fcard.b li b{color:var(--past-x)}.fcard.c li b{color:var(--part-x)}
 .ftip{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15.5px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v47: lectura más cómoda (dislexia) */
+.f b,.back .f b,.ask .big,.front .big,.opt,.ltile,.slot input,.say,.ex .sen,.ttr,.ttr [lang=en].tw,.gcard b,.mode .t,.hb{font-weight:700}
+.ex .tr{font-style:normal}
+.f small,.gcard small,.mode small,.hintx,.slot label,.ex .tag,.qtop,.tip,.set p,.seg button small{font-size:14px}
+.ex .tr,.ex .es2{font-size:14.5px}
+html:not(.ipa) .ph{display:none}
+@font-face{font-family:"Lexend";src:url("lexend.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+html.easy body,html.easy button,html.easy select,html.easy input,html.easy textarea{font-family:Lexend,Nunito,system-ui,sans-serif;letter-spacing:.03em;word-spacing:.12em}
+html.easy body{line-height:1.7}
+html.easy .top,html.easy .top *{letter-spacing:0;word-spacing:0}
+html.easy .logo{font-size:17px}
+html.easy .top{flex-wrap:wrap}
+html.easy .slot input{font-family:Lexend,Nunito,sans-serif;font-weight:600;letter-spacing:.05em}
+html.easy .ask .big,html.easy .front .big{letter-spacing:.06em}
+html.easy .f b,html.easy .back .f b,html.easy .opt,html.easy .ltile,html.easy .ttr,html.easy .ex .sen{font-weight:600}
+.slot input.near{background:#FFF3BF!important;border-color:#B58105!important;color:#5C4200!important}
+:root[data-theme=dark] .slot input.near{background:#3D3210!important;border-color:#E0B040!important;color:#FFE08A!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .slot input.near{background:#3D3210!important;border-color:#E0B040!important;color:#FFE08A!important}}
+.say.near{color:#7A5A00}
+:root[data-theme=dark] .say.near{color:#FFE08A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .say.near{color:#FFE08A}}
+.fix.near{color:#7A5A00}
+:root[data-theme=dark] .fix.near{color:#FFE08A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fix.near{color:#FFE08A}}
+
+.resume .resbtn+.resbtn{margin-top:10px}
+.resbtn.alt{background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--line);border:2px solid var(--line);min-height:64px}
+.resbtn.alt .rplay{background:var(--row);color:var(--ink)}
+.mine>summary{list-style:none;display:flex;align-items:center;gap:10px;margin-top:14px;border:2px solid var(--line);background:var(--paper);border-radius:16px;min-height:52px;padding:0 16px;font-weight:800;font-size:15px;cursor:pointer}
+.mine>summary::-webkit-details-marker{display:none}
+.mine>summary .pch{margin-left:auto;font-size:22px;color:var(--soft);transition:transform .2s}
+.mine[open]>summary .pch{transform:rotate(90deg)}
+.chg{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;background:rgba(255,212,59,.45);border-radius:4px;padding:0 1px}
+:root[data-theme=dark] .chg{background:rgba(255,212,59,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chg{background:rgba(255,212,59,.25)}}
+html:not(.hl) .chg{background:none;text-decoration:none}
+.famv{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.famchip{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;min-height:44px;padding:4px 12px;font-weight:700;font-size:15px;line-height:1.3;text-align:left}
+.famchip small{display:block;font-size:13px;color:var(--soft);font-weight:600}
 </style>
 <style>
 /* ===== Kit común: ayuda para instalar y aviso amarillo ===== */
@@ -825,9 +865,11 @@ const IK = (function(){
   <!-- INICIO -->
   <main id="v-home">
     <div class="resume">
-      <button class="resbtn" id="resBtn" type="button"><span class="rplay" aria-hidden="true">▶</span><span class="rtxt"><b id="resT">Empezar</b><small id="resS"></small></span></button>
+      <button class="resbtn" id="hoyBtn" type="button"><span class="rplay" aria-hidden="true">⭐</span><span class="rtxt"><b>Hoy: 5 verbos</b><small>Unos 3 minutos, sin prisa. Te pongo los que más te cuestan.</small></span></button>
+      <button class="resbtn alt" id="resBtn" type="button"><span class="rplay" aria-hidden="true">▶</span><span class="rtxt"><b id="resT">Empezar</b><small id="resS"></small></span></button>
       <button class="linkbtn" type="button" data-go="formas"><span aria-hidden="true">💡</span> ¿Qué son las tres formas del verbo?</button>
     </div>
+    <details class="mine" id="mine"><summary><span aria-hidden="true">🎛️</span> Elegir yo qué practicar<span class="pch" aria-hidden="true">›</span></summary>
     <div class="step">¿Qué verbos quieres practicar?</div>
     <div class="groups" id="grpSeg" role="group" aria-label="Grupo de verbos">
       <button data-g="all" class="gcard on" aria-pressed="true"><span class="blocks" aria-hidden="true"><i class="x">?</i><i class="x">?</i><i class="x">?</i></span><b>Todos</b><small>Los verbos mezclados</small><span class="w" lang="en">write · wrote · written</span><small class="n" id="gn-all"></small></button>
@@ -850,6 +892,7 @@ const IK = (function(){
       <button class="mode" data-v="escribir"><span class="e" aria-hidden="true">✍️</span><span class="t">Escribir</span><small>Escribe las formas que faltan</small></button>
       <button class="mode" data-v="elegir"><span class="e" aria-hidden="true">🎯</span><span class="t">Elegir</span><small>Elige la respuesta correcta</small></button>
       <button class="mode" data-v="examen"><span class="e" aria-hidden="true">📝</span><span class="t">Examen</span><small>10 o 20 verbos con nota</small></button>
+      <button class="mode" data-v="familias"><span class="e" aria-hidden="true">🔊</span><span class="t">Familias</span><small>Verbos que suenan y se escriben parecido</small></button>
       <button class="mode" data-v="fallos"><span class="e" aria-hidden="true">🔁</span><span class="t">Mis fallos<i class="badge hidden" id="failBadge"></i></span><small>Repasa lo que has fallado</small></button>
     </nav>
     </div>
@@ -857,6 +900,7 @@ const IK = (function(){
       <div class="step" style="margin-top:4px">¿A qué quieres jugar?</div>
       <div id="playInner"></div>
     </div>
+    </details>
     <button class="progbtn" id="progBtn" type="button"><span aria-hidden="true">📊</span><span id="progT">Mi progreso</span><span aria-hidden="true" class="pch">›</span></button>
   </main>
 
@@ -891,7 +935,7 @@ const IK = (function(){
       <div class="qtop"><span id="cCount"></span><span>Toca la tarjeta para girarla</span></div>
       <div class="flip" id="flip" tabindex="0" role="button" aria-label="Girar tarjeta">
         <div class="flip-in">
-          <div class="face front"><span class="es" id="cEs"></span><div class="big" id="cInf" lang="en"></div><div id="cPh"></div><div class="turn">↻ girar</div></div>
+          <div class="face front"><span class="es" id="cEs"></span><div class="big" id="cInf" lang="en"></div><div id="cPh" class="ph"></div><div class="turn">↻ girar</div></div>
           <div class="face back" lang="en">
             <div class="f a"><small>Infinitive</small><b id="cB1"></b></div>
             <div class="f b"><small>Past simple</small><b id="cB2"></b></div>
@@ -918,10 +962,12 @@ const IK = (function(){
       </div>
       <div class="opts" id="chOpts" lang="en"></div>
       <div class="say" id="chMsg" role="status" aria-live="polite"></div>
+      <div class="pick hidden" id="chNextWrap"><button class="btn v" id="chNext" type="button">Siguiente →</button></div>
       <div id="chEx" class="after hidden"></div>
     </section>
 
     <section id="p-game" class="panel hidden"></section>
+    <section id="p-familias" class="panel hidden"></section>
     <section id="p-formas" class="panel hidden">
       <p class="fintro">Cada verbo tiene <b>tres formas</b>. En los verbos regulares, las dos últimas acaban en <i lang="en">-ed</i> (<span lang="en">work · worked · worked</span>). En los irregulares cambian, y por eso hay que aprenderlos de memoria: son los 88 de esta app.</p>
       <article class="fcard a">
@@ -1280,9 +1326,23 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 let persistAsked=false;
 function askPersist(){if(persistAsked)return;persistAsked=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}}
 const lv=v=>S.lv[v.inf]??0;
+// v47: ritmo y lectura
+const TMODES={normal:["Normal",1],mas:["Más tiempo",1.5],calm:["Sin prisa",2.5]};
+const TL=n=>Math.round(n*(TMODES[S.tmode]||TMODES.normal)[1]);
+const PEN=n=>S.tmode==="calm"?0:S.tmode==="mas"?n/2:n;
+const penTxt=n=>PEN(n)?` −${String(PEN(n)).replace(".",",")} s`:"";
+const TIMED=["crono","unir","traduce"];
+function applyReading(){
+  const h=document.documentElement.classList;
+  h.toggle("easy",!!S.easy);h.toggle("ipa",!!S.ipa);h.toggle("hl",S.hl!==false);
+}
 function mark(v,ok){
   askPersist();
   let l=lv(v);
+  if(ok==="near"){ // casi: solo ortografía; ni sube ni baja de nivel y no rompe la racha
+    if(l===0)S.lv[v.inf]=2;
+    save();stats(v);return;
+  }
   if(ok){l=l<=1?2:Math.min(4,l+1);S.streak++;S.best=Math.max(S.best,S.streak);S.ok++;}
   else{l=1;S.streak=0;S.everFailed=true;}
   S.lv[v.inf]=l;save();stats(v);checkAch();
@@ -1405,6 +1465,16 @@ function tone(kind,combo=0){
   }catch(e){}
 }
 
+// v47: resalta la parte de la palabra que cambia respecto al infinitivo
+function chgOne(a,b){
+  if(!b||b==="—"||a===b)return esc(b||"");
+  let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+  let q=0;while(q<a.length-p&&q<b.length-p&&a[a.length-1-q]===b[b.length-1-q])q++;
+  const mid=b.slice(p,b.length-q);if(!mid)return esc(b);
+  return esc(b.slice(0,p))+`<span class="chg">${esc(mid)}</span>`+esc(b.slice(b.length-q));
+}
+const chgHTML=(inf,w)=>String(w).split("/").map(x=>{const t=x.trim();return x.replace(t,chgOne(inf,t));}).join("/");
+
 // frases de ejemplo
 function exHTML(v){
   const e=EX[v.inf];if(!e)return "";
@@ -1486,6 +1556,8 @@ function resumeInfo(){
 $("resBtn").onclick=()=>go(resumeInfo());
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go);});
 $("progBtn").onclick=()=>go("progreso");
+$("hoyBtn").onclick=()=>{HOYLIST=null;HOYNAME=null;go("hoy");};
+$("mine").addEventListener("toggle",()=>{S.mineOpen=$("mine").open;save();});
 
 // ---------- tema ----------
 const TNAME={auto:"Automático",light:"Claro",dark:"Oscuro"};
@@ -1511,7 +1583,7 @@ function applyTheme(){
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);}catch(e){}
 
 // ---------- navegación (con el botón Atrás del móvil) ----------
-const TITLES={juegos:"🎮 Jugar",traduce:"🔀 Une las parejas",unir:"🔗 Une las tres formas",torre:"🧱 Ordena la torre",hueco:"🎯 Arrastra al hueco",crono:"⏱️ Contrarreloj",parejas:"🧩 Parejas de tres",ahorcado:"🔤 Ahorcado",duelo:"⚔️ Duelo",estudiar:"📖 Estudiar",tarjetas:"🃏 Tarjetas",escribir:"✍️ Escribir",elegir:"🎯 Elegir",examen:"📝 Examen",fallos:"🔁 Mis fallos",progreso:"📊 Mi progreso",formas:"💡 Las tres formas",logros:"🏆 Logros",ajustes:"⚙️ Ajustes"};
+const TITLES={juegos:"🎮 Jugar",traduce:"🔀 Une las parejas",unir:"🔗 Une las tres formas",torre:"🧱 Ordena la torre",hueco:"🎯 Arrastra al hueco",hoy:"⭐ Hoy",familias:"🔊 Familias de verbos",crono:"⏱️ Contrarreloj",parejas:"🧩 Parejas de tres",ahorcado:"🔤 Ahorcado",duelo:"⚔️ Duelo",estudiar:"📖 Estudiar",tarjetas:"🃏 Tarjetas",escribir:"✍️ Escribir",elegir:"🎯 Elegir",examen:"📝 Examen",fallos:"🔁 Mis fallos",progreso:"📊 Mi progreso",formas:"💡 Las tres formas",logros:"🏆 Logros",ajustes:"⚙️ Ajustes"};
 function setTab(t){
   S.homeTab=t;save();
   const play=t==="jugar";
@@ -1525,17 +1597,17 @@ $("homeTabs").onclick=e=>{const b=e.target.closest("[role=tab]");if(b)setTab(b.d
 $("homeTabs").onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const t=S.homeTab==="jugar"?"aprender":"jugar";setTab(t);$(t==="jugar"?"tabPlay":"tabLearn").focus();}};
 // "Jugar" y "Otros juegos" llevan al inicio con la pestaña Jugar
 function go(v){
-  if(v==="juegos"){S.homeTab="jugar";save();v="inicio";}
+  if(v==="juegos"){S.homeTab="jugar";S.mineOpen=true;save();v="inicio";}
   if(v==="inicio"){if(location.hash)history.pushState("",document.title,location.pathname+location.search);render("inicio");return;}
   if(location.hash!=="#"+v)location.hash=v;else render(v);
 }
 addEventListener("hashchange",()=>render());
 let allowLeave=false;
-function quizBusy(){return ["examen","fallos"].includes(view)&&Q.list&&Q.list.length>0&&Q.i<Q.list.length&&(Q.i>0||Q.checked);}
+function quizBusy(){return ["examen","fallos","hoy"].includes(view)&&Q.list&&Q.list.length>0&&Q.i<Q.list.length&&(Q.i>0||Q.checked);}
 function leaveText(){const done=Q.i+(Q.checked?1:0);return `Llevas ${done} de ${Q.list.length} verbos. Si sales ahora, ${Q.mode==="examen"?"este examen no contará":"perderás este repaso"}.`;}
 function render(force){
   let h=force||location.hash.slice(1)||"inicio";
-  if(h==="juegos"){S.homeTab="jugar";h="inicio";}
+  if(h==="juegos"){S.homeTab="jugar";S.mineOpen=true;h="inicio";}
   const target=TITLES[h]?h:"inicio";
   if(target!==view&&(quizBusy()||gameBusy())&&!allowLeave){
     history.pushState(null,"",location.pathname+location.search+"#"+view);
@@ -1553,14 +1625,15 @@ function render(force){
   document.querySelectorAll("#v-screen .panel").forEach(p=>p.classList.add("hidden"));
   if(!PLAY[view])$("p-game").innerHTML="";
   document.documentElement.classList.toggle("play",!!PLAY[view]||(home&&S.homeTab==="jugar"));
-  if(home){stats();setTab(S.homeTab==="jugar"?"jugar":"aprender");window.scrollTo(0,0);return;}
+  if(home){$("mine").open=!!S.mineOpen;stats();setTab(S.homeTab==="jugar"?"jugar":"aprender");window.scrollTo(0,0);return;}
   $("stitle").textContent=TITLES[view];
-  $("grpSel").classList.toggle("hidden",["fallos","logros","ajustes","parejas","progreso","formas"].includes(view));
+  $("grpSel").classList.toggle("hidden",["fallos","logros","ajustes","parejas","progreso","formas","hoy","familias"].includes(view));
   const show=id=>$(id).classList.remove("hidden");
   if(view==="estudiar"){show("p-estudiar");renderRows();}
   if(view==="tarjetas"){show("p-tarjetas");startCards();}
   if(view==="elegir"){show("p-elegir");startChoice();}
-  if(["escribir","examen","fallos"].includes(view)){show("p-write");quizStart(view);}
+  if(["escribir","examen","fallos","hoy"].includes(view)){show("p-write");quizStart(view);}
+  if(view==="familias"){show("p-familias");renderFams();}
   if(PLAY[view]){show("p-game");PLAY[view]();}
   if(view==="progreso"){show("p-progreso");stats();}
   if(view==="formas"){show("p-formas");S.intro=1;save();}
@@ -1595,9 +1668,9 @@ const rowHTML=(v,full=true)=>{
   const hp=full&&pressed("hPast"),hpp=full&&pressed("hPart"),hes=full&&pressed("hEs");
   const i=V.indexOf(v),open=full&&openRows.has(i);
   return `<div class="vitem ${open?"open":""}" data-i="${i}"><div class="vrow">
-    <div class="f a ${full?"tap":""}" ${full?`role="button" tabindex="0" aria-expanded="${open}" aria-label="${v.inf}: ver frases de ejemplo"`:""}><b lang="en">${v.inf}${full?`<span class="lvl l${lv(v)}" aria-hidden="true"></span><span class="chev" aria-hidden="true">▾</span>`:""}</b><small>${v.phI}</small></div>
-    <div class="f b ${hp?"mask":""}"><b lang="en">${v.past}</b><small>${v.phP}</small></div>
-    <div class="f c ${hpp?"mask":""}"><b lang="en">${v.part}</b><small>${v.phPP}</small></div>
+    <div class="f a ${full?"tap":""}" ${full?`role="button" tabindex="0" aria-expanded="${open}" aria-label="${v.inf}: ver frases de ejemplo"`:""}><b lang="en">${v.inf}${full?`<span class="lvl l${lv(v)}" aria-hidden="true"></span><span class="chev" aria-hidden="true">▾</span>`:""}</b><small class="ph">${v.phI}</small></div>
+    <div class="f b ${hp?"mask":""}"><b lang="en">${chgHTML(v.inf,v.past)}</b><small class="ph">${v.phP}</small></div>
+    <div class="f c ${hpp?"mask":""}"><b lang="en">${chgHTML(v.inf,v.part)}</b><small class="ph">${v.phPP}</small></div>
     ${full?"":`<div class="f d esrow">${v.es}</div>`}
     ${full?`<div class="f d ${hes?"mask":""}"><span>${v.es}</span></div>
     <button class="spk" aria-label="Escuchar ${v.inf}">🔊</button>`:""}
@@ -1630,7 +1703,7 @@ function showCard(){
   const v=cards[ci];$("flip").classList.remove("on");$("cEx").classList.add("hidden");
   $("cCount").textContent=`Tarjeta ${ci+1} de ${cards.length}`;
   $("cEs").textContent=v.es;$("cInf").textContent=v.inf;$("cPh").textContent=v.phI;
-  setTimeout(()=>{$("cB1").textContent=v.inf;$("cB2").textContent=v.past;$("cB3").textContent=v.part;$("cEx").innerHTML=exHTML(v);},250);
+  setTimeout(()=>{$("cB1").textContent=v.inf;$("cB2").innerHTML=chgHTML(v.inf,v.past);$("cB3").innerHTML=chgHTML(v.inf,v.part);$("cEx").innerHTML=exHTML(v);},250);
 }
 function flipCard(){$("flip").classList.toggle("on");$("cEx").classList.toggle("hidden",!$("flip").classList.contains("on"));}
 $("flip").onclick=flipCard;
@@ -1649,6 +1722,33 @@ function cardAnswer(ok){
 }
 $("cYes").onclick=()=>cardAnswer(true);
 $("cNo").onclick=()=>cardAnswer(false);
+
+
+// ---------- v47: familias de verbos (sonido y ortografía parecidos) ----------
+const FAMS=[
+ {id:"ought",c:"b",name:"-ought / -aught",ex:"think · thought · thought",tip:"Pasado y participio iguales, y suenan /ɔːt/.",vs:["bring","buy","catch","fight","teach","think"]},
+ {id:"iau",c:"a",name:"i → a → u",ex:"sing · sang · sung",tip:"La vocal cambia de i a a y a u.",vs:["begin","drink","ring","sing","swim"]},
+ {id:"ew",c:"c",name:"-ew → -own",ex:"know · knew · known",tip:"El pasado hace -ew y el participio acaba en -n.",vs:["blow","draw","fly","grow","know","throw"]},
+ {id:"oken",c:"b",name:"o … -en",ex:"speak · spoke · spoken",tip:"El pasado lleva una o y el participio acaba en -en.",vs:["break","choose","freeze","speak","steal","wake"]},
+ {id:"iven",c:"a",name:"-ive / -ide → -iven / -idden",ex:"give · gave · given",tip:"El participio acaba en -en y a veces duplica la d.",vs:["bite","drive","forgive","give","hide","ride"]},
+ {id:"corta",c:"c",name:"Vocal corta + t / d",ex:"keep · kept · kept",tip:"La vocal se acorta y el pasado acaba en t o d. Pasado y participio son iguales.",vs:["build","feel","keep","leave","lend","send","sleep","spend"]},
+ {id:"old",c:"b",name:"-ound / -old / -ood",ex:"find · found · found",tip:"Pasado y participio iguales, con o o ou.",vs:["find","hold","sell","stand","tell","understand"]}
+];
+function renderFams(){
+  const el=$("p-familias");
+  el.innerHTML=`<p class="fintro">Muchos verbos irregulares cambian de la misma manera. Aprende la familia entera de una vez y te será más fácil recordarlos. Toca un verbo para oírlo.</p>`+FAMS.map(f=>{
+    const vs=f.vs.map(n=>V.find(v=>v.inf===n)).filter(Boolean);
+    return `<article class="fcard ${f.c}"><h3><span lang="en">${f.name}</span></h3><p class="fex" lang="en">${f.ex}</p><p style="margin:0">${f.tip}</p>
+      <div class="famv" lang="en">${vs.map(v=>`<button class="famchip" data-say="${v.inf}" aria-label="Escuchar ${v.inf}">${v.inf} · ${chgHTML(v.inf,v.past)} · ${chgHTML(v.inf,v.part)}<small lang="es">${v.es}</small></button>`).join("")}</div>
+      <button class="btn v" data-fam="${f.id}">Practicar esta familia (${vs.length})</button></article>`;
+  }).join("");
+  el.onclick=e=>{
+    const c=e.target.closest("[data-say]");if(c){const v=V.find(x=>x.inf===c.dataset.say);if(v)sayAll(v);return;}
+    const b=e.target.closest("[data-fam]");if(!b)return;
+    const f=FAMS.find(x=>x.id===b.dataset.fam);
+    HOYLIST=shuffle(f.vs.map(n=>V.find(v=>v.inf===n)).filter(Boolean));HOYNAME="Familia "+f.name;go("hoy");
+  };
+}
 
 // ---------- escribir / examen / fallos ----------
 let Q={};
@@ -1669,7 +1769,21 @@ function quizStart(mode){
       const n=+b.dataset.n||pool().length;Q={mode,list:shuffle(pool()).slice(0,n),i:0,ok:0,wrong:[]};quizQ();};
     return;
   }
+  if(mode==="hoy"){
+    const list=HOYLIST||pickToday(),title=HOYNAME||"Hoy",fam=!!HOYNAME;HOYLIST=null;HOYNAME=null;
+    Q={mode,list,i:0,ok:0,wrong:[],near:[],title,fam};return quizQ();
+  }
   Q={mode,list:[],i:0,ok:0,wrong:[]};quizQ();
+}
+let HOYLIST=null,HOYNAME=null;
+function pickToday(n=5){
+  const p=pool().slice(),out=[];
+  while(out.length<n&&p.length){
+    const w=p.map(v=>[6,8,4,2,1][lv(v)]);let t=w.reduce((a,b)=>a+b,0)*Math.random(),k=0;
+    for(;k<p.length-1;k++){t-=w[k];if(t<=0)break;}
+    out.push(p.splice(k,1)[0]);
+  }
+  return out;
 }
 function nextPractice(){
   const p=pool(),w=p.map(v=>[v,[6,8,4,2,1][lv(v)]]);
@@ -1687,7 +1801,7 @@ function quizQ(){
   Q.cur={v,given};
   const head=Q.mode==="escribir"
     ?`<div class="qtop"><span>Práctica libre · ${Q.ok} aciertos</span><span>🔥 ${S.streak}</span></div><div class="track"><i style="width:${Math.min(100,S.streak*10)}%"></i></div>`
-    :`<div class="qtop"><span>${Q.mode==="examen"?"Examen":"Repaso de fallos"} · ${Q.i+1} de ${Q.list.length}</span><span>${Q.ok} aciertos</span></div><div class="track"><i style="width:${Q.i/Q.list.length*100}%"></i></div>`;
+    :`<div class="qtop"><span>${Q.mode==="examen"?"Examen":Q.mode==="hoy"?esc(Q.title):"Repaso de fallos"} · ${Q.i+1} de ${Q.list.length}</span><span>${Q.ok} aciertos</span></div><div class="track"><i style="width:${Q.i/Q.list.length*100}%"></i></div>`;
   box.innerHTML=head+`
     <div class="ask"><span class="es">${v.es}</span><div class="big" lang="en">${v[FORMS[given][0]]}</div><div class="how">Escribe las formas que faltan</div></div>
     <form id="qf" autocomplete="off"><div class="slots">${FORMS.map(([k,l,c],i)=>`<div class="slot ${c}"><label for="f${i}">${l}</label>
@@ -1704,34 +1818,48 @@ function quizQ(){
   $("qf").onsubmit=e=>{e.preventDefault();Q.checked?quizNext():quizCheck();};
 }
 function quizCheck(){
-  const{v}=Q.cur;let all=true,firstHint="";
+  const{v}=Q.cur;let all=true,anyBad=false,firstHint="";
   FORMS.forEach(([k],i)=>{
     const inp=$("f"+i);if(inp.readOnly)return;
     const ok=correct(inp.value,v[k]);
-    inp.classList.add(ok?"ok":"bad");inp.readOnly=true;
-    if(!ok){
-      all=false;const h=hint(v,k,inp.value);if(!firstHint)firstHint=h;
-      $("s"+i).innerHTML=`<span lang="en">${v[k]}</span>${h?`<span class="hintx">${h}</span>`:""}`;
-      inp.parentElement.classList.add("shake");
-    }
+    inp.readOnly=true;
+    if(ok){inp.classList.add("ok");return;}
+    all=false;const h=hint(v,k,inp.value);
+    const near=h.startsWith("Casi");
+    if(near)inp.classList.add("near");else{inp.classList.add("bad");anyBad=true;inp.parentElement.classList.add("shake");}
+    if(!firstHint)firstHint=h;
+    $("s"+i).className="fix"+(near?" near":"");
+    $("s"+i).innerHTML=`<span lang="en">${v[k]}</span>${h?`<span class="hintx">${h}</span>`:""}`;
   });
-  Q.checked=true;mark(v,all);tone(all);
-  if(all){Q.ok++;trainOf(v);}else Q.wrong.push(v);
-  const m=$("qMsg");m.className="say "+(all?"ok":"bad");
-  m.textContent=all?cheer():(firstHint||"Casi. Mira la corrección en rojo.");
+  const res=all?true:(anyBad?false:"near");
+  Q.checked=true;mark(v,res);if(res!=="near")tone(res===true);
+  if(res===true){Q.ok++;trainOf(v);}else if(res==="near")(Q.near=Q.near||[]).push(v);else Q.wrong.push(v);
+  const m=$("qMsg");m.className="say "+(res===true?"ok":res==="near"?"near":"bad");
+  m.textContent=res===true?cheer():res==="near"?"¡Casi! Te sabes el verbo; solo falla una letra. Mira cómo se escribe.":(firstHint||"Casi. Mira la corrección en rojo.");
   $("qEx").innerHTML=exHTML(v);$("qEx").classList.remove("hidden");
   $("qGo").textContent="Siguiente";$("qGo").focus();
-  if(all)sayAll(v);
+  if(res===true)sayAll(v);
 }
 function quizNext(){Q.checked=false;Q.i++;quizQ();}
 function quizEnd(){
-  const n=Q.list.length,nota=Math.round(Q.ok/n*100)/10;
+  const n=Q.list.length,nNear=(Q.near||[]).length,nota=Math.round((Q.ok+nNear/2)/n*100)/10;
+  if(Q.mode==="hoy"){
+    $("p-write").innerHTML=`<div class="center"><div class="grade" style="font-size:64px" aria-hidden="true">⭐</div>
+      <h2>${Q.fam?"¡Familia repasada!":"¡Hecho por hoy!"}</h2><p>${Q.ok} de ${n} verbos completos${nNear?` · ${nNear} con fallo de una letra`:""}</p>
+      ${(Q.wrong.length||nNear)?`<h3 style="font-size:17px;margin-top:10px">Para mirar otra vez</h3><div class="misses">${[...Q.wrong,...(Q.near||[])].map(v=>rowHTML(v,false)).join("")}</div>`:""}
+      <div class="pick"><button class="btn v" id="again">${Q.fam?"Repetir la familia":"Otros "+n+" verbos"}</button><button class="btn w" id="toHome">Inicio</button></div></div>`;
+    $("again").onclick=()=>{HOYLIST=Q.fam?shuffle(Q.list):null;HOYNAME=Q.fam?Q.title:null;quizStart("hoy");};
+    $("toHome").onclick=()=>go("inicio");
+    if(Q.ok===n)confetti();
+    return;
+  }
   if(Q.mode==="examen"){S.exams++;if(n>=10)S.bestGrade=Math.max(S.bestGrade,nota);save();checkAch();}
   const msg=nota>=9?"¡Sobresaliente, Adela!":nota>=7?"¡Notable! Vas muy bien.":nota>=5?"Aprobado. Repasa los fallos y sube nota.":"Hoy toca repasar. Mañana sale mejor.";
   const col=nota>=9?"var(--ok-x)":nota>=7?"var(--inf-x)":nota>=5?"var(--ink)":"var(--bad-x)";
   $("p-write").innerHTML=`<div class="center">
     <p style="margin:0 auto">Tu nota</p><div class="grade" style="color:${col}">${String(nota).replace(".",",")}</div>
-    <h2>${msg}</h2><p>${Q.ok} de ${n} verbos completos</p>
+    <h2>${msg}</h2><p>${Q.ok} de ${n} verbos completos${nNear?` · ${nNear} con fallo de una letra (medio punto cada uno)`:""}</p>
+    ${nNear?`<h3 style="font-size:17px;margin-top:10px">Casi: revisa la ortografía</h3><div class="misses">${Q.near.map(v=>rowHTML(v,false)).join("")}</div>`:""}
     ${Q.wrong.length?`<h3 style="font-size:17px;margin-top:10px">Para repasar</h3><div class="misses">${Q.wrong.map(v=>rowHTML(v,false)).join("")}</div>`:""}
     <div class="pick"><button class="btn v" id="again">${Q.mode==="fallos"?"Seguir repasando":"Hacer otro examen"}</button>${Q.wrong.length&&Q.mode!=="fallos"?`<button class="btn w" id="toRev">Repasar fallos</button>`:""}</div></div>`;
   $("again").onclick=()=>quizStart(Q.mode==="fallos"?"fallos":"examen");
@@ -1757,7 +1885,7 @@ function choiceQ(){
   $("chScore").textContent=`${C.ok} aciertos · 🔥 ${S.streak}`;
   $("chEs").textContent=v.es;$("chQ").textContent=v.inf;
   $("chAsk").innerHTML=k==="past"?`¿Cuál es el <b style="color:var(--past-x)">past simple</b>?`:`¿Cuál es el <b style="color:var(--part-x)">past participle</b>?`;
-  $("chMsg").textContent="";$("chMsg").className="say";$("chEx").classList.add("hidden");
+  $("chMsg").textContent="";$("chMsg").className="say";$("chEx").classList.add("hidden");$("chNextWrap").classList.add("hidden");
   $("chOpts").innerHTML=choices.map(c=>`<button class="opt">${c}</button>`).join("");
   $("chOpts").onclick=e=>{
     const b=e.target.closest(".opt");if(!b||C.done)return;C.done=true;
@@ -1769,13 +1897,17 @@ function choiceQ(){
     $("chMsg").textContent=ok?cheer():(hint(v,k,b.textContent)||`Era: ${right}`);
     $("chEx").innerHTML=exHTML(v);$("chEx").classList.remove("hidden");
     speakForm(v,k);
-    setTimeout(()=>{C.done=false;if(view==="elegir")choiceQ();},ok?1800:3400);
+    const tok=C.tok=(C.tok||0)+1;
+    const goNext=()=>{$("chNextWrap").classList.add("hidden");C.done=false;if(view==="elegir")choiceQ();};
+    $("chNext").onclick=goNext;
+    if(S.autonext)setTimeout(()=>{if(C.done&&C.tok===tok)goNext();},ok?4500:7000);
+    else{$("chNextWrap").classList.remove("hidden");$("chNext").focus({preventScroll:true});}
   };
 }
 
 // ---------- juegos ----------
 const GAMES=[
- ["crono","⏱️","Contrarreloj","60 segundos: ¿la terna es correcta o tiene una trampa?",r=>`${r} puntos`],
+ ["crono","⏱️","Contrarreloj","A contrarreloj: ¿la terna es correcta o tiene una trampa?",r=>`${r} puntos`],
  ["parejas","🧩","Parejas de tres","Encuentra las tres formas de cada verbo con los menos movimientos posibles.",r=>`${r} movimientos`],
  ["ahorcado","🔤","Ahorcado","Adivina la forma del verbo letra a letra.",r=>`${r} seguidas`],
  ["unir","🔗","Une las tres formas","Une con el dedo infinitivo → pasado → participio. Sin escribir.",r=>`${r} verbos`],
@@ -1826,6 +1958,7 @@ const buzz=ok=>{try{navigator.vibrate&&navigator.vibrate(ok?12:[40,30,40]);}catc
 
 // ---- trampas realistas (errores típicos de examen) ----
 function misspell(w){
+  if(!S.traps)return null;
   const c=[];
   if(/ght/.test(w))c.push(w.replace("ght","gt"),w.replace("ght","ht"));
   if(/(tt|nn|dd|ll|mm|pp|ss)/.test(w))c.push(w.replace(/(tt|nn|dd|ll|mm|pp|ss)/,m=>m[0]));
@@ -1860,6 +1993,7 @@ function makeTrap(v){
 // ---- récords ----
 function setRecord(key,val,lowerBetter){
   S.rec=S.rec||{};const old=S.rec[key];
+  if(TIMED.includes(String(key).split("-")[0])&&S.tmode&&S.tmode!=="normal"){S.games=(S.games||0)+1;save();return false;}
   const better=old==null||(lowerBetter?val<old:val>old);
   if(better&&val>0)S.rec[key]=val;
   S.games=(S.games||0)+1;save();
@@ -1956,10 +2090,10 @@ function renderGames(el=$("playInner")){
 // ===== 2. Contrarreloj: correcto o trampa =====
 function playCrono(){
   const G=newGame("crono");
-  gameIntro("crono",["Verás un verbo con sus tres formas.","Pulsa <b style='color:var(--ok-x)'>✓ Correcto</b> si está bien o <b style='color:var(--bad-x)'>✗ Trampa</b> si hay algo mal. Ojo con las faltas de ortografía.","Con el teclado: flecha derecha = correcto, flecha izquierda = trampa.","Aciertos seguidos multiplican los puntos. Cada fallo resta 3 segundos."],"",()=>countdown(start));
+  gameIntro("crono",["Verás un verbo con sus tres formas.","Pulsa <b style='color:var(--ok-x)'>✓ Correcto</b> si está bien o <b style='color:var(--bad-x)'>✗ Trampa</b> si hay algo mal. "+(S.traps?" Ojo con las faltas de ortografía.":"")+"","Con el teclado: flecha derecha = correcto, flecha izquierda = trampa.","Aciertos seguidos multiplican los puntos."+(PEN(3)?" Cada fallo resta "+String(PEN(3)).replace(".",",")+" segundos.":" Los fallos no restan tiempo.")],"",()=>countdown(start));
   function start(){
-    G.running=true;G.score=0;let combo=0,left=60,item=null,lock=false,lastTick=Date.now();
-    $("p-game").innerHTML=`<div class="ghud"><span>⭐ <b id="gScore">0</b></span><span id="gCombo"></span><span>⏱️ <b id="gTime">60</b> s</span>${pauseButton()}</div>
+    G.running=true;G.score=0;let combo=0,T0=TL(60),left=T0,item=null,lock=false,lastTick=Date.now();
+    $("p-game").innerHTML=`<div class="ghud"><span>⭐ <b id="gScore">0</b></span><span id="gCombo"></span><span>⏱️ <b id="gTime">${T0}</b> s</span>${pauseButton()}</div>
       <div class="track"><i id="gBar" style="width:100%"></i></div>
       <div class="ask"><span class="es" id="cEs2"></span><div id="cTrip"></div></div>
       <div class="tfbtns"><button class="btn r tf" id="tfNo">✗ Trampa</button><button class="btn g tf" id="tfYes">✓ Correcto</button></div>
@@ -1976,14 +2110,14 @@ function playCrono(){
       const right=said===item.ok;mark(item.v,right);tone(right,combo+1);buzz(right);
       if(right){combo++;const m=combo>=10?3:combo>=5?2:1;G.score+=m;$("gScore").textContent=G.score;$("gCombo").textContent=m>1?`🔥 x${m}`:"";
         burst($(said?"tfYes":"tfNo"));$("cMsg").className="say ok";$("cMsg").textContent=item.ok?"¡Correcto!":"¡Bien visto, era trampa!";GT(next,350);}
-      else{combo=0;left=Math.max(0,left-3);missed(item.v);$("gCombo").textContent="";
-        $("cMsg").className="say bad";$("cMsg").innerHTML=item.ok?"Era correcta. −3 s":"Era trampa. Arriba tienes las formas correctas. −3 s";
+      else{combo=0;left=Math.max(0,left-PEN(3));missed(item.v);$("gCombo").textContent="";
+        $("cMsg").className="say bad";$("cMsg").innerHTML=item.ok?"Era correcta."+penTxt(3):"Era trampa. Arriba tienes las formas correctas."+penTxt(3);
         $("cTrip").innerHTML=triple([item.v.inf,item.v.past,item.v.part],"big");GT(next,1500);}
     }
     $("tfYes").onclick=()=>answer(true);$("tfNo").onclick=()=>answer(false);
     gOn(document,"keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();answer(true);}if(e.key==="ArrowLeft"){e.preventDefault();answer(false);}});
     GI(()=>{const now=Date.now();if(!G.paused)left-=(now-lastTick)/1000;lastTick=now;
-      $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/60*100)+"%";
+      $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/T0*100)+"%";
       if(left<=0&&G.running){G.running=false;gameOver("crono",G.score,"Puntos",G.score,false);}},100);
     next();
   }
@@ -2153,10 +2287,10 @@ function makeDraggable(el,zoneSel,onDrop,onTap){
 // ===== 7. Une las tres formas =====
 function playLink(){
   const G=newGame("unir");
-  gameIntro("unir",["En el tablero hay fichas con las formas de 3 verbos, mezcladas.","Une con el dedo las tres formas de un verbo <b>en orden</b>: infinitivo → pasado → participio. También puedes tocarlas una a una.","Cada verbo unido suma un punto. Tienes 60 segundos."],"",()=>countdown(start));
+  gameIntro("unir",["En el tablero hay fichas con las formas de 3 verbos, mezcladas.","Une con el dedo las tres formas de un verbo <b>en orden</b>: infinitivo → pasado → participio. También puedes tocarlas una a una.","Cada verbo unido suma un punto. Tienes "+TL(60)+" segundos."],"",()=>countdown(start));
   function start(){
-    G.running=true;G.score=0;let left=60,lastTick=Date.now(),path=[],board=[],drawing=false,combo=0;
-    $("p-game").innerHTML=`<div class="ghud"><span>🔗 <b id="gScore">0</b></span><span id="gCombo"></span><span>⏱️ <b id="gTime">60</b> s</span>${pauseButton()}</div>
+    G.running=true;G.score=0;let T0=TL(60),left=T0,lastTick=Date.now(),path=[],board=[],drawing=false,combo=0;
+    $("p-game").innerHTML=`<div class="ghud"><span>🔗 <b id="gScore">0</b></span><span id="gCombo"></span><span>⏱️ <b id="gTime">${T0}</b> s</span>${pauseButton()}</div>
       <div class="track"><i id="gBar" style="width:100%"></i></div>
       <div class="lboard" id="lb"><svg class="lline" id="lline" aria-hidden="true"></svg><div class="lgrid" id="lg"></div></div>
       <div class="say" id="lMsg" role="status" aria-live="polite">Une infinitivo → pasado → participio</div>`;
@@ -2212,7 +2346,7 @@ function playLink(){
     gOn(lg,"keydown",e=>{const t=e.target.closest(".ltile");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();add(+t.dataset.i);}});
     gOn(window,"resize",draw);
     GI(()=>{const now=Date.now();if(!G.paused)left-=(now-lastTick)/1000;lastTick=now;
-      $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/60*100)+"%";
+      $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/T0*100)+"%";
       if(left<=0&&G.running){G.running=false;gameOver("unir",G.score,"Verbos unidos",G.score,false);}},100);
     newBoard();
   }
@@ -2331,10 +2465,10 @@ function playGap(){
 // ===== 10. Une las parejas (traducción) =====
 function playTranslate(){
   const G=newGame("traduce");
-  gameIntro("traduce",["Dos columnas: palabras en inglés (en cualquier forma: infinitivo, pasado o participio) y su significado en castellano.","Toca una de cada lado para unirlas, o arrastra una línea de una a otra.","Cada 5 parejas cambia la dirección: castellano a la izquierda e inglés a la derecha.","Tienes 90 segundos. Cada error resta 2 segundos."],"",()=>countdown(start));
+  gameIntro("traduce",["Dos columnas: palabras en inglés (en cualquier forma: infinitivo, pasado o participio) y su significado en castellano.","Toca una de cada lado para unirlas, o arrastra una línea de una a otra.","Cada 5 parejas cambia la dirección: castellano a la izquierda e inglés a la derecha.","Tienes "+TL(90)+" segundos."+(PEN(2)?" Cada error resta "+String(PEN(2)).replace(".",",")+" segundos.":" Los errores no restan tiempo.")],"",()=>countdown(start));
   function start(){
-    G.running=true;G.score=0;let left=90,lastTick=Date.now(),round=0,sel=null,pairs=[],done=0,combo=0,dragLine=null;
-    $("p-game").innerHTML=`<div class="ghud"><span>🔀 <b id="gScore">0</b></span><span id="gCombo"></span><span>⏱️ <b id="gTime">90</b> s</span>${pauseButton()}</div>
+    G.running=true;G.score=0;let T0=TL(90),left=T0,lastTick=Date.now(),round=0,sel=null,pairs=[],done=0,combo=0,dragLine=null;
+    $("p-game").innerHTML=`<div class="ghud"><span>🔀 <b id="gScore">0</b></span><span id="gCombo"></span><span>⏱️ <b id="gTime">${T0}</b> s</span>${pauseButton()}</div>
       <div class="track"><i id="gBar" style="width:100%"></i></div>
       <div class="tdir" id="tDir"></div>
       <div class="tboard" id="tb"><svg class="lline tlines" id="tl" aria-hidden="true"></svg><div class="tcol" id="tcL"></div><div class="tcol" id="tcR"></div></div>
@@ -2380,11 +2514,11 @@ function playTranslate(){
         $("tMsg").className="say ok";$("tMsg").innerHTML=`<span lang="en">${p.v.inf} – ${p.v.past} – ${p.v.part}</span> <span class="esm">(${p.v.es})</span>`;
         if(done===5)GT(newRound,700);
       }else{
-        combo=0;left=Math.max(0,left-2);$("gCombo").textContent="";
+        combo=0;left=Math.max(0,left-PEN(2));$("gCombo").textContent="";
         const en=a.querySelector('[lang="en"]')?a:b;const pv=pairs[+en.dataset.i];
         mark(pv.v,false);missed(pv.v);tone(false);buzz(false);
         [a,b].forEach(x=>{x.classList.add("bad");GT(()=>x.classList.remove("bad"),600);});
-        $("tMsg").className="say bad";$("tMsg").innerHTML=`<span lang="en">${pv.w}</span> es <b>${pv.v.es}</b>. −2 s`;
+        $("tMsg").className="say bad";$("tMsg").innerHTML=`<span lang="en">${pv.w}</span> es <b>${pv.v.es}</b>.${penTxt(2)}`;
       }
     }
     // tocar o arrastrar una línea
@@ -2405,7 +2539,7 @@ function playTranslate(){
       if(sel&&sel.dataset.side!==t.dataset.side)tryMatch(sel,t);else select(t);});
     gOn(window,"resize",()=>{$("tl").innerHTML="";[...$("tcL").children].filter(x=>x.classList.contains("ok")).forEach(a=>{const b=[...$("tcR").children].find(y=>y.dataset.i===a.dataset.i);if(b)lineBetween(a,b,"ok");});});
     GI(()=>{const now=Date.now();if(!G.paused)left-=(now-lastTick)/1000;lastTick=now;
-      $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/90*100)+"%";
+      $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/T0*100)+"%";
       if(left<=0&&G.running){G.running=false;gameOver("traduce",G.score,"Parejas unidas",G.score,false);}},100);
     newRound();
   }
@@ -2474,6 +2608,20 @@ function renderSettings(){
     <div class="seg" id="themeSeg" role="group" aria-label="Tema">${["auto","light","dark"].map(t=>`<button data-t="${t}" class="${S.theme===t?"on":""}" aria-pressed="${S.theme===t}">${{auto:"🌓",light:"☀️",dark:"🌙"}[t]} ${TNAME[t]}</button>`).join("")}</div></div>
   <div class="set"><h3>Tamaño de letra</h3><p>Automático usa el tamaño de texto que tengas elegido en el iPhone.</p>
     <div class="seg" id="sizeSeg" role="group" aria-label="Tamaño de letra">${["auto","1","1.15","1.3"].map(t=>`<button data-s="${t}" class="${String(S.textSize||"auto")===t?"on":""}" aria-pressed="${String(S.textSize||"auto")===t}">${TSIZE[t]}</button>`).join("")}</div></div>
+  <div class="set"><h3>Lectura</h3><p>Ayudas para leer con más comodidad.</p>
+    <button class="switch" id="easySw" role="switch" aria-checked="${!!S.easy}"><i></i>Letra fácil de leer: ${S.easy?"Sí":"No"}</button>
+    <p style="margin:6px 0 14px">Cambia a la letra Lexend y deja más espacio entre letras, palabras y líneas.</p>
+    <button class="switch" id="ipaSw" role="switch" aria-checked="${!!S.ipa}"><i></i>Pronunciación escrita: ${S.ipa?"Sí":"No"}</button>
+    <p style="margin:6px 0 14px">Los símbolos como /ɪ/ salen ocultos. El botón 🔊 suena siempre.</p>
+    <button class="switch" id="hlSw" role="switch" aria-checked="${S.hl!==false}"><i></i>Marcar lo que cambia: ${S.hl!==false?"Sí":"No"}</button>
+    <p style="margin:6px 0 0">En <span lang="en">s<span class="chg">a</span>ng</span> se marca la parte que cambia respecto a <span lang="en">sing</span>.</p></div>
+  <div class="set"><h3>Ritmo</h3><p>Tiempo en los juegos con cuenta atrás.</p>
+    <div class="seg" id="tmSeg" role="group" aria-label="Tiempo en los juegos">${["normal","mas","calm"].map(t=>`<button data-m="${t}" class="${(S.tmode||"normal")===t?"on":""}" aria-pressed="${(S.tmode||"normal")===t}">${TMODES[t][0]}<small>${{normal:"el de siempre",mas:"×1,5",calm:"×2,5, sin restar"}[t]}</small></button>`).join("")}</div>
+    <p style="margin:10px 0 14px">Con más tiempo no cuentan los récords de esos juegos.</p>
+    <button class="switch" id="autoSw" role="switch" aria-checked="${!!S.autonext}"><i></i>Pasar sola a la siguiente pregunta: ${S.autonext?"Sí":"No"}</button>
+    <p style="margin:6px 0 14px">Si está en «No», tú pulsas «Siguiente» cuando termines de leer.</p>
+    <button class="switch" id="trapSw" role="switch" aria-checked="${!!S.traps}"><i></i>Trampas de ortografía: ${S.traps?"Sí":"No"}</button>
+    <p style="margin:6px 0 0">Mezclan formas mal escritas entre las respuestas. Mejor dejarlo en «No» para no memorizar faltas.</p></div>
   <div class="set"><h3>Sonidos</h3><p>Un pequeño sonido al acertar, al fallar y al conseguir un logro. En iPhone no suenan con el interruptor de silencio activado.</p>
     <button class="switch" id="sndSw" role="switch" aria-checked="${!S.mute}"><i></i>${S.mute?"Desactivados":"Activados"}</button></div>
   <div class="set"><h3>Voz</h3><p>Las voces en inglés de este dispositivo. Primero salen las británicas. Ahora: <b>${cur?esc(cur.name):"ninguna"}</b>.</p>
@@ -2485,7 +2633,7 @@ function renderSettings(){
   <div class="set"><h3>Acerca de</h3>
     <div style="display:flex;gap:12px;align-items:center"><img src="icon-192.png" alt="" width="48" height="48" style="border-radius:11px"><div><b>Irregular Verbs · 4º ESO</b><br><span style="color:var(--soft)">Versión ${APP_VERSION}</span></div></div>
     <p style="margin-top:8px">Creada por <b>Adela Moreno Vega</b> y <b>Carlos Moreno Otto</b>.</p>
-    <p>© ${new Date().getFullYear()} Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados. Uso personal y educativo gratuito. Letra Nunito (SIL Open Font License).</p></div>
+    <p>© ${new Date().getFullYear()} Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados. Uso personal y educativo gratuito. Letras Nunito y Lexend (SIL Open Font License).</p></div>
   <div class="set"><h3>Aviso</h3><p>Esta app es una ayuda para repasar y puede contener errores. <b>En caso de error o duda, la fuente fiable es el material oficial de la asignatura de Inglés</b> (libro de texto y apuntes del profesorado).</p></div>
   <div class="set"><h3>Versión</h3><p>Irregular Verbs · <b>versión ${APP_VERSION}</b>. Se actualiza sola cuando hay una versión nueva.</p>
     <div class="pick" style="justify-content:flex-start"><button class="btn w" id="updBtn">🔄 Buscar actualizaciones</button><button class="btn w" id="novBtn">Ver novedades</button></div>
@@ -2497,6 +2645,9 @@ function renderSettings(){
     ${confirmReset?`<div class="confirm"><p>¿Seguro? Se borrarán ${nM} verbos dominados y ${nA} logros. No se puede deshacer.</p><div class="pick" style="justify-content:flex-start"><button class="btn r" id="rsYes">Sí, borrar mi progreso</button><button class="btn w" id="rsNo">Cancelar</button></div></div>`:`<button class="btn w" id="rsAsk">Borrar mi progreso</button>`}</div>`;
   $("themeSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.theme=b.dataset.t;save();applyTheme();renderSettings();};
   $("sizeSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.textSize=b.dataset.s;save();applyTextSize();renderSettings();};
+  [["easySw","easy"],["ipaSw","ipa"],["autoSw","autonext"],["trapSw","traps"]].forEach(([id,k])=>{$(id).onclick=()=>{S[k]=!S[k];save();applyReading();renderSettings();$(id).focus();};});
+  $("hlSw").onclick=()=>{S.hl=S.hl===false;save();applyReading();renderSettings();$("hlSw").focus();};
+  $("tmSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.tmode=b.dataset.m;save();renderSettings();};
   if($("instBtn"))$("instBtn").onclick=()=>IK.abrirInstalar();
   $("updBtn").onclick=()=>IK.buscar($("updBtn"),$("updMsg"));
   $("novBtn").onclick=()=>showNews(true);
@@ -2515,7 +2666,7 @@ function renderSettings(){
     $("bkGo").onclick=()=>{const r=readCode($("bkIn").value);$("bkMsg").textContent=r;};
   };
   if(confirmReset){
-    $("rsYes").onclick=()=>{const keep={theme:S.theme,mute:S.mute,voice:S.voice,textSize:S.textSize,seenVersion:S.seenVersion,iosTipDone:S.iosTipDone};S=Object.assign(FRESH(),keep);save();confirmReset=false;stats();checkAch(true);renderSettings();toast("Progreso borrado. ¡A por ello!");};
+    $("rsYes").onclick=()=>{const keep={theme:S.theme,mute:S.mute,voice:S.voice,textSize:S.textSize,easy:S.easy,ipa:S.ipa,hl:S.hl,mineOpen:S.mineOpen,tmode:S.tmode,traps:S.traps,autonext:S.autonext,seenVersion:S.seenVersion,iosTipDone:S.iosTipDone};S=Object.assign(FRESH(),keep);save();confirmReset=false;stats();checkAch(true);renderSettings();toast("Progreso borrado. ¡A por ello!");};
     $("rsNo").onclick=()=>{confirmReset=false;renderSettings();};
   }else $("rsAsk").onclick=()=>{confirmReset=true;renderSettings();$("rsNo").focus();};
 }
@@ -2546,6 +2697,7 @@ function confetti(){
 
 // ---------- versión, actualizaciones y modo sin conexión ----------
 const CHANGELOG={
+  47:["⭐ Botón «Hoy»: 5 verbos, unos 3 minutos, sin prisa. La portada es más corta: lo demás está en «Elegir yo qué practicar».","✍️ Si fallas solo una letra, sale «¡Casi!»: no pierdes la racha ni bajas de nivel, y en el examen cuenta medio punto.","🎨 Se marca la parte que cambia (s<u>a</u>ng) y las pronunciaciones escritas salen ocultas. Letra más espaciada y, si quieres, «Letra fácil de leer».","⏱️ Ajustes → Ritmo: más tiempo en los juegos con cuenta atrás, sin trampas de ortografía y «Siguiente» a tu ritmo en Elegir.","🔊 Nuevas «Familias» de verbos que suenan y se escriben parecido."],
   46:["💡 Nueva pantalla «Las tres formas»: qué son el infinitive, el past simple y el past participle y para qué se usa cada uno, con ejemplos.","Sale sola la primera vez y siempre la tienes en la portada y en Ajustes."],
   45:["🏠 Portada más corta: un botón «Seguir» te lleva donde lo dejaste.","Los grupos de verbos van arriba y cada uno enseña tu avance.","📊 El muro de verbos y las rachas están en «Mi progreso».","🎮 En Jugar se ven tres juegos; el resto se despliega."],
   44:["📲 Ayuda para instalar al día con iOS 27: el botón de tres rayas dentro de la barra de la dirección"],
@@ -2570,7 +2722,7 @@ const CHANGELOG={
   23:["Los grupos de verbos se ven mejor: cada uno enseña su patrón con bloques de colores (A A A, A B B, A B A, A B C) y un ejemplo."],
   18:["Nueva pantalla de inicio: eliges los verbos y el modo, y el ejercicio ocupa toda la pantalla.","Colores más claros: cada forma del verbo tiene su color, el verde es acierto y el rojo es fallo.","Nuevo botón ⚙️ Ajustes: tema, sonidos, voz, copia de seguridad y empezar de cero.","Botones más grandes y textos más fáciles de leer."]
 };
-$("foot").textContent=`Irregular Verbs · versión ${APP_VERSION} (${APP_DATE}) · Letra Nunito (SIL Open Font License)`;
+$("foot").textContent=`Irregular Verbs · versión ${APP_VERSION} (${APP_DATE}) · Letras Nunito y Lexend (SIL Open Font License)`;
 const ONLINE_HOST=IK.EN_WEB;
 const loadedAt=Date.now();let lastTouch=0;
 ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{lastTouch=Date.now();},{passive:true}));
@@ -2637,7 +2789,7 @@ if(ONLINE_HOST&&"serviceWorker" in navigator){navigator.serviceWorker.register("
 const h=new Date().getHours();
 $("hello").textContent=h<14?"¡Buenos días, Adela!":h<21?"¡Buenas tardes, Adela!":"¡Buenas noches, Adela!";
 try{speechSynthesis.getVoices();}catch(e){}
-applyTheme();applyTextSize();netState();setGroup(SET);checkAch(true);
+applyTheme();applyTextSize();applyReading();netState();setGroup(SET);checkAch(true);
 trainOf(V[Math.random()*V.length|0]);
 render();showNews();
 if(!S.intro&&!Object.keys(S.lv).length&&!location.hash&&!location.search)go("formas");
