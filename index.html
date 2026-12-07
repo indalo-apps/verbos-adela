@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="48">
+<meta name="app-version" content="49">
 <title>Irregular Verbs</title>
 <meta name="author" content="Adela Moreno Vega y Carlos Moreno Otto">
 <meta name="copyright" content="© 2026 Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados.">
@@ -121,8 +121,8 @@ input,textarea{-webkit-tap-highlight-color:transparent}
 .nums div{font-size:13px;color:var(--hero-soft)}
 .nums b{display:block;font-size:26px;color:#fff;font-weight:900;line-height:1.1}
 .wallbox{background:rgba(255,255,255,.07);border-radius:20px;padding:14px}
-.wall{display:flex;flex-wrap:wrap;gap:6px}
-.wall button{border:0;font-weight:800;font-size:13px;min-height:32px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#E6E1FF;transition:background .4s,color .4s,transform .3s,opacity .3s}
+.wall{display:flex;flex-wrap:wrap;gap:8px}
+.wall button{border:0;font-weight:800;font-size:14px;min-height:44px;padding:4px 13px;border-radius:999px;background:rgba(255,255,255,.14);color:#E6E1FF;transition:background .4s,color .4s,transform .3s,opacity .3s}
 .wall button.l1{background:var(--bad);color:#fff}
 .wall button.l1::before{content:"✗ "}
 .wall button.l4::before{content:"✓ "}
@@ -504,7 +504,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:34px}
   .nums .nb{display:none}
   .wallbox{padding:10px;border-radius:16px}
   .wall{gap:6px}
-  .wall button{font-size:13px;min-height:34px;padding:4px 11px}
+  .wall button{font-size:14px;min-height:44px;padding:4px 12px}
   .wall.short{max-height:80px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
   .wmore{display:block;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:900;font-size:13.5px;border-radius:999px;min-height:44px;padding:0 16px;margin:8px auto 0}
   .legend{font-size:12px}
@@ -655,6 +655,28 @@ html:not(.hl) .chg{background:none;text-decoration:none}
 .famv{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
 .famchip{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;min-height:44px;padding:4px 12px;font-weight:700;font-size:15px;line-height:1.3;text-align:left}
 .famchip small{display:block;font-size:13px;color:var(--soft);font-weight:600}
+
+.fnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.fcount{font-weight:800;color:var(--soft)}.fnb{display:flex;gap:8px}
+.btn:disabled{opacity:.45;cursor:default}
+.bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.bank button{min-height:44px;border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:14px;padding:4px 12px;font-weight:700;font-size:16px}
+.bank button[aria-pressed=true]{border-color:var(--btn);background:var(--inf-t);box-shadow:inset 0 0 0 1px var(--btn)}
+.slot input::placeholder{letter-spacing:.12em;opacity:.75}
+
+@media (max-width:720px){
+  html.big .vhead{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  html.big .vhead>.hl{display:none}
+  html.big .vhead>span:last-child{display:block;order:4}
+  html.big .vhead>.hb.d{grid-column:1/-1;order:5}
+  html.big .vrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  html.big .vrow>.f.a{grid-column:1/-1}
+  html.big .vrow>.f.b{grid-column:1}
+  html.big .vrow>.f.c{grid-column:2}
+  html.big .vrow>.spk{grid-column:3;grid-row:2}
+  html.big .vrow .d{grid-column:1/-1;order:5}
+  html.big .f b{overflow-wrap:break-word}
+}
 </style>
 <style>
 /* ===== Kit común: ayuda para instalar y aviso amarillo ===== */
@@ -921,7 +943,7 @@ const IK = (function(){
     </div>
 
     <section id="p-estudiar" class="panel hidden">
-      <input class="search" type="search" id="q" placeholder="Busca un verbo, en inglés o en español" aria-label="Buscar verbo">
+      <input class="search" type="search" id="q" placeholder="Busca un verbo" aria-label="Buscar verbo">
       <div class="vhead">
         <span class="hl">Infinitive</span>
         <button class="hb b" id="hPast" aria-pressed="false"><span class="full">Past simple</span><span class="short">Past</span><small>Tapar</small></button>
@@ -1576,6 +1598,7 @@ function systemScale(){
 function applyTextSize(){
   const z=(S.textSize||"auto")==="auto"?systemScale():Number(S.textSize);
   document.documentElement.style.setProperty("--z",z);
+  document.documentElement.classList.toggle("big",z>=1.1);
 }
 function applyTheme(){
   if(S.theme==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=S.theme;
@@ -1638,7 +1661,7 @@ function render(force){
   if(view==="familias"){show("p-familias");renderFams();}
   if(PLAY[view]){show("p-game");PLAY[view]();}
   if(view==="progreso"){show("p-progreso");stats();}
-  if(view==="formas"){show("p-formas");S.intro=1;save();}
+  if(view==="formas"){show("p-formas");S.intro=1;save();formasStep(0);}
   if(MODE_NAME[view]){S.mode=view;save();}
   if(view==="logros"){show("p-logros");renderAch();}
   if(view==="ajustes"){show("p-ajustes");renderSettings();}
@@ -1726,6 +1749,21 @@ $("cYes").onclick=()=>cardAnswer(true);
 $("cNo").onclick=()=>cardAnswer(false);
 
 
+// ---------- v49: «Las tres formas» en pasos cortos ----------
+let FS=0;
+function formasStep(i){
+  const P=$("p-formas");
+  const steps=[...P.querySelectorAll(":scope>.fintro,:scope>.fcard,:scope>.ftip")];
+  FS=Math.max(0,Math.min(steps.length-1,i));
+  steps.forEach((e,k)=>e.classList.toggle("hidden",k!==FS));
+  const last=FS===steps.length-1,pick=P.querySelector(":scope>.pick");
+  pick.classList.toggle("hidden",!last);
+  let nav=$("fnav");
+  if(!nav){nav=document.createElement("div");nav.id="fnav";nav.className="fnav";P.insertBefore(nav,pick);}
+  nav.innerHTML=`<span class="fcount" aria-live="polite">${FS+1} de ${steps.length}</span><span class="fnb"><button type="button" class="btn w" id="fPrev"${FS?"":" disabled"}>← Atrás</button><button type="button" class="btn v" id="fNext" style="${last?"display:none":""}">Siguiente →</button></span>`;
+  $("fPrev").onclick=()=>formasStep(FS-1);$("fNext").onclick=()=>formasStep(FS+1);
+}
+
 // ---------- v47: familias de verbos (sonido y ortografía parecidos) ----------
 const FAMS=[
  {id:"ought",c:"b",name:"-ought / -aught",ex:"think · thought · thought",tip:"Pasado y participio iguales, y suenan /ɔːt/.",vs:["bring","buy","catch","fight","teach","think"]},
@@ -1809,7 +1847,7 @@ function quizQ(){
     <form id="qf" autocomplete="off"><div class="slots">${FORMS.map(([k,l,c],i)=>`<div class="slot ${c}"><label for="f${i}">${l}</label>
       <input id="f${i}" lang="en" ${i===given||v[k]==="—"?"readonly":""} value="${i===given?v[k]:(v[k]==="—"?"–":"")}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
       <div class="fix" id="s${i}"></div></div>`).join("")}</div>
-    <div class="row-btns"><button type="button" class="btn w" id="qSpk" aria-label="Escuchar">🔊</button><button class="btn v" id="qGo">Comprobar</button></div>
+    <div class="row-btns"><button type="button" class="btn w" id="qSpk" aria-label="Escuchar">🔊</button>${Q.mode!=="examen"?`<button type="button" class="btn w" id="qHint">💡 Pista</button>`:""}<button class="btn v" id="qGo">Comprobar</button></div>
     </form><div class="say" id="qMsg" role="status" aria-live="polite"></div><div class="after hidden" id="qEx"></div>`;
   const free=[0,1,2].filter(i=>!$("f"+i).readOnly);
   if(free.length){$("f"+free[free.length-1]).setAttribute("enterkeyhint","go");$("f"+free[0]).focus();}
@@ -1817,6 +1855,34 @@ function quizQ(){
     if(e.key==="Enter"&&!Q.checked&&n<free.length-1&&!$("f"+free[n+1]).value){e.preventDefault();$("f"+free[n+1]).focus();}
   }));
   $("qSpk").onclick=()=>speakForm(v,FORMS[given][0]);
+  Q.hl=0;Q.assist=false;
+  if($("qHint"))$("qHint").onclick=()=>{
+    Q.hl=Math.min(2,Q.hl+1);
+    free.forEach(i=>{
+      const inp=$("f"+i);if(inp.value||inp.readOnly)return;
+      const w=firstForm(v[FORMS[i][0]]);if(w==="—")return;
+      const keep=Q.hl===1?1:Math.max(2,Math.ceil(w.length/2));
+      inp.placeholder=[...w].map((c,k)=>k<keep?c:"_").join(" ");
+    });
+    $("qHint").textContent=Q.hl>=2?"💡 Sin más pistas":"💡 Otra pista";
+    if(Q.hl>=2)$("qHint").disabled=true;
+    $("f"+free[0]).focus();
+  };
+  if(Q.mode==="hoy"&&Q.i<2&&free.length){ // calentamiento: se toca la forma correcta
+    Q.assist=true;
+    box.querySelector(".how").textContent="Toca la forma correcta en cada casilla";
+    free.forEach(i=>{
+      const k=FORMS[i][0],right=firstForm(v[k]);if(right==="—")return;
+      const fk=new Set(shuffle(trapsFor(v,k).map(firstForm)).filter(x=>norm(x)!==norm(right)).slice(0,2));
+      let g=0;while(fk.size<2&&g++<60){const o=firstForm(V[Math.random()*V.length|0][k]);if(o!=="—"&&norm(o)!==norm(right))fk.add(o);}
+      const opts3=shuffle([right,...fk]);
+      const wrap=document.createElement("div");wrap.className="bank";wrap.setAttribute("role","group");wrap.setAttribute("aria-label",FORMS[i][1]);
+      wrap.innerHTML=opts3.map(o=>`<button type="button" aria-pressed="false" lang="en">${esc(o)}</button>`).join("");
+      wrap.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+        [...wrap.children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("f"+i).value=b.textContent;};
+      $("f"+i).parentElement.appendChild(wrap);
+    });
+  }
   $("qf").onsubmit=e=>{e.preventDefault();Q.checked?quizNext():quizCheck();};
 }
 function quizCheck(){
@@ -1833,21 +1899,25 @@ function quizCheck(){
     $("s"+i).className="fix"+(near?" near":"");
     $("s"+i).innerHTML=`<span lang="en">${v[k]}</span>${h?`<span class="hintx">${h}</span>`:""}`;
   });
-  const res=all?true:(anyBad?false:"near");
-  Q.checked=true;mark(v,res);if(res!=="near")tone(res===true);
-  if(res===true){Q.ok++;trainOf(v);}else if(res==="near")(Q.near=Q.near||[]).push(v);else Q.wrong.push(v);
-  const m=$("qMsg");m.className="say "+(res===true?"ok":res==="near"?"near":"bad");
-  m.textContent=res===true?cheer():res==="near"?"¡Casi! Te sabes el verbo; solo falla una letra.":(firstHint||"Casi. Mira la corrección en rojo.");
+  let res=all?true:(anyBad?false:"near");
+  if(res===true&&(Q.hl>0||Q.assist))res="help";
+  Q.checked=true;mark(v,res==="help"?"near":res);if(res!=="near")tone(res===true||res==="help");
+  if(res===true||res==="help"){Q.ok++;trainOf(v);if(res==="help")(Q.helped=Q.helped||[]).push(v);}else if(res==="near")(Q.near=Q.near||[]).push(v);else Q.wrong.push(v);
+  const m=$("qMsg");m.className="say "+(res===true||res==="help"?"ok":res==="near"?"near":"bad");
+  m.textContent=res==="help"?"¡Bien! Con ayuda no sube de nivel: la próxima, sin pista.":res===true?cheer():res==="near"?"¡Casi! Te sabes el verbo; solo falla una letra.":(firstHint||"Casi. Mira la corrección en rojo.");
   $("qEx").innerHTML=exHTML(v);$("qEx").classList.remove("hidden");
   $("qGo").textContent="Siguiente";$("qGo").focus();
-  if(res===true)sayAll(v);
+  if(res===true||res==="help")sayAll(v);
+  if($("qHint"))$("qHint").disabled=true;
+  box_lock();
 }
+function box_lock(){document.querySelectorAll("#p-write .bank button").forEach(b=>b.disabled=true);}
 function quizNext(){Q.checked=false;Q.i++;quizQ();}
 function quizEnd(){
   const n=Q.list.length,nNear=(Q.near||[]).length,nota=Math.round((Q.ok+nNear/2)/n*100)/10;
   if(Q.mode==="hoy"){
     $("p-write").innerHTML=`<div class="center"><div class="grade" style="font-size:64px" aria-hidden="true">⭐</div>
-      <h2>${Q.fam?"¡Familia repasada!":"¡Hecho por hoy!"}</h2><p>${Q.ok} de ${n} verbos completos${nNear?` · ${nNear} con fallo de una letra`:""}</p>
+      <h2>${Q.fam?"¡Familia repasada!":"¡Hecho por hoy!"}</h2><p>${Q.ok} de ${n} verbos completos${(Q.helped||[]).length?` · ${Q.helped.length} con ayuda`:""}${nNear?` · ${nNear} con fallo de una letra`:""}</p>
       ${(Q.wrong.length||nNear)?`<h3 style="font-size:17px;margin-top:10px">Para mirar otra vez</h3><div class="misses">${[...Q.wrong,...(Q.near||[])].map(v=>rowHTML(v,false)).join("")}</div>`:""}
       <div class="pick"><button class="btn v" id="again">${Q.fam?"Repetir la familia":"Otros "+n+" verbos"}</button><button class="btn w" id="toHome">Inicio</button></div></div>`;
     $("again").onclick=()=>{HOYLIST=Q.fam?shuffle(Q.list):null;HOYNAME=Q.fam?Q.title:null;quizStart("hoy");};
@@ -2699,6 +2769,7 @@ function confetti(){
 
 // ---------- versión, actualizaciones y modo sin conexión ----------
 const CHANGELOG={
+  49:["💡 Botón «Pista» al escribir: primero la primera letra y luego la mitad. En «Hoy», los dos primeros verbos se contestan tocando la forma correcta.","📖 «Las tres formas» ahora va en pasos cortos, con «Atrás» y «Siguiente».","👆 Las pastillas del muro de «Mi progreso» son más grandes para tocarlas mejor.","🔤 Con tamaño de letra Grande, Estudiar ya no parte las palabras por la mitad."],
   48:["🎨 Más contraste al marcar lo que cambia en modo oscuro y un mensaje de «Casi» más corto."],
   47:["⭐ Botón «Hoy»: 5 verbos, unos 3 minutos, sin prisa. La portada es más corta: lo demás está en «Elegir yo qué practicar».","✍️ Si fallas solo una letra, sale «¡Casi!»: no pierdes la racha ni bajas de nivel, y en el examen cuenta medio punto.","🎨 Se marca la parte que cambia (s<u>a</u>ng) y las pronunciaciones escritas salen ocultas. Letra más espaciada y, si quieres, «Letra fácil de leer».","⏱️ Ajustes → Ritmo: más tiempo en los juegos con cuenta atrás, sin trampas de ortografía y «Siguiente» a tu ritmo en Elegir.","🔊 Nuevas «Familias» de verbos que suenan y se escriben parecido."],
   46:["💡 Nueva pantalla «Las tres formas»: qué son el infinitive, el past simple y el past participle y para qué se usa cada uno, con ejemplos.","Sale sola la primera vez y siempre la tienes en la portada y en Ajustes."],
