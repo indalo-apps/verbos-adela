@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="45">
+<meta name="app-version" content="46">
 <title>Irregular Verbs</title>
 <meta name="author" content="Adela Moreno Vega y Carlos Moreno Otto">
 <meta name="copyright" content="© 2026 Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados.">
@@ -597,6 +597,22 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:34px}
   .mode .t{font-size:14.5px}
   .mode small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
+
+/* v46: las tres formas */
+.linkbtn{display:flex;align-items:center;gap:8px;margin:2px auto 0;border:0;background:none;color:var(--inf-x);font:800 15px Nunito,sans-serif;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+.fintro{font-size:16.5px;line-height:1.5;margin:0 0 16px}
+.fcard{border-left:6px solid var(--line);background:var(--row);border-radius:6px 18px 18px 6px;padding:14px 16px;margin-bottom:12px}
+.fcard.a{border-left-color:var(--inf)}.fcard.b{border-left-color:var(--past)}.fcard.c{border-left-color:var(--part)}
+.fcard h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:19px;font-weight:900;margin:0 0 4px}
+.fcard.a h3{color:var(--inf-x)}.fcard.b h3{color:var(--past-x)}.fcard.c h3{color:var(--part-x)}
+.fcard h3 small{font-size:14px;font-weight:700;color:var(--soft)}
+.fchip{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;color:#fff;font-size:14px;font-weight:900;align-self:center}
+.fcard.a .fchip{background:var(--inf)}.fcard.b .fchip{background:var(--past)}.fcard.c .fchip{background:var(--part)}
+.fcard .fex{font-weight:800;font-size:16px;margin:0 0 6px}
+.fcard ul{margin:0;padding-left:20px;display:grid;gap:7px;line-height:1.45;font-size:15.5px}
+.fcard li b{font-weight:900}
+.fcard.a li b{color:var(--inf-x)}.fcard.b li b{color:var(--past-x)}.fcard.c li b{color:var(--part-x)}
+.ftip{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15.5px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style>
@@ -810,6 +826,7 @@ const IK = (function(){
   <main id="v-home">
     <div class="resume">
       <button class="resbtn" id="resBtn" type="button"><span class="rplay" aria-hidden="true">▶</span><span class="rtxt"><b id="resT">Empezar</b><small id="resS"></small></span></button>
+      <button class="linkbtn" type="button" data-go="formas"><span aria-hidden="true">💡</span> ¿Qué son las tres formas del verbo?</button>
     </div>
     <div class="step">¿Qué verbos quieres practicar?</div>
     <div class="groups" id="grpSeg" role="group" aria-label="Grupo de verbos">
@@ -905,6 +922,39 @@ const IK = (function(){
     </section>
 
     <section id="p-game" class="panel hidden"></section>
+    <section id="p-formas" class="panel hidden">
+      <p class="fintro">Cada verbo tiene <b>tres formas</b>. En los verbos regulares, las dos últimas acaban en <i lang="en">-ed</i> (<span lang="en">work · worked · worked</span>). En los irregulares cambian, y por eso hay que aprenderlos de memoria: son los 88 de esta app.</p>
+      <article class="fcard a">
+        <h3><span class="fchip" aria-hidden="true">1</span><span lang="en">Infinitive</span><small>la forma del diccionario</small></h3>
+        <p class="fex" lang="en">to write = escribir</p>
+        <ul>
+          <li>Presente con I, you, we, they: <span lang="en">I <b>write</b> every day.</span></li>
+          <li>Detrás de can, must, will…: <span lang="en">She can <b>write</b> well.</span></li>
+          <li>Detrás de to: <span lang="en">I want to <b>write</b> a letter.</span></li>
+        </ul>
+      </article>
+      <article class="fcard b">
+        <h3><span class="fchip" aria-hidden="true">2</span><span lang="en">Past simple</span><small>lo que pasó y ya terminó</small></h3>
+        <p class="fex" lang="en">wrote = escribí / escribió…</p>
+        <ul>
+          <li>Una acción acabada en un momento concreto (<span lang="en">yesterday, last week, in 2020</span>): <span lang="en">I <b>wrote</b> a letter yesterday.</span></li>
+          <li>Va sola, sin <span lang="en">have</span> ni <span lang="en">had</span>.</li>
+          <li>En negativas y preguntas con <span lang="en">did</span>, el verbo vuelve al infinitive: <span lang="en">I didn’t <b>write</b>. Did you <b>write</b>?</span></li>
+        </ul>
+      </article>
+      <article class="fcard c">
+        <h3><span class="fchip" aria-hidden="true">3</span><span lang="en">Past participle</span><small>la que va con un auxiliar</small></h3>
+        <p class="fex" lang="en">written = escrito</p>
+        <ul>
+          <li><span lang="en">Present perfect</span>, <span lang="en">have / has</span> + participle (he escrito): <span lang="en">I have <b>written</b> three letters.</span></li>
+          <li><span lang="en">Past perfect</span>, <span lang="en">had</span> + participle (había escrito): <span lang="en">She had <b>written</b> it before I arrived.</span></li>
+          <li>Pasiva, <span lang="en">be</span> + participle (fue escrito): <span lang="en">The letter was <b>written</b> in 1990.</span></li>
+          <li>Como adjetivo: <span lang="en">a <b>written</b> exam</span> (un examen escrito).</li>
+        </ul>
+      </article>
+      <div class="ftip"><b>Para elegir entre las dos últimas:</b> si delante lleva <span lang="en">have, has</span> o <span lang="en">had</span>, es el participle. Si la acción ya terminó y no lleva auxiliar, es el past simple.</div>
+      <div class="pick" style="margin-top:16px"><button class="btn" data-go="inicio">Entendido, a practicar</button></div>
+    </section>
     <section id="p-progreso" class="panel flat hidden">
     <section class="hero">
       <div>
@@ -1434,6 +1484,7 @@ function resumeInfo(){
   return m;
 }
 $("resBtn").onclick=()=>go(resumeInfo());
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go);});
 $("progBtn").onclick=()=>go("progreso");
 
 // ---------- tema ----------
@@ -1460,7 +1511,7 @@ function applyTheme(){
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);}catch(e){}
 
 // ---------- navegación (con el botón Atrás del móvil) ----------
-const TITLES={juegos:"🎮 Jugar",traduce:"🔀 Une las parejas",unir:"🔗 Une las tres formas",torre:"🧱 Ordena la torre",hueco:"🎯 Arrastra al hueco",crono:"⏱️ Contrarreloj",parejas:"🧩 Parejas de tres",ahorcado:"🔤 Ahorcado",duelo:"⚔️ Duelo",estudiar:"📖 Estudiar",tarjetas:"🃏 Tarjetas",escribir:"✍️ Escribir",elegir:"🎯 Elegir",examen:"📝 Examen",fallos:"🔁 Mis fallos",progreso:"📊 Mi progreso",logros:"🏆 Logros",ajustes:"⚙️ Ajustes"};
+const TITLES={juegos:"🎮 Jugar",traduce:"🔀 Une las parejas",unir:"🔗 Une las tres formas",torre:"🧱 Ordena la torre",hueco:"🎯 Arrastra al hueco",crono:"⏱️ Contrarreloj",parejas:"🧩 Parejas de tres",ahorcado:"🔤 Ahorcado",duelo:"⚔️ Duelo",estudiar:"📖 Estudiar",tarjetas:"🃏 Tarjetas",escribir:"✍️ Escribir",elegir:"🎯 Elegir",examen:"📝 Examen",fallos:"🔁 Mis fallos",progreso:"📊 Mi progreso",formas:"💡 Las tres formas",logros:"🏆 Logros",ajustes:"⚙️ Ajustes"};
 function setTab(t){
   S.homeTab=t;save();
   const play=t==="jugar";
@@ -1504,7 +1555,7 @@ function render(force){
   document.documentElement.classList.toggle("play",!!PLAY[view]||(home&&S.homeTab==="jugar"));
   if(home){stats();setTab(S.homeTab==="jugar"?"jugar":"aprender");window.scrollTo(0,0);return;}
   $("stitle").textContent=TITLES[view];
-  $("grpSel").classList.toggle("hidden",["fallos","logros","ajustes","parejas","progreso"].includes(view));
+  $("grpSel").classList.toggle("hidden",["fallos","logros","ajustes","parejas","progreso","formas"].includes(view));
   const show=id=>$(id).classList.remove("hidden");
   if(view==="estudiar"){show("p-estudiar");renderRows();}
   if(view==="tarjetas"){show("p-tarjetas");startCards();}
@@ -1512,6 +1563,7 @@ function render(force){
   if(["escribir","examen","fallos"].includes(view)){show("p-write");quizStart(view);}
   if(PLAY[view]){show("p-game");PLAY[view]();}
   if(view==="progreso"){show("p-progreso");stats();}
+  if(view==="formas"){show("p-formas");S.intro=1;save();}
   if(MODE_NAME[view]){S.mode=view;save();}
   if(view==="logros"){show("p-logros");renderAch();}
   if(view==="ajustes"){show("p-ajustes");renderSettings();}
@@ -2417,6 +2469,7 @@ function renderSettings(){
   const acc=v=>ACC[(v.lang.split(/[-_]/)[1]||"").toUpperCase()]||v.lang;
   const nM=nMastered(),nA=Object.keys(S.ach).length;
   $("p-ajustes").innerHTML=`
+  <div class="set"><h3>Las tres formas</h3><p>Qué son el infinitive, el past simple y el past participle, y para qué se usa cada uno.</p><button class="btn w" data-go="formas">💡 Ver la explicación</button></div>
   <div class="set"><h3>Tema</h3><p>Automático sigue el modo claro u oscuro del móvil.</p>
     <div class="seg" id="themeSeg" role="group" aria-label="Tema">${["auto","light","dark"].map(t=>`<button data-t="${t}" class="${S.theme===t?"on":""}" aria-pressed="${S.theme===t}">${{auto:"🌓",light:"☀️",dark:"🌙"}[t]} ${TNAME[t]}</button>`).join("")}</div></div>
   <div class="set"><h3>Tamaño de letra</h3><p>Automático usa el tamaño de texto que tengas elegido en el iPhone.</p>
@@ -2493,6 +2546,7 @@ function confetti(){
 
 // ---------- versión, actualizaciones y modo sin conexión ----------
 const CHANGELOG={
+  46:["💡 Nueva pantalla «Las tres formas»: qué son el infinitive, el past simple y el past participle y para qué se usa cada uno, con ejemplos.","Sale sola la primera vez y siempre la tienes en la portada y en Ajustes."],
   45:["🏠 Portada más corta: un botón «Seguir» te lleva donde lo dejaste.","Los grupos de verbos van arriba y cada uno enseña tu avance.","📊 El muro de verbos y las rachas están en «Mi progreso».","🎮 En Jugar se ven tres juegos; el resto se despliega."],
   44:["📲 Ayuda para instalar al día con iOS 27: el botón de tres rayas dentro de la barra de la dirección"],
   43:["En Ajustes: «Buscar actualizaciones», novedades, autores y aviso.","Arreglado: Ajustes salía en blanco en los móviles sin voces en inglés.","Ayuda para instalarla con los pasos de tu móvil (iPhone, iPad o Android).","Iconos para todos los tamaños e imagen al compartir el enlace."],
@@ -2586,6 +2640,7 @@ try{speechSynthesis.getVoices();}catch(e){}
 applyTheme();applyTextSize();netState();setGroup(SET);checkAch(true);
 trainOf(V[Math.random()*V.length|0]);
 render();showNews();
+if(!S.intro&&!Object.keys(S.lv).length&&!location.hash&&!location.search)go("formas");
 if(S.iosTipDone)try{localStorage.setItem("verbos-install-hide","1")}catch(e){}
 IK.init({nombre:"Irregular Verbs",clave:"verbos",version:String(APP_VERSION),onNueva:v=>doUpdate(v),esInicio:()=>!$("v-home").classList.contains("hidden")&&!document.querySelector(".newsbg")});
 </script>
