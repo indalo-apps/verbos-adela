@@ -13,6 +13,12 @@ Se publica con GitHub Pages: https://indalo-apps.github.io/verbos-adela/
 3. Pon también el número en `version.json` (solo lo usan las copias anteriores a la v43 para enterarse de que hay versión nueva).
 4. Al abrir la app se actualiza sola y enseña las novedades. Si la está usando, sale un aviso con el botón «Actualizar».
 
+## Pruebas
+`npm install && npx playwright install chromium && npm test`. GitHub las pasa en cada propuesta de cambio (pull request) y en `main`; no se fusiona nada si fallan. Cada fallo que aparece se añade a `pruebas/pruebas.js`.
+
+## Cómo se domina un verbo
+Escribiéndolo bien, sin ayuda, en dos días distintos. Después vuelve a los 1, 3, 7 y 21 días en «Hoy». Tarjetas, Elegir y los juegos llegan hasta «casi».
+
 ## Autores
 Adela Moreno Vega y Carlos Moreno Otto.
 

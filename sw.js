@@ -2,7 +2,7 @@
 // La página siempre se pide primero a internet (así llegan las versiones nuevas);
 // si no hay conexión, se usa la última copia guardada.
 // Al subir una versión nueva, cambia el nombre de la caché y se borra la anterior.
-const CACHE = "irregular-verbs-50";
+const CACHE = "irregular-verbs-51";
 const CORE = ["./", "index.html", "nunito.woff", "lexend.woff2", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "icon-152.png", "icon-167.png", "icon-maskable-512.png", "favicon-32.png"];
 
 self.addEventListener("install", e => {
@@ -21,34 +21,24 @@ self.addEventListener("fetch", e => {
   // Comprobación de versión nueva (?v=…) y version.json: siempre de internet, nunca de la copia
   if (url.pathname.endsWith("version.json") || (url.origin === location.origin && url.searchParams.has("v") && /^\d{10,}$/.test(url.searchParams.get("v")))) return;
 
-  // tipos de letra de Google: copia primero, se guardan la primera vez
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(caches.open(CACHE).then(async c => {
-      const hit = await c.match(req);
-      if (hit) return hit;
-      const res = await fetch(req);
-      c.put(req, res.clone());
-      return res;
-    }));
-    return;
-  }
-
   if (url.origin !== location.origin) return;
 
-  // la app y sus archivos: primero internet, si falla la copia guardada
-  e.respondWith(
-    fetch(req, { cache: "no-store" }).then(res => {
-      if (res.ok) {
-        const copy = res.clone();
-        const key = req.mode === "navigate" ? "index.html" : req;
-        caches.open(CACHE).then(c => c.put(key, copy));
-      }
+  // la app y sus archivos: primero internet; si falla o tarda más de 3 segundos, la copia guardada
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    const nav = req.mode === "navigate";
+    let put = null;
+    const net = fetch(req, { cache: "no-store" }).then(res => {
+      if (res.ok) put = c.put(nav ? "index.html" : req, res.clone());
       return res;
-    }).catch(async () => {
-      const c = await caches.open(CACHE);
-      return (await c.match(req, { ignoreSearch: true })) ||
-             (req.mode === "navigate" ? c.match("index.html") : Response.error());
-    })
-  );
+    });
+    e.waitUntil(net.then(() => put).catch(() => {}));
+    const saved = async () => (nav ? await c.match("index.html") : null) || await c.match(req, { ignoreSearch: true });
+    // al actualizar (…?v=52) se espera a internet: la copia guardada es la versión vieja
+    if (url.searchParams.has("v")) { try { return await net; } catch (x) { return (await saved()) || Response.error(); } }
+    const late = new Promise(ok => setTimeout(ok, 3000, null));
+    const first = await Promise.race([net.catch(() => null), late]);
+    if (first) return first;
+    return (await saved()) || net.catch(() => Response.error());
+  })());
 });
-

@@ -1,0 +1,7 @@
+{
+  "name": "verbos-adela",
+  "private": true,
+  "description": "Solo para las pruebas: la app es index.html y no necesita instalar nada",
+  "scripts": { "test": "node pruebas/pruebas.js" },
+  "devDependencies": { "axe-core": "4.10.3", "playwright": "1.63.0" }
+}
