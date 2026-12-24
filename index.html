@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="50">
+<meta name="app-version" content="51">
 <title>Irregular Verbs</title>
 <meta name="author" content="Adela Moreno Vega y Carlos Moreno Otto">
 <meta name="copyright" content="© 2026 Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados.">
@@ -613,6 +613,23 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:34px}
 .fcard li b{font-weight:900}
 .fcard.a li b{color:var(--inf-x)}.fcard.b li b{color:var(--past-x)}.fcard.c li b{color:var(--part-x)}
 .ftip{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15.5px;line-height:1.45}
+.vnote{margin:8px 0 0;font-weight:700;font-size:15px;line-height:1.45}
+.slots.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin:0 auto}
+.qv{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.tagf{font-size:14px;font-weight:900}.tagf.a{color:var(--inf-x)}.tagf.b{color:var(--past-x)}.tagf.c{color:var(--part-x)}
+#p-write .track{margin-bottom:12px}#p-write .ask{margin-bottom:10px}#p-write .ask .big{margin:4px 0;overflow-wrap:anywhere}#p-write .row-btns{margin-top:10px;gap:8px}#p-write .fix{min-height:0;overflow-wrap:anywhere}
+.groups{margin-bottom:16px}
+.wall button{min-width:44px}
+.kbd{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px!important;max-width:440px}
+.kbd button{max-width:none}
+.fam>summary{cursor:pointer;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:2px;list-style:none;padding-right:28px;position:relative}
+.fam>summary::-webkit-details-marker{display:none}
+.fam>summary::after{content:"▾";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:18px}
+.fam[open]>summary::after{content:"▴"}
+.fam>summary b{font-size:18px;font-weight:900}.fam.a>summary b{color:var(--inf-x)}.fam.b>summary b{color:var(--past-x)}.fam.c>summary b{color:var(--part-x)}
+.fam .fex{margin:0}.fam[open]>summary{margin-bottom:8px}
+@media (max-width:720px){#p-write #qf .btn{padding-left:14px;padding-right:14px}.kbd{margin:0 -8px;gap:4px!important}#p-write .ask .big{font-size:32px}#p-write .ask .how{font-size:14px}
+ html.big .slots.two,html.easy .slots.two{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* v47: lectura más cómoda (dislexia) */
@@ -889,7 +906,7 @@ const IK = (function(){
   <!-- INICIO -->
   <main id="v-home">
     <div class="resume">
-      <button class="resbtn" id="hoyBtn" type="button"><span class="rplay" aria-hidden="true">⭐</span><span class="rtxt"><b>Hoy: 5 verbos</b><small>Unos 3 minutos, sin prisa. Te pongo los que más te cuestan.</small></span></button>
+      <button class="resbtn" id="hoyBtn" type="button"><span class="rplay" aria-hidden="true">⭐</span><span class="rtxt"><b>Hoy: 5 verbos</b><small>Unos 3 minutos: los que toca repasar y alguno nuevo.</small></span></button>
       <button class="resbtn alt" id="resBtn" type="button"><span class="rplay" aria-hidden="true">▶</span><span class="rtxt"><b id="resT">Empezar</b><small id="resS"></small></span></button>
       <button class="linkbtn" type="button" data-go="formas"><span aria-hidden="true">💡</span> ¿Qué son las tres formas del verbo?</button>
     </div>
@@ -957,6 +974,7 @@ const IK = (function(){
     </section>
 
     <section id="p-tarjetas" class="panel hidden">
+      <div id="cBody">
       <div class="qtop"><span id="cCount"></span><span>Toca la tarjeta para girarla</span></div>
       <div class="flip" id="flip" tabindex="0" role="button" aria-label="Girar tarjeta">
         <div class="flip-in">
@@ -973,7 +991,10 @@ const IK = (function(){
         <button class="btn w" id="cSpeak">🔊 Escuchar</button>
         <button class="btn r" id="cNo">No me lo sabía</button>
         <button class="btn g" id="cYes">Me lo sabía</button>
+        <button class="btn v" id="cTurn">Girar la tarjeta</button>
       </div>
+      </div>
+      <div id="cEnd" class="hidden"></div>
     </section>
 
     <section id="p-write" class="panel hidden"></section>
@@ -1030,7 +1051,7 @@ const IK = (function(){
     <section class="hero">
       <div>
         <h1 id="hello">¡Hola, Adela!</h1>
-        <p class="sub">Aquí practicamos tres formas de cada verbo, cada una con su color. Cuando domines un verbo, se pondrá verde en tu muro.</p>
+        <p class="sub">Aquí practicamos tres formas de cada verbo, cada una con su color. Un verbo queda dominado, en verde, cuando lo escribes bien y sin ayuda en dos días distintos. Luego vuelve en «Hoy» de vez en cuando, para que no se olvide.</p>
         <div class="train" id="train" lang="en"></div>
         <div class="nums">
           <div><b id="sMaster">0</b>dominados</div>
@@ -1061,7 +1082,7 @@ const IK = (function(){
 </div>
 
 <script>
-const APP_VERSION=Number(document.querySelector('meta[name="app-version"]').content), APP_DATE="07/12/2026";
+const APP_VERSION=Number(document.querySelector('meta[name="app-version"]').content), APP_DATE="24/12/2026";
 const RAW = [
 ["be","/biː/","was / were","/wɒz/, /wɜː(r)/","been","/biːn/","ser, estar",1],
 ["beat","/biːt/","beat","/biːt/","beaten","/ˈbiːtn/","golpear, vencer",1],
@@ -1159,7 +1180,7 @@ be:["I *was* tired after the match.","We *have been* friends since primary schoo
 beat:["Spain *beat* Italy 2–1 last night.","Nobody *has* ever *beaten* her at chess."],
 become:["She *became* a doctor in 2015.","It *has become* very cold today."],
 begin:["The film *began* at eight o'clock.","Have you *begun* your project yet?"],
-bite:["A dog *bit* my brother last summer.","I *have* never *been bitten* by a snake."],
+bite:["A dog *bit* my brother last summer.","The dog *has bitten* the postman."],
 blow:["The wind *blew* all night.","The storm *has blown* the fence down."],
 break:["I *broke* my phone yesterday.","Someone *has broken* the window!"],
 bring:["She *brought* a cake to the party.","Have you *brought* your homework?"],
@@ -1187,7 +1208,7 @@ fly:["We *flew* to London last summer.","I *have* never *flown* in a helicopter.
 forget:["I *forgot* my umbrella at school.","I *have forgotten* her name."],
 forgive:["She *forgave* him for being late.","Have you *forgiven* your sister?"],
 freeze:["The lake *froze* last winter.","The water in the bottle *has frozen*."],
-get:["I *got* a good mark in English.","She *has got* a new job."],
+get:["I *got* a good mark in English.","My English *has got* better this year."],
 give:["My grandma *gave* me a book.","I *have given* my old clothes to charity."],
 go:["We *went* to the cinema on Friday.","Laura *has gone* to Paris. She's there now."],
 grow:["Tomatoes *grew* well last summer.","You *have grown* so much this year!"],
@@ -1231,7 +1252,7 @@ speak:["I *spoke* to the teacher after class.","Have you *spoken* to your mum?"]
 spell:["He *spelt* my name wrong.","Have I *spelled* it correctly?"],
 spend:["We *spent* the summer in Galicia.","I *have spent* all my money."],
 stand:["We *stood* in the queue for an hour.","He *has stood* there all morning."],
-steal:["Someone *stole* my bike last week.","My wallet *has been stolen*!"],
+steal:["Someone *stole* my bike last week.","Someone *has stolen* my wallet!"],
 swim:["We *swam* in the sea every day.","I *have* never *swum* in a lake."],
 take:["I *took* lots of photos on holiday.","Who *has taken* my pen?"],
 teach:["My uncle *taught* me to play chess.","She *has taught* English for ten years."],
@@ -1249,7 +1270,7 @@ be:["Estaba cansado después del partido.","Somos amigas desde primaria."],
 beat:["España ganó a Italia 2-1 anoche.","Nadie le ha ganado nunca al ajedrez."],
 become:["Se hizo médica en 2015.","Hoy se ha puesto a hacer mucho frío."],
 begin:["La película empezó a las ocho.","¿Has empezado ya tu proyecto?"],
-bite:["Un perro mordió a mi hermano el verano pasado.","Nunca me ha mordido una serpiente."],
+bite:["Un perro mordió a mi hermano el verano pasado.","El perro ha mordido al cartero."],
 blow:["El viento sopló toda la noche.","La tormenta ha tirado la valla."],
 break:["Ayer rompí mi móvil.","¡Alguien ha roto la ventana!"],
 bring:["Trajo una tarta a la fiesta.","¿Has traído los deberes?"],
@@ -1277,7 +1298,7 @@ fly:["Volamos a Londres el verano pasado.","Nunca he volado en helicóptero."],
 forget:["Me olvidé el paraguas en el instituto.","He olvidado cómo se llama."],
 forgive:["Le perdonó por llegar tarde.","¿Has perdonado a tu hermana?"],
 freeze:["El lago se congeló el invierno pasado.","El agua de la botella se ha congelado."],
-get:["Saqué buena nota en inglés.","Ha conseguido un trabajo nuevo."],
+get:["Saqué buena nota en inglés.","Mi inglés ha mejorado este año."],
 give:["Mi abuela me regaló un libro.","He dado mi ropa vieja a una ONG."],
 go:["Fuimos al cine el viernes.","Laura se ha ido a París. Ahora está allí."],
 grow:["Los tomates crecieron bien el verano pasado.","¡Cuánto has crecido este año!"],
@@ -1337,15 +1358,45 @@ write:["Le escribí una carta a mi abuela.","Hoy he escrito tres correos."]
 
 
 const V=RAW.map(r=>({inf:r[0],phI:r[1],past:r[2],phP:r[3],part:r[4],phPP:r[5],es:r[6]}));
+// notas de verbos con algo especial y formas que también existen pero no son las del libro
+const NOTE={beat:"Infinitivo y pasado son iguales (beat · beat). Solo cambia el participio: beaten.",
+ go:"Gone: se ha ido y sigue allí. Been: ha ido y ya ha vuelto.",
+ read:"Se escribe siempre igual, pero el pasado y el participio suenan «red».",
+ show:"También existe el participio showed, pero en tu libro es shown.",
+ get:"En inglés americano el participio es gotten; en tu libro es got."};
+const ALT={show:{part:["showed"]},get:{part:["gotten"]}};
+const okForms=(v,k)=>[...opts(v[k]),...((ALT[v.inf]||{})[k]||[])];
 const FORMS=[["inf","Infinitive","a"],["past","Past simple","b"],["part","Past participle","c"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // ---------- guardado ----------
 const KEY="adela-irregular-v1";
-const FRESH=()=>({lv:{},streak:0,best:0,mute:false,theme:"auto",ach:{},ok:0,exams:0,bestGrade:0,everFailed:false,rec:{},games:0});
-let S=FRESH();
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s);}catch(e){}
+const FRESH=()=>({lv:{},streak:0,best:0,mute:false,theme:"auto",ach:{},ok:0,exams:0,bestGrade:0,everFailed:false,rec:{},games:0,d:{},hoy:{}});
+const isObj=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+const DAY=/^\d{4}-\d{2}-\d{2}$/;
+const cleanObj=(o,ok)=>{const r={};if(isObj(o))Object.keys(o).forEach(k=>{if(/^[\w-]{1,30}$/.test(k)&&ok(o[k],k))r[k]=o[k];});return r;};
+// Deja solo datos de progreso con sentido: así ni un código dañado ni un guardado a medias estropean la app
+function cleanProgress(d){
+  const num=x=>typeof x==="number"&&isFinite(x)&&x>=0?x:0,known=k=>V.some(v=>v.inf===k),days=o=>isObj(o)?{last:DAY.test(o.last)?o.last:undefined,streak:num(o.streak),best:num(o.best),days:num(o.days)}:undefined;
+  const r={lv:cleanObj(d.lv,(x,k)=>known(k)&&Number.isInteger(x)&&x>=0&&x<=4),ach:cleanObj(d.ach,x=>DAY.test(x)),rec:cleanObj(d.rec,x=>typeof x==="number"&&isFinite(x)),d:{},everFailed:!!d.everFailed};
+  ["streak","best","ok","exams","bestGrade","games"].forEach(k=>r[k]=num(d[k]));
+  if(isObj(d.d))Object.keys(d.d).forEach(k=>{const x=d.d[k];if(known(k)&&isObj(x))r.d[k]={n:Math.min(4,num(x.n)),...(DAY.test(x.w)?{w:x.w}:{}),...(DAY.test(x.nx)?{nx:x.nx}:{})};});
+  if(days(d.daily))r.daily=days(d.daily);
+  if(days(d.hoy))r.hoy=days(d.hoy);
+  return r;
+}
+let S=FRESH(),BROKEN=false;
+function loadS(raw){
+  if(!raw)return null;
+  try{const s=JSON.parse(raw);if(!isObj(s)||!isObj(s.lv))throw 0;return Object.assign(FRESH(),s,cleanProgress(s));}catch(e){return false;}
+}
+try{
+  const raw=localStorage.getItem(KEY),s=loadS(raw);
+  if(s)S=s;else if(s===false){localStorage.setItem(KEY+"-ilegible",raw);BROKEN=true;}
+}catch(e){}
+// si hay otra ventana abierta, se parte siempre de lo último guardado
+function syncS(){try{const s=loadS(localStorage.getItem(KEY));if(s){S=s;return true;}}catch(e){}return false;}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 // pedir al navegador que no borre los datos de la app
 let persistAsked=false;
@@ -1361,15 +1412,28 @@ function applyReading(){
   const h=document.documentElement.classList;
   h.toggle("easy",!!S.easy);h.toggle("ipa",!!S.ipa);h.toggle("hl",S.hl!==false);
 }
-function mark(v,ok){
+// Un verbo queda «dominado» al escribirlo bien, sin ayuda, en dos días distintos. Después vuelve a los 1, 3, 7 y 21 días.
+// how: "w" escrito · "g" tarjetas, elegir y juegos (llegan hasta «casi») · "m" solo el significado
+const GAPS=[1,3,7,21];
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dayKey(d);};
+const isDue=v=>{const l=lv(v),x=S.d[v.inf];return l>0&&(l===1||!x||!x.nx||x.nx<=dayKey());};
+function mark(v,ok,how="g"){
   askPersist();
-  let l=lv(v);
-  if(ok==="near"){ // casi: solo ortografía; ni sube ni baja de nivel y no rompe la racha
-    if(l===0)S.lv[v.inf]=2;
+  let l=lv(v);const today=dayKey(),x=S.d[v.inf]=S.d[v.inf]||{n:0};
+  if(ok==="near"){ // casi o con ayuda: ni sube ni baja de nivel y no rompe la racha
+    if(l===0){S.lv[v.inf]=2;x.nx=addDays(1);}
     save();stats(v);return;
   }
-  if(ok){l=l<=1?2:Math.min(4,l+1);S.streak++;S.best=Math.max(S.best,S.streak);S.ok++;}
-  else{l=1;S.streak=0;S.everFailed=true;}
+  if(ok){
+    if(how==="w"){
+      if(l===4||(x.w&&x.w<today))l=4;else l=l<=1?2:3;
+      if(x.w!==today){x.n=Math.min(GAPS.length,x.n+1);x.nx=addDays(GAPS[x.n-1]);x.w=today;}
+    }else{
+      if(l===0)x.nx=addDays(1);
+      l=how==="m"?Math.max(l,2):l<=1?2:Math.max(l,3);
+    }
+    S.streak++;S.best=Math.max(S.best,S.streak);S.ok++;
+  }else{l=1;S.streak=0;S.everFailed=true;x.n=0;x.nx=today;if(how==="w")delete x.w;}
   S.lv[v.inf]=l;save();stats(v);checkAch();
 }
 
@@ -1377,9 +1441,10 @@ function mark(v,ok){
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().replace(/[’']/g,"").replace(/\s+/g," ").trim();
 const opts=s=>s.split("/").map(norm);
+const tidy=s=>norm(s).replace(/[.,;:!?\s]+$/,"");
 function correct(ans,target){
   if(target==="—")return true;
-  const t=opts(target),a=norm(ans);
+  const t=opts(target),a=tidy(ans);
   if(t.includes(a))return true;
   const parts=a.split(/[\/,]| or | o /).map(norm).filter(Boolean);
   return parts.length>0&&parts.every(p=>t.includes(p));
@@ -1391,20 +1456,30 @@ function lev(a,b){
   return d[m][n];
 }
 function regular(inf){
-  // formas regulares "inventadas" que escribiría un alumno: choose → choosed, teach → teached, swim → swimmed, fly → flied
-  const r=new Set([inf.endsWith("e")?inf+"d":inf+"ed"]);
-  if(/[^aeiou]y$/.test(inf))r.add(inf.slice(0,-1)+"ied");
-  if(/[^aeiou][aeiou][bdgklmnprt]$/.test(inf))r.add(inf+inf.slice(-1)+"ed");
+  // formas en -ed que escribiría un alumno, bien y mal escritas (para reconocerlas al corregir)
+  const r=new Set([regularED(inf),inf.endsWith("e")?inf+"d":inf+"ed"]);
   return r;
 }
+function regularED(inf){
+  // la forma en -ed como se escribiría de verdad: choose → choosed, swim → swimmed, fly → flied
+  if(inf.endsWith("e"))return inf+"d";
+  if(/[^aeiou]y$/.test(inf))return inf.slice(0,-1)+"ied";
+  if(/^[^aeiou]*[aeiou][bdgklmnprt]$/.test(inf)||inf==="forget"||inf==="begin")return inf+inf.slice(-1)+"ed";
+  return inf+"ed";
+}
+const isNear=h=>/^(Casi|También)/.test(h);
 function hint(v,k,ans){
-  const a=norm(ans);
+  const a=tidy(ans);
   if(!a)return "Te faltó esta forma.";
+  if(okForms(v,k).includes(a)&&!opts(v[k]).includes(a))return `También existe «${a}», pero en tu libro es ${firstForm(v[k])}.`;
   if(regular(v.inf).has(a))return `Es irregular: no se forma con -ed. Fíjate: ${v.inf} → ${firstForm(v[k])}.`;
   const t=opts(v[k]);
   const other=k==="past"?"part":"past";
   if(v[other]!=="—"&&opts(v[other]).includes(a))return k==="past"?"Esa es el participio, no el pasado.":"Esa es el pasado, no el participio.";
   if(a===norm(v.inf)&&!t.includes(a))return "Esa es el infinitivo.";
+  // la forma de otro verbo no es una errata: buy → brought
+  const own=V.find(x=>x!==v&&[x.inf,x.past,x.part].some(f=>f!=="—"&&opts(f).includes(a)));
+  if(own)return `«${a}» es de ${own.inf} (${own.es}), no de ${v.inf}.`;
   const d=Math.min(...t.map(x=>lev(a,x)));
   if(d===1||(d===2&&a.length>=6))return "Casi: revisa cómo se escribe.";
   return "";
@@ -1457,14 +1532,18 @@ function pickVoice(){
       || VOICES[0]||null;
 }
 const voiceKind=v=>FEMALE.test(v.name)?"femenina":MALE.test(v.name)?"masculina":"";
+let voiceWarned=false;
+function noVoice(){if(voiceWarned)return;voiceWarned=true;toast("No suena: este dispositivo no tiene voz en inglés.",7000,{label:"Cómo ponerla",fn:()=>go("ajustes")});}
 function sayText(txt,voice){
   try{
     const u=new SpeechSynthesisUtterance(txt);u.lang="en-GB";u.rate=.85;
     const vo=voice||pickVoice();if(vo){u.voice=vo;u.lang=vo.lang;}
     const busy=speechSynthesis.speaking||speechSynthesis.pending;
+    let on=false;u.onstart=()=>{on=true;};u.onerror=e=>{if(!/interrupted|canceled/.test(e.error))noVoice();};
+    setTimeout(()=>{if(!on&&!VOICES.length)noVoice();},2500);
     speechSynthesis.cancel();
     if(busy)setTimeout(()=>speechSynthesis.speak(u),120);else speechSynthesis.speak(u);
-  }catch(e){}
+  }catch(e){noVoice();}
 }
 const wordsOf=(v,k)=>v[k]==="—"?[]:v[k].split("/").map(x=>[x.trim(),k]).filter(x=>x[0]);
 // "read" en pasado y participio suena /red/
@@ -1507,7 +1586,7 @@ function exHTML(v){
   return `<div class="ex">
     <div class="exl b"><span class="tag">Past simple</span><span class="sen" lang="en">${mk(e[0],"b")}</span><span class="tr">${(EXES[v.inf]||[])[0]||""}</span></div>
     ${e[1]?`<div class="exl c"><span class="tag">Present perfect</span><span class="sen" lang="en">${mk(e[1],"c")}</span><span class="tr">${(EXES[v.inf]||[])[1]||""}</span></div>`:`<div class="exl c"><span class="tag">Present perfect</span><span class="sen es2">"can" no tiene participio: se usa "be able to" (I have been able to…).</span></div>`}
-  </div>`;
+  </div>${NOTE[v.inf]?`<p class="vnote"><span aria-hidden="true">📌</span> ${NOTE[v.inf]}</p>`:""}`;
 }
 
 // ---------- grupos ----------
@@ -1529,12 +1608,12 @@ $("grpSeg").onclick=e=>{const b=e.target.closest("button");if(b)setGroup(b.datas
 $("grpSel").onchange=()=>{
   const g=$("grpSel").value;
   if(gameBusy())confirmDialog("¿Cambiar de grupo?","Si cambias ahora, perderás esta partida.","Cambiar","Seguir jugando",()=>{setGroup(g);render();},()=>{$("grpSel").value=SET;});
-  else if(quizBusy())confirmDialog("¿Cambiar de grupo?",leaveText(),"Cambiar","Seguir",()=>{setGroup(g);render();},()=>{$("grpSel").value=SET;});
+  else if(quizBusy())confirmDialog("¿Cambiar de grupo?",leaveText(),"Cambiar","Seguir",()=>{dropQ();setGroup(g);render();},()=>{$("grpSel").value=SET;});
   else{setGroup(g);render();}
 };
 
 // ---------- inicio: muro de verbos ----------
-const LVLTXT=["Aún sin practicar","Lo has fallado: toca repasarlo","Practicando","Casi lo tienes","¡Dominado!"];
+const LVLTXT=["Aún sin practicar","Lo has fallado: toca repasarlo","Practicando","Casi: escríbelo bien en dos días distintos","¡Dominado!"];
 $("wall").innerHTML=V.map((v,i)=>`<button id="m${i}">${v.inf}</button>`).join("");
 $("wmore").onclick=()=>{const sh=$("wall").classList.toggle("short");$("wmore").textContent=sh?"Ver los 88 verbos ▾":"Ver menos ▴";};
 let selTile=-1;
@@ -1564,8 +1643,7 @@ function stats(changed){
   });
   const tm=nMastered();
   $("progT").textContent=tm?`Mi progreso: ${tm} de ${V.length} dominados`:"Mi progreso";
-  resumeInfo();
-
+  resumeInfo();hoyInfo();
 }
 function trainOf(v){$("train").innerHTML=`<span class="a">${v.inf}</span><span class="b">${v.past}</span><span class="c">${v.part==="—"?"–":v.part}</span>`;}
 
@@ -1577,6 +1655,13 @@ function resumeInfo(){
   $("resT").textContent=(first?"Empezar":"Seguir")+" · "+MODE_NAME[m];
   $("resS").textContent=GRP_NAME[SET]+" · "+pool().length+" verbos";
   return m;
+}
+function hoyInfo(){
+  const h=S.hoy||{},done=h.last===dayKey(),n=h.days||0,b=$("hoyBtn");
+  b.classList.toggle("done",done);
+  b.querySelector("b").textContent=done?"Hoy: hecho":"Hoy: 5 verbos";
+  b.querySelector(".rplay").textContent=done?"✓":"⭐";
+  b.querySelector("small").textContent=done?`Mañana, 5 más. Si te apetece, haz otros 5. Llevas ${n} ${n===1?"día":"días"}.`:"Unos 3 minutos: los que toca repasar y alguno nuevo."+(n?` Llevas ${n} ${n===1?"día":"días"}.`:"");
 }
 $("resBtn").onclick=()=>go(resumeInfo());
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go);});
@@ -1638,7 +1723,7 @@ function render(force){
   if(target!==view&&(quizBusy()||gameBusy())&&!allowLeave){
     history.pushState(null,"",location.pathname+location.search+"#"+view);
     if(gameBusy())confirmDialog("¿Salir de la partida?","Si sales ahora, perderás esta partida.","Salir","Seguir jugando",()=>{allowLeave=true;go(target);});
-    else confirmDialog(Q.mode==="examen"?"¿Salir del examen?":"¿Salir del repaso?",leaveText(),"Salir","Seguir",()=>{allowLeave=true;go(target);});
+    else confirmDialog(Q.mode==="examen"?"¿Salir del examen?":"¿Salir del repaso?",leaveText(),"Salir","Seguir",()=>{dropQ();allowLeave=true;go(target);});
     return;
   }
   allowLeave=false;stopGame();
@@ -1652,10 +1737,11 @@ function render(force){
   if(!PLAY[view])$("p-game").innerHTML="";
   document.documentElement.classList.toggle("play",!!PLAY[view]||(home&&S.homeTab==="jugar"));
   if(home){$("mine").open=!!S.mineOpen;stats();setTab(S.homeTab==="jugar"?"jugar":"aprender");window.scrollTo(0,0);return;}
-  $("stitle").textContent=TITLES[view];
+  $("stitle").textContent=view==="hoy"&&HOYNAME?"🔊 Familia":TITLES[view];
   $("grpSel").classList.toggle("hidden",["fallos","logros","ajustes","parejas","progreso","formas","hoy","familias"].includes(view));
   const show=id=>$(id).classList.remove("hidden");
   if(view==="estudiar"){show("p-estudiar");renderRows();}
+  if(undoToast){undoToast.remove();undoToast=null;}
   if(view==="tarjetas"){show("p-tarjetas");startCards();}
   if(view==="elegir"){show("p-elegir");startChoice();}
   if(["escribir","examen","fallos","hoy"].includes(view)){show("p-write");quizStart(view);}
@@ -1668,6 +1754,7 @@ function render(force){
   if(view==="ajustes"){show("p-ajustes");renderSettings();}
   window.scrollTo(0,0);
   const h2=$("stitle");h2.tabIndex=-1;h2.focus({preventScroll:true});
+  if(["escribir","examen","fallos","hoy"].includes(view))fitQuiz();
 }
 $("nav").onclick=e=>{const b=e.target.closest(".mode");if(b)go(b.dataset.v);};
 $("back").onclick=()=>{if(history.length>1&&location.hash)history.back();else go("inicio");};
@@ -1722,28 +1809,48 @@ $("q").addEventListener("input",renderRows);
   $(id).querySelector("small").textContent=on?"Destapar":"Tapar";renderRows();});
 
 // ---------- tarjetas ----------
-let cards=[],ci=0;
-function startCards(){cards=shuffle(pool()).sort((a,b)=>lv(a)-lv(b));ci=0;showCard();}
+let cards=[],ci=0,cres=[],undoToast=null;
+function startCards(){cards=shuffle(pool()).sort((a,b)=>lv(a)-lv(b)).slice(0,10);ci=0;cres=[];showCard();}
+const cardOn=()=>$("flip").classList.contains("on");
+function cardUI(){
+  const v=cards[ci],on=cardOn();
+  $("flip").setAttribute("aria-label",on?`${v.inf}, ${v.past}, ${v.part==="—"?"sin participio":v.part}. Girar tarjeta`:`${v.inf}: ${v.es}. Girar tarjeta`);
+  $("cEx").classList.toggle("hidden",!on);$("cTurn").classList.toggle("hidden",on);$("cNo").classList.toggle("hidden",!on);$("cYes").classList.toggle("hidden",!on);
+}
+function fillBack(v){$("cB1").textContent=v.inf;$("cB2").innerHTML=chgHTML(v.inf,v.past);$("cB3").innerHTML=chgHTML(v.inf,v.part);$("cEx").innerHTML=exHTML(v);}
 function showCard(){
-  if(ci>=cards.length){startCards();return;}
-  const v=cards[ci];$("flip").classList.remove("on");$("cEx").classList.add("hidden");
+  const end=ci>=cards.length;
+  $("cBody").classList.toggle("hidden",end);$("cEnd").classList.toggle("hidden",!end);
+  if(end){
+    const no=cards.filter((v,i)=>!cres[i]);
+    $("cEnd").innerHTML=`<div class="center"><div class="grade" style="font-size:64px" aria-hidden="true">🃏</div><h2>${cards.length} tarjetas vistas</h2><p>${cards.length-no.length} te las sabías${no.length?` · ${no.length} para repasar`:""}</p>
+      ${no.length?`<div class="misses">${no.map(v=>rowHTML(v,false)).join("")}</div>`:""}
+      <div class="pick"><button class="btn v" id="cMore">${pool().length>cards.length?"Otras 10":"Repetir"}</button><button class="btn w" id="cHome">Inicio</button></div></div>`;
+    $("cMore").onclick=startCards;$("cHome").onclick=()=>go("inicio");$("cMore").focus({preventScroll:true});return;
+  }
+  const v=cards[ci],was=cardOn();$("flip").classList.remove("on");
   $("cCount").textContent=`Tarjeta ${ci+1} de ${cards.length}`;
   $("cEs").textContent=v.es;$("cInf").textContent=v.inf;$("cPh").textContent=v.phI;
-  setTimeout(()=>{$("cB1").textContent=v.inf;$("cB2").innerHTML=chgHTML(v.inf,v.past);$("cB3").innerHTML=chgHTML(v.inf,v.part);$("cEx").innerHTML=exHTML(v);},250);
+  // si estaba girada, se espera a que dé la vuelta para no enseñar la respuesta siguiente
+  if(was)setTimeout(()=>{if(cards[ci]===v)fillBack(v);},250);else fillBack(v);
+  cardUI();
 }
-function flipCard(){$("flip").classList.toggle("on");$("cEx").classList.toggle("hidden",!$("flip").classList.contains("on"));}
+function flipCard(){fillBack(cards[ci]);$("flip").classList.toggle("on");cardUI();}
 $("flip").onclick=flipCard;
+$("cTurn").onclick=()=>{flipCard();$("flip").focus({preventScroll:true});};
 $("flip").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flipCard();}};
-$("cSpeak").onclick=()=>sayAll(cards[ci]);
-// en Tarjetas se puede deshacer la última respuesta
+$("cSpeak").onclick=()=>cardOn()?sayAll(cards[ci]):speakForm(cards[ci],"inf");
+// en Tarjetas se puede deshacer la última respuesta (solo la última)
 function cardAnswer(ok){
-  const v=cards[ci];
-  const snap={ci,had:v.inf in S.lv,lv:S.lv[v.inf],streak:S.streak,best:S.best,ok:S.ok,everFailed:S.everFailed,ach:{...S.ach}};
-  tone(ok);if(ok)trainOf(v);mark(v,ok);ci++;showCard();
-  toast(ok?`«${v.inf}»: me lo sabía`:`«${v.inf}»: no me lo sabía`,5000,{label:"Deshacer",fn:()=>{
+  const v=cards[ci],x=S.d[v.inf];
+  const snap={ci,had:v.inf in S.lv,lv:S.lv[v.inf],d:x?{...x}:null,streak:S.streak,best:S.best,ok:S.ok,everFailed:S.everFailed,ach:{...S.ach}};
+  tone(ok);if(ok)trainOf(v);mark(v,ok);cres[ci]=ok;ci++;showCard();
+  if(undoToast)undoToast.remove();
+  undoToast=toast(ok?`«${v.inf}»: me lo sabía`:`«${v.inf}»: no me lo sabía`,5000,{label:"Deshacer",fn:()=>{
     if(snap.had)S.lv[v.inf]=snap.lv;else delete S.lv[v.inf];
+    if(snap.d)S.d[v.inf]=snap.d;else delete S.d[v.inf];
     Object.assign(S,{streak:snap.streak,best:snap.best,ok:snap.ok,everFailed:snap.everFailed,ach:snap.ach});
-    save();stats();checkAch(true);ci=snap.ci;showCard();
+    save();stats();checkAch(true);if(view==="tarjetas"){ci=snap.ci;cres.length=ci;showCard();}
   }});
 }
 $("cYes").onclick=()=>cardAnswer(true);
@@ -1767,34 +1874,66 @@ function formasStep(i){
 
 // ---------- v47: familias de verbos (sonido y ortografía parecidos) ----------
 const FAMS=[
- {id:"ought",c:"b",name:"-ought / -aught",ex:"think · thought · thought",tip:"Pasado y participio iguales, y suenan /ɔːt/.",vs:["bring","buy","catch","fight","teach","think"]},
+ {id:"ought",c:"b",name:"-ought / -aught",ex:"think · thought · thought",tip:"Pasado y participio son iguales y suenan /ɔːt/.",vs:["bring","buy","catch","fight","teach","think"]},
  {id:"iau",c:"a",name:"i → a → u",ex:"sing · sang · sung",tip:"La vocal cambia de i a a y a u.",vs:["begin","drink","ring","sing","swim"]},
- {id:"ew",c:"c",name:"-ew → -own",ex:"know · knew · known",tip:"El pasado hace -ew y el participio acaba en -n.",vs:["blow","draw","fly","grow","know","throw"]},
+ {id:"ew",c:"c",name:"-ew → -own / -awn",ex:"know · knew · known",tip:"El pasado acaba en -ew y el participio, en -n.",vs:["blow","draw","fly","grow","know","throw"]},
  {id:"oken",c:"b",name:"o … -en",ex:"speak · spoke · spoken",tip:"El pasado lleva una o y el participio acaba en -en.",vs:["break","choose","freeze","speak","steal","wake"]},
- {id:"iven",c:"a",name:"-ive / -ide → -iven / -idden",ex:"give · gave · given",tip:"El participio acaba en -en y a veces duplica la d.",vs:["bite","drive","forgive","give","hide","ride"]},
- {id:"corta",c:"c",name:"Vocal corta + t / d",ex:"keep · kept · kept",tip:"La vocal se acorta y el pasado acaba en t o d. Pasado y participio son iguales.",vs:["build","feel","keep","leave","lend","send","sleep","spend"]},
- {id:"old",c:"b",name:"-ound / -old / -ood",ex:"find · found · found",tip:"Pasado y participio iguales, con o o ou.",vs:["find","hold","sell","stand","tell","understand"]}
+ {id:"iven",c:"a",name:"-en en el participio",ex:"write · wrote · written",tip:"El participio acaba en -en. En bitten, hidden, ridden y written se dobla la consonante.",vs:["bite","drive","forgive","give","hide","ride","write"]},
+ {id:"corta",c:"c",name:"Vocal corta + t / d",ex:"keep · kept · kept",tip:"La vocal se acorta al hablar y el final es t o d. Pasado y participio son iguales.",vs:["feed","feel","keep","lead","leave","meet","sleep"]},
+ {id:"dt",c:"b",name:"-d → -t",ex:"send · sent · sent",tip:"Solo cambia la última letra: la d pasa a t.",vs:["build","lend","send","spend"]},
+ {id:"old",c:"a",name:"-old / -ood",ex:"tell · told · told",tip:"-ell pasa a -old y -and pasa a -ood. Pasado y participio son iguales.",vs:["sell","stand","tell","understand"]},
+ {id:"aaa",c:"c",name:"Las tres iguales",ex:"cut · cut · cut",tip:"No cambian. Ojo con read: se escribe igual, pero en pasado y participio suena «red».",vs:["cost","cut","hit","hurt","let","put","read","set","shut"]},
+ {id:"dos",c:"b",name:"-t o -ed",ex:"learn · learnt / learned",tip:"Tienen dos formas y las dos valen.",vs:["burn","dream","learn","spell"]},
+ {id:"aba",c:"a",name:"Vuelve al infinitivo",ex:"come · came · come",tip:"El pasado cambia la vocal y el participio es igual que el infinitivo.",vs:["become","come","run"]},
+ {id:"ook",c:"c",name:"-ook → -aken",ex:"take · took · taken",tip:"El pasado acaba en -ook y el participio, en -aken.",vs:["shake","take"]},
+ {id:"aid",c:"b",name:"-aid",ex:"pay · paid · paid",tip:"Se escriben igual, pero no suenan igual: paid /peɪd/ y said /sed/.",vs:["pay","say"]}
 ];
+let famOpen=null;
 function renderFams(){
-  const el=$("p-familias");
-  el.innerHTML=`<p class="fintro">Muchos verbos irregulares cambian de la misma manera. Aprende la familia entera de una vez y te será más fácil recordarlos. Toca un verbo para oírlo.</p>`+FAMS.map(f=>{
-    const vs=f.vs.map(n=>V.find(v=>v.inf===n)).filter(Boolean);
-    return `<article class="fcard ${f.c}"><h3><span lang="en">${f.name}</span></h3><p class="fex" lang="en">${f.ex}</p><p style="margin:0">${f.tip}</p>
-      <div class="famv" lang="en">${vs.map(v=>`<button class="famchip" data-say="${v.inf}" aria-label="Escuchar ${v.inf}">${v.inf} · ${chgHTML(v.inf,v.past)} · ${chgHTML(v.inf,v.part)}<small lang="es">${v.es}</small></button>`).join("")}</div>
-      <button class="btn v" data-fam="${f.id}">Practicar esta familia (${vs.length})</button></article>`;
-  }).join("");
+  const el=$("p-familias"),get=n=>V.find(v=>v.inf===n);
+  const chip=v=>`<button class="famchip" data-say="${v.inf}" aria-label="${v.inf}, ${v.past}, ${v.part==="—"?"sin participio":v.part}. Escuchar">${v.inf} · ${chgHTML(v.inf,v.past)} · ${chgHTML(v.inf,v.part)}<small lang="es">${v.es}</small></button>`;
+  const solos=V.filter(v=>!FAMS.some(f=>f.vs.includes(v.inf)));
+  el.innerHTML=`<p class="fintro">Muchos verbos irregulares cambian de la misma manera. Abre una familia, toca un verbo para oírlo y practícala entera.</p>`+FAMS.map(f=>`<details class="fcard fam ${f.c}" data-id="${f.id}"${famOpen===f.id?" open":""}><summary><b lang="en">${f.name}</b><span class="fex" lang="en">${f.ex}</span></summary><p style="margin:0">${f.tip}</p>
+      <div class="famv" lang="en">${f.vs.map(n=>chip(get(n))).join("")}</div>
+      <button class="btn v" data-fam="${f.id}">Practicar esta familia (${f.vs.length})</button></details>`).join("")
+    +`<details class="fcard fam" data-id="solos"${famOpen==="solos"?" open":""}><summary><b>Van por libre</b><span class="fex">${solos.length} verbos sin familia: estos, uno a uno</span></summary><div class="famv" lang="en">${solos.map(chip).join("")}</div></details>`;
+  el.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)famOpen=d.dataset.id;else if(famOpen===d.dataset.id)famOpen=null;}));
   el.onclick=e=>{
-    const c=e.target.closest("[data-say]");if(c){const v=V.find(x=>x.inf===c.dataset.say);if(v)sayAll(v);return;}
+    const c=e.target.closest("[data-say]");if(c){const v=get(c.dataset.say);if(v)sayAll(v);return;}
     const b=e.target.closest("[data-fam]");if(!b)return;
     const f=FAMS.find(x=>x.id===b.dataset.fam);
-    HOYLIST=shuffle(f.vs.map(n=>V.find(v=>v.inf===n)).filter(Boolean));HOYNAME="Familia "+f.name;go("hoy");
+    HOYLIST=shuffle(f.vs.map(get).filter(Boolean));HOYNAME="Familia "+f.name;go("hoy");
   };
 }
 
 // ---------- escribir / examen / fallos ----------
 let Q={};
+// el examen o repaso a medias se guarda: si el móvil recarga la app, se puede seguir
+const QKEY=KEY+"-a-medias";
+const dropQ=()=>{try{localStorage.removeItem(QKEY);}catch(e){}};
+function saveQ(){
+  if(!["examen","fallos","hoy"].includes(Q.mode)||!Q.list.length)return;
+  const i=Q.i+(Q.checked?1:0);if(i<1)return;
+  const n=l=>(l||[]).map(v=>v.inf);
+  try{localStorage.setItem(QKEY,JSON.stringify({mode:Q.mode,list:n(Q.list),i,ok:Q.ok,wrong:n(Q.wrong),near:n(Q.near),helped:n(Q.helped),title:Q.title,fam:!!Q.fam,t:Date.now()}));}catch(e){}
+}
+function savedQ(mode){
+  try{
+    const q=JSON.parse(localStorage.getItem(QKEY));if(!q||q.mode!==mode||Date.now()-q.t>864e5)return null;
+    const f=l=>l.map(n=>V.find(v=>v.inf===n)).filter(Boolean),list=f(q.list);
+    if(!(q.i>0)||q.i>=list.length)return null;
+    return {mode,list,i:q.i,ok:Number(q.ok)||0,wrong:f(q.wrong),near:f(q.near),helped:f(q.helped),title:String(q.title||"Hoy"),fam:!!q.fam};
+  }catch(e){return null;}
+}
+function offerQ(q){
+  Q={};const what=q.mode==="examen"?"un examen":q.mode==="hoy"&&!q.fam?"los verbos de hoy":"un repaso";
+  $("p-write").innerHTML=`<div class="center"><div class="grade" style="font-size:64px" aria-hidden="true">⏸</div><h2>Tienes ${what} a medias</h2><p>Llevas ${q.i} de ${q.list.length} verbos.</p>
+    <div class="pick"><button class="btn v" id="qCont">Seguir donde lo dejé</button><button class="btn w" id="qNew">Empezar de nuevo</button></div></div>`;
+  $("qCont").onclick=()=>{Q=q;quizQ();};$("qNew").onclick=()=>{dropQ();quizStart(q.mode);};
+}
 function quizStart(mode){
   const box=$("p-write");box.onclick=null;
+  if(!(mode==="fallos"&&PRACTICE)&&!(mode==="hoy"&&HOYLIST)){const q=savedQ(mode);if(q)return offerQ(q);}
   if(mode==="fallos"&&PRACTICE){const list=PRACTICE;PRACTICE=null;Q={mode,list:shuffle(list),i:0,ok:0,wrong:[]};return quizQ();}
   if(mode==="fallos"){
     const list=V.filter(v=>lv(v)===1);
@@ -1805,7 +1944,7 @@ function quizStart(mode){
   if(mode==="examen"){
     box.innerHTML=`<div class="center"><div class="grade" style="font-size:64px">📝</div><h2>Examen</h2>
       <p>Te doy una forma de cada verbo y escribes las otras dos. Al acabar tendrás tu nota sobre 10.${SET==="all"?"":` Grupo: <b>${GNAME[SET]}</b>.`}</p>
-      <div class="pick"><button class="btn v" data-n="10">10 verbos</button><button class="btn" data-n="20">20 verbos</button><button class="btn w" data-n="0">Todos (${pool().length})</button></div></div>`;
+      <div class="pick">${pool().length>10?`<button class="btn v" data-n="10">10 verbos</button>`:""}${pool().length>20?`<button class="btn" data-n="20">20 verbos</button>`:""}<button class="btn w" data-n="0">Todos (${pool().length})</button></div></div>`;
     box.onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;box.onclick=null;
       const n=+b.dataset.n||pool().length;Q={mode,list:shuffle(pool()).slice(0,n),i:0,ok:0,wrong:[]};quizQ();};
     return;
@@ -1817,17 +1956,18 @@ function quizStart(mode){
   Q={mode,list:[],i:0,ok:0,wrong:[]};quizQ();
 }
 let HOYLIST=null,HOYNAME=null;
-function pickToday(n=5){
-  const p=pool().slice(),out=[];
-  while(out.length<n&&p.length){
-    const w=p.map(v=>[6,8,4,2,1][lv(v)]);let t=w.reduce((a,b)=>a+b,0)*Math.random(),k=0;
-    for(;k<p.length-1;k++){t-=w[k];if(t<=0)break;}
-    out.push(p.splice(k,1)[0]);
-  }
-  return out;
+// Hoy: de todos los verbos, primero los fallados y los que toca repasar; al menos uno nuevo si queda
+function pickToday(n=5,skip=[]){
+  const all=shuffle(V.filter(v=>!skip.includes(v))),nx=v=>(S.d[v.inf]||{}).nx||"";
+  const due=all.filter(isDue).sort((a,b)=>(lv(b)===1)-(lv(a)===1)||(nx(a)<nx(b)?-1:nx(a)>nx(b)?1:0)),fresh=all.filter(v=>lv(v)===0);
+  const out=due.slice(0,fresh.length?n-1:n);
+  out.push(...fresh.slice(0,n-out.length));
+  if(out.length<n)out.push(...all.filter(v=>!out.includes(v)).sort((a,b)=>nx(a)<nx(b)?-1:nx(a)>nx(b)?1:0).slice(0,n-out.length));
+  return shuffle(out).sort((a,b)=>(lv(b)<=1)-(lv(a)<=1)); // los que menos se saben, primero: llevan ayuda
 }
+const weight=v=>[6,8,4,isDue(v)?5:1,isDue(v)?4:.5][lv(v)];
 function nextPractice(){
-  const p=pool(),w=p.map(v=>[v,[6,8,4,2,1][lv(v)]]);
+  const p=pool(),w=p.map(v=>[v,weight(v)]);
   let t=w.reduce((s,x)=>s+x[1],0)*Math.random();
   for(const[v,k]of w){t-=k;if(t<=0)return v;}return p[0];
 }
@@ -1844,17 +1984,19 @@ function quizQ(){
     ?`<div class="qtop"><span>Práctica libre · ${Q.ok} aciertos</span><span>🔥 ${S.streak}</span></div><div class="track"><i style="width:${Math.min(100,S.streak*10)}%"></i></div>`
     :`<div class="qtop"><span>${Q.mode==="examen"?"Examen":Q.mode==="hoy"?esc(Q.title):"Repaso de fallos"} · ${Q.i+1} de ${Q.list.length}</span><span>${Q.ok} aciertos</span></div><div class="track"><i style="width:${Q.i/Q.list.length*100}%"></i></div>`;
   box.innerHTML=head+`
-    <div class="ask"><span class="es">${v.es}</span><div class="big" lang="en">${v[FORMS[given][0]]}</div><div class="how">Escribe las formas que faltan</div></div>
-    <form id="qf" autocomplete="off"><div class="slots">${FORMS.map(([k,l,c],i)=>`<div class="slot ${c}"><label for="f${i}">${l}</label>
+    <div class="ask"><span class="es">${v.es}</span><div class="qv"><small class="tagf ${FORMS[given][2]}" lang="en">${FORMS[given][1]}</small><div class="big" lang="en">${v[FORMS[given][0]]}</div></div><div class="how">${v.part==="—"?"Escribe el pasado (can no tiene participio)":"Escribe las formas que faltan"}</div></div>
+    <form id="qf" autocomplete="off"><div class="slots two">${FORMS.map(([k,l,c],i)=>`<div class="slot ${c}${i===given||v[k]==="—"?" hidden":""}"><label for="f${i}">${l}</label>
       <input id="f${i}" lang="en" ${i===given||v[k]==="—"?"readonly":""} value="${i===given?v[k]:(v[k]==="—"?"–":"")}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
       <div class="fix" id="s${i}" aria-live="polite"></div></div>`).join("")}</div>
     <div class="row-btns"><button type="button" class="btn w" id="qSpk" aria-label="Escuchar">🔊</button>${Q.mode!=="examen"?`<button type="button" class="btn w" id="qHint">💡 Pista</button>`:""}<button class="btn v" id="qGo">Comprobar</button></div>
     </form><div class="say" id="qMsg" role="status" aria-live="polite"></div><div class="after hidden" id="qEx"></div>`;
+  box.classList.add("quiz");saveQ();
   const free=[0,1,2].filter(i=>!$("f"+i).readOnly);
   if(free.length){$("f"+free[free.length-1]).setAttribute("enterkeyhint","go");$("f"+free[0]).focus();}
   free.forEach((i,n)=>$("f"+i).addEventListener("keydown",e=>{
     if(e.key==="Enter"&&!Q.checked&&n<free.length-1&&!$("f"+free[n+1]).value){e.preventDefault();$("f"+free[n+1]).focus();}
   }));
+  fitQuiz();
   $("qSpk").onclick=()=>speakForm(v,FORMS[given][0]);
   Q.hl=0;Q.assist=false;
   if($("qHint"))$("qHint").onclick=()=>{
@@ -1863,19 +2005,19 @@ function quizQ(){
       const inp=$("f"+i);if(inp.value||inp.readOnly)return;
       const w=firstForm(v[FORMS[i][0]]);if(w==="—")return;
       const keep=Q.hl===1?1:Math.max(2,Math.ceil(w.length/2));
-      inp.placeholder=[...w].map((c,k)=>k<keep?c:"_").join(" ");
+      inp.placeholder=[...w].map((c,k)=>k<keep?c:"_").join("");
     });
     $("qHint").textContent=Q.hl>=2?"💡 Sin más pistas":"💡 Otra pista";
     if(Q.hl>=2)$("qHint").disabled=true;
     $("f"+free[0]).focus();
   };
-  if(Q.mode==="hoy"&&Q.i<2&&free.length){ // calentamiento: se toca la forma correcta
-    Q.assist=true;
+  if(Q.mode==="hoy"&&Q.i<2&&lv(v)<=1&&free.length){ // calentamiento: se toca la forma correcta
+    Q.assist=true;if($("qHint"))$("qHint").classList.add("hidden");
     box.querySelector(".how").textContent="Toca la forma correcta en cada casilla";
     free.forEach(i=>{
       const k=FORMS[i][0],right=firstForm(v[k]);if(right==="—")return;
       const fk=new Set(shuffle(trapsFor(v,k).map(firstForm)).filter(x=>norm(x)!==norm(right)).slice(0,2));
-      let g=0;while(fk.size<2&&g++<60){const o=firstForm(V[Math.random()*V.length|0][k]);if(o!=="—"&&norm(o)!==norm(right))fk.add(o);}
+      let g=0;while(fk.size<2&&g++<60){const o=firstForm(V[Math.random()*V.length|0][k]);if(o!=="—"&&!okForms(v,k).includes(norm(o)))fk.add(o);}
       const opts3=shuffle([right,...fk]);
       const wrap=document.createElement("div");wrap.className="bank";wrap.setAttribute("role","group");wrap.setAttribute("aria-label",FORMS[i][1]);
       wrap.innerHTML=opts3.map(o=>`<button type="button" aria-pressed="false" lang="en">${esc(o)}</button>`).join("");
@@ -1886,6 +2028,12 @@ function quizQ(){
   }
   $("qf").onsubmit=e=>{e.preventDefault();Q.checked?quizNext():quizCheck();};
 }
+// con el teclado abierto, la pregunta sube para que quepan el verbo, las casillas y «Comprobar»
+function fitQuiz(){
+  const vv=window.visualViewport;if((vv?vv.height:innerHeight)>=520||!$("qf")||Q.checked||$("p-write").classList.contains("hidden"))return;
+  $("p-write").scrollIntoView({block:"start"});
+}
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>setTimeout(fitQuiz,60));
 function quizCheck(){
   const{v}=Q.cur;let all=true,anyBad=false,firstHint="",wrongForms=[];
   FORMS.forEach(([k],i)=>{
@@ -1894,7 +2042,7 @@ function quizCheck(){
     inp.readOnly=true;
     if(ok){inp.classList.add("ok");return;}
     all=false;wrongForms.push([k,FORMS[i][1]]);const h=hint(v,k,inp.value);
-    const near=h.startsWith("Casi");
+    const near=isNear(h);
     if(near)inp.classList.add("near");else{inp.classList.add("bad");anyBad=true;inp.parentElement.classList.add("shake");}
     if(!firstHint)firstHint=h;
     $("s"+i).className="fix"+(near?" near":"");
@@ -1902,10 +2050,10 @@ function quizCheck(){
   });
   let res=all?true:(anyBad?false:"near");
   if(res===true&&(Q.hl>0||Q.assist))res="help";
-  Q.checked=true;mark(v,res==="help"?"near":res);if(res!=="near")tone(res===true||res==="help");
+  Q.checked=true;mark(v,res==="help"?"near":res,"w");saveQ();if(res!=="near")tone(res===true||res==="help");
   if(res===true||res==="help"){Q.ok++;trainOf(v);if(res==="help")(Q.helped=Q.helped||[]).push(v);}else if(res==="near")(Q.near=Q.near||[]).push(v);else Q.wrong.push(v);
   const m=$("qMsg");m.className="say "+(res===true||res==="help"?"ok":res==="near"?"near":"bad");
-  m.textContent=res==="help"?"¡Bien! Con ayuda no sube de nivel: la próxima, sin pista.":res===true?cheer():res==="near"?"¡Casi! Revisa la escritura y compara con la forma correcta.":(firstHint||"Mira la forma correcta y compárala con tu respuesta.");
+  m.textContent=res==="help"?"¡Bien! Con ayuda no sube de nivel: la próxima, sin pista.":res===true?cheer():res==="near"?(firstHint.startsWith("También")?firstHint:"¡Casi! Revisa la escritura y compara con la forma correcta."):(firstHint||"Mira la forma correcta y compárala con tu respuesta.");
   $("qEx").innerHTML=exHTML(v);$("qEx").classList.remove("hidden");
   if(wrongForms.length&&Q.mode!=="examen"){
     const area=document.createElement("div");
@@ -1926,13 +2074,15 @@ function quizCheck(){
 function box_lock(){document.querySelectorAll("#p-write .bank button").forEach(b=>b.disabled=true);}
 function quizNext(){Q.checked=false;Q.i++;quizQ();}
 function quizEnd(){
+  dropQ();
   const n=Q.list.length,nNear=(Q.near||[]).length,nota=Math.round((Q.ok+nNear/2)/n*100)/10;
   if(Q.mode==="hoy"){
+    if(!Q.fam){const t=dayKey();S.hoy=S.hoy||{};if(S.hoy.last!==t){S.hoy.last=t;S.hoy.days=(S.hoy.days||0)+1;save();}}
     $("p-write").innerHTML=`<div class="center"><div class="grade" style="font-size:64px" aria-hidden="true">⭐</div>
-      <h2>${Q.fam?"¡Familia repasada!":"¡Hecho por hoy!"}</h2><p>${Q.ok} de ${n} verbos completos${(Q.helped||[]).length?` · ${Q.helped.length} con ayuda`:""}${nNear?` · ${nNear} con fallo de una letra`:""}</p>
+      <h2>${Q.fam?"¡Familia repasada!":"¡Hecho por hoy!"}</h2><p>${Q.ok} de ${n} verbos completos${(Q.helped||[]).length?` · ${Q.helped.length} con ayuda`:""}${nNear?` · ${nNear} casi bien`:""}</p>
       ${(Q.wrong.length||nNear)?`<h3 style="font-size:17px;margin-top:10px">Para mirar otra vez</h3><div class="misses">${[...Q.wrong,...(Q.near||[])].map(v=>rowHTML(v,false)).join("")}</div>`:""}
-      <div class="pick"><button class="btn v" id="again">${Q.fam?"Repetir la familia":"Otros "+n+" verbos"}</button><button class="btn w" id="toHome">Inicio</button></div></div>`;
-    $("again").onclick=()=>{HOYLIST=Q.fam?shuffle(Q.list):null;HOYNAME=Q.fam?Q.title:null;quizStart("hoy");};
+      <div class="pick"><button class="btn v" id="again">${Q.fam?"Repetir la familia":"Otros 5 verbos"}</button><button class="btn w" id="toHome">Inicio</button></div></div>`;
+    $("again").onclick=()=>{HOYLIST=Q.fam?shuffle(Q.list):pickToday(5,Q.list);HOYNAME=Q.fam?Q.title:null;quizStart("hoy");};
     $("toHome").onclick=()=>go("inicio");
     if(Q.ok===n)confetti();
     return;
@@ -1942,7 +2092,7 @@ function quizEnd(){
   const col=nota>=9?"var(--ok-x)":nota>=7?"var(--inf-x)":nota>=5?"var(--ink)":"var(--bad-x)";
   $("p-write").innerHTML=`<div class="center">
     <p style="margin:0 auto">Tu nota</p><div class="grade" style="color:${col}">${String(nota).replace(".",",")}</div>
-    <h2>${msg}</h2><p>${Q.ok} de ${n} verbos completos${nNear?` · ${nNear} con fallo de una letra (medio punto cada uno)`:""}</p>
+    <h2>${msg}</h2><p>${Q.ok} de ${n} verbos completos${nNear?` · ${nNear} casi bien (medio punto cada uno)`:""}</p>
     ${nNear?`<h3 style="font-size:17px;margin-top:10px">Casi: revisa la ortografía</h3><div class="misses">${Q.near.map(v=>rowHTML(v,false)).join("")}</div>`:""}
     ${Q.wrong.length?`<h3 style="font-size:17px;margin-top:10px">Para repasar</h3><div class="misses">${Q.wrong.map(v=>rowHTML(v,false)).join("")}</div>`:""}
     <div class="pick"><button class="btn v" id="again">${Q.mode==="fallos"?"Seguir repasando":"Hacer otro examen"}</button>${Q.wrong.length&&Q.mode!=="fallos"?`<button class="btn w" id="toRev">Repasar fallos</button>`:""}</div></div>`;
@@ -1960,10 +2110,12 @@ function choiceQ(){
   const k=Math.random()<.5?"past":"part";
   const right=v[k];
   const fake=new Set();
-  const other=k==="past"?v.part:v.past;if(norm(other)!==norm(right))fake.add(other);
-  const reg=[...regular(v.inf)][0];if(!opts(right).includes(reg))fake.add(reg);
+  const bad=x=>x&&x!=="—"&&!opts(x).some(y=>okForms(v,k).includes(y));
+  const other=k==="past"?v.part:v.past;if(bad(other))fake.add(other);
+  if(S.traps)fake.add(regularED(v.inf));else if(bad(v.inf)&&Math.random()<.5)fake.add(v.inf);
+  const nr=nearForms(v,k);if(nr.length)fake.add(pick(nr));
   const all=V.filter(x=>x.part!=="—");
-  let guard=0;while(fake.size<3&&guard++<80){const o=all[Math.random()*all.length|0][k];if(norm(o)!==norm(right))fake.add(o);}
+  let guard=0;while(fake.size<3&&guard++<80){const o=all[Math.random()*all.length|0][k];if(bad(o))fake.add(o);}
   const choices=shuffle([right,...[...fake].slice(0,3)]);
   $("chCount").textContent=`Pregunta ${C.n+1}`;
   $("chScore").textContent=`${C.ok} aciertos · 🔥 ${S.streak}`;
@@ -2054,24 +2206,32 @@ function misspell(w){
   const ok=c.filter(x=>x&&x!==w&&!V.some(v=>[v.inf,v.past,v.part].some(f=>opts(f).includes(x))));
   return ok.length?pick(ok):null;
 }
-function trapsFor(v,k){            // respuestas falsas creíbles para v[k]
-  const t=new Set();const right=opts(v[k]);
-  regular(v.inf).forEach(r=>t.add(r));
+// las formas de otros verbos que más se parecen a v[k]: bought / brought, felt / fell
+function nearForms(v,k,n=3){
+  const w=norm(firstForm(v[k])),ok=okForms(v,k),own=[v.inf,v.past,v.part].flatMap(opts);
+  return [...new Set(V.filter(x=>x!==v&&x[k]!=="—").map(x=>firstForm(x[k])))].filter(x=>!ok.includes(norm(x))&&!own.includes(norm(x)))
+    .map(x=>[lev(norm(x),w),x]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
+}
+// Respuestas falsas creíbles para v[k]. Las que no existen (swimmed) o están mal escritas, solo con S.traps
+function trapsFor(v,k){
+  const t=new Set(),right=okForms(v,k);
   const other=k==="past"?v.part:v.past;if(other!=="—")t.add(firstForm(other));
   t.add(v.inf);
-  const ms=misspell(norm(firstForm(v[k])));if(ms)t.add(ms);
+  if(S.traps){t.add(regularED(v.inf));const ms=misspell(norm(firstForm(v[k])));if(ms)t.add(ms);}
+  else t.add(pick(nearForms(v,k)));
   return [...t].filter(x=>!right.includes(norm(x)));
 }
 function makeTrap(v){
-  const f=[v.inf,v.past,v.part];const o=[];
-  if(!S.traps){const k=v.part==="—"?"past":pick(["past","part"]),i=k==="past"?1:2; const alternatives=V.flatMap(x=>[firstForm(x.inf),firstForm(x.past),firstForm(x.part)]).filter(x=>x!=="—"&&!opts(v[k]).includes(norm(x)));f[i]=pick(alternatives);return f;}
-  const k=v.part==="—"?"past":pick(["past","part"]);const i=k==="past"?1:2;
-  const reg=[...regular(v.inf)].filter(r=>!opts(v[k]).includes(r));
-  if(reg.length)o.push(()=>{f[i]=pick(reg);});
-  const ms=misspell(norm(firstForm(v[k])));if(ms){o.push(()=>{f[i]=ms;});o.push(()=>{f[i]=ms;});}
-  if(v.part!=="—"&&norm(v.past)!==norm(v.part))o.push(()=>{f[1]=v.part;f[2]=v.past;});
-  if(v.part!=="—"&&norm(v.inf)!==norm(v.part))o.push(()=>{f[2]=v.inf;});
-  if(!o.length)o.push(()=>{f[1]=v.inf+"ed";});
+  const f=[v.inf,v.past,v.part],o=[];
+  const k=v.part==="—"?"past":pick(["past","part"]),i=k==="past"?1:2,ok=okForms(v,k);
+  if(v.part!=="—"&&!okForms(v,"part").includes(norm(v.past))&&norm(v.past)!==norm(v.part))o.push(()=>{f[1]=v.part;f[2]=v.past;});
+  if(!ok.includes(norm(v.inf)))o.push(()=>{f[i]=v.inf;});
+  o.push(()=>{f[i]=pick(nearForms(v,k));});
+  if(S.traps){
+    const reg=regularED(v.inf),ms=misspell(norm(firstForm(v[k])));
+    if(!ok.includes(reg))o.push(()=>{f[i]=reg;});
+    if(ms)o.push(()=>{f[i]=ms;});
+  }
   pick(o)();return f;
 }
 
@@ -2144,7 +2304,7 @@ function gameIntro(id,rules,extra,onStart){
 function gameOver(id,big,label,val,lowerBetter,extra="",recKey=id){
   const G=GAME;if(G)G.running=false;
   const isNew=setRecord(recKey,val,lowerBetter);
-  const daily=completeDaily();checkAch();
+  const daily=DAILY&&!(val>0)?`<p>El reto de hoy sigue pendiente: consigue al menos un punto.</p>`:completeDaily();checkAch();
   const miss=G?[...G.missed.values()]:[];
   const g=GAMES.find(x=>x[0]===id);
   $("p-game").innerHTML=`<div class="center"><div class="gico" aria-hidden="true">${g[1]}</div>
@@ -2160,12 +2320,12 @@ function gameOver(id,big,label,val,lowerBetter,extra="",recKey=id){
 function renderGames(el=$("playInner")){
   DAILY=null;const d=dailyInfo(),done=(S.daily||{}).last===d.key,st=dailyStreak();
   const gd=GAMES.find(x=>x[0]===d.game);
-  el.innerHTML=`<div class="daily ${done?"done":""}"><div class="dl"><b>🗓️ Reto del día</b><span>${gd[1]} ${gd[2]} con 10 verbos de hoy</span><span class="ds">${done?"✅ Completado hoy":"Mañana habrá otro"} · 🔥 ${st} ${st===1?"día":"días"} seguidos</span></div>
+  el.innerHTML=`<div class="daily ${done?"done":""}"><div class="dl"><b>🗓️ Reto del día</b><span>${gd[1]} ${gd[2]} con 10 verbos de hoy</span><span class="ds">${done?"✅ Completado hoy":"Mañana habrá otro"} · 🔥 ${st===1?"1 día":st+" días seguidos"}</span></div>
       <button class="btn ${done?"w":"v"}" id="gDaily">${done?"Jugar otra vez":"Jugar el reto"}</button></div>
     <div class="pick" style="justify-content:flex-start;margin:0 0 14px"><button class="btn w" id="gQuick">🎲 Partida rápida</button></div>
     <div class="glist${gamesOpen?" open":""}" id="glist">${GAMES.map(([id,ico,name,desc,fmt],k)=>`<button class="gitem${k>=3?" more":""}" data-g="${id}"><span class="e" aria-hidden="true">${ico}</span><span><b>${name}</b><small>${desc}</small>${fmt?`<span class="gr">🏅 ${recText(id)}</span>`:""}</span></button>`).join("")}</div>
     <button class="showmore" id="gMore" aria-expanded="${gamesOpen}">${gamesOpen?"Ver menos ▴":`Ver los ${GAMES.length} juegos ▾`}</button>
-    <p class="tip">Los juegos usan el grupo de verbos elegido arriba. Tus aciertos cuentan para el muro (menos en Parejas y Duelo).</p>`;
+    <p class="tip">Los juegos usan el grupo de verbos elegido arriba. Tus aciertos suben los verbos hasta «casi» (menos en Parejas y Duelo); para dominarlos hay que escribirlos.</p>`;
   el.querySelectorAll(".gitem").forEach(b=>b.onclick=()=>go(b.dataset.g));
   el.querySelector("#gMore").onclick=e=>{gamesOpen=!gamesOpen;el.querySelector("#glist").classList.toggle("open",gamesOpen);e.currentTarget.textContent=gamesOpen?"Ver menos ▴":`Ver los ${GAMES.length} juegos ▾`;e.currentTarget.setAttribute("aria-expanded",gamesOpen);};
   el.querySelector("#gDaily").onclick=()=>{DAILY=d;go(d.game);};
@@ -2175,7 +2335,7 @@ function renderGames(el=$("playInner")){
 // ===== 2. Contrarreloj: correcto o trampa =====
 function playCrono(){
   const G=newGame("crono");
-  gameIntro("crono",["Verás un verbo con sus tres formas.","Pulsa <b style='color:var(--ok-x)'>✓ Correcto</b> si está bien o <b style='color:var(--bad-x)'>✗ Trampa</b> si hay algo mal. "+(S.traps?" Ojo con las faltas de ortografía.":"")+"","Con el teclado: flecha derecha = correcto, flecha izquierda = trampa.","Aciertos seguidos multiplican los puntos."+(PEN(3)?" Cada fallo resta "+String(PEN(3)).replace(".",",")+" segundos.":" Los fallos no restan tiempo.")],"",()=>S.tmode==="libre"?start():countdown(start));
+  gameIntro("crono",["Verás un verbo con sus tres formas.","Pulsa <b style='color:var(--ok-x)'>✓ Correcto</b> si está bien o <b style='color:var(--bad-x)'>✗ Trampa</b> si hay algo mal. "+(S.traps?" Ojo con las formas que no existen y las faltas.":"")+"","Con el teclado: flecha derecha = correcto, flecha izquierda = trampa.","Aciertos seguidos multiplican los puntos."+(PEN(3)?" Cada fallo resta "+String(PEN(3)).replace(".",",")+" segundos.":" Los fallos no restan tiempo.")],"",()=>S.tmode==="libre"?start():countdown(start));
   function start(){
     G.running=true;G.score=0;let combo=0,T0=TL(60),left=T0,item=null,lock=false,lastTick=Date.now();
     $("p-game").innerHTML=`<div class="ghud"><span>⭐ <b id="gScore">0</b></span><span id="gCombo"></span>${S.tmode==="libre"?`<button class="btn w" id="gFinish">Terminar</button><span class="hidden"><b id="gTime">${T0}</b></span>`:`<span>⏱️ <b id="gTime">${T0}</b> s</span>`}${pauseButton()}</div>
@@ -2255,34 +2415,32 @@ function playHangman(){
   gameIntro("ahorcado",["Te doy un verbo y te pido su pasado o su participio.","Adivínalo letra a letra. Cada letra que no está explota un globo 🎈. Tienes 6.","💡 La pista enseña una frase de ejemplo con el hueco, pero cuesta un globo.","Suma palabras seguidas sin perder."],"",start);
   function start(){
     G.running=true;G.score=0;let streak=0;
-    const kb=["qwertyuiop","asdfghjkl","zxcvbnm"];
     function word(){
       if(!G.running)return;
       const v=pick(gPool(x=>x.part!=="—")),k=askForm(v);const w=norm(firstForm(v[k]));
-      let miss=0,hinted=false;const got=new Set();
+      let miss=0,hinted=false,won=false;const got=new Set();
       $("p-game").innerHTML=`<div class="ghud"><span>🔤 Seguidas: <b>${streak}</b></span><span id="hBal" aria-label="Globos">🎈🎈🎈🎈🎈🎈</span></div>
         <div class="ask"><span class="es">${v.es}</span><div class="big" lang="en">${v.inf}</div><div class="how">¿Cuál es el <b style="color:var(--${k==="past"?"past":"part"}-x)">${FORMNAME[k]}</b>?</div></div>
         <div class="hword" id="hWord" lang="en" aria-live="polite"></div>
         <div class="hint" id="hHint"></div>
-        <div class="kbd" id="kbd">${kb.map(r=>`<div>${r.split("").map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>`).join("")}</div>
+        <div class="kbd" id="kbd">${[..."abcdefghijklmnopqrstuvwxyz"].map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>
         <div class="row-btns" style="margin-top:12px"><button class="btn w" id="hHintBtn">💡 Pista (cuesta un globo)</button></div>
-        <div class="say" id="hMsg" role="status" aria-live="polite"></div><div class="row-btns"><button class="btn w" id="hAudio" type="button">🔊 Escuchar frase completa (pista)</button><button class="btn v hidden" id="hNext" type="button">Siguiente</button></div>`;
+        <div class="say" id="hMsg" role="status" aria-live="polite"></div>`;
       const draw=()=>{$("hWord").innerHTML=[...w].map(c=>`<span class="${got.has(c)?"on":""}">${got.has(c)?c:"_"}</span>`).join("");};draw();
       const balloons=()=>{$("hBal").textContent="🎈".repeat(Math.max(0,6-miss))+"💥".repeat(Math.min(6,miss));};
       const lost=()=>{mark(v,false);missed(v);[...w].forEach(x=>got.add(x));draw();
         $("hMsg").className="say bad";$("hMsg").innerHTML=`Era <b lang="en">${v[k]}</b> <span class="esm">(${v.es})</span>`;buzz(false);
         G.running=false;GT(()=>gameOver("ahorcado",streak,"Palabras seguidas",streak,false),1800);};
       $("hHintBtn").onclick=()=>{
-        if(hinted||miss>=6||!G.running)return;hinted=true;miss++;balloons();$("hHintBtn").disabled=true;
-        const e=EX[v.inf];const s=e&&e[k==="past"?0:1];
-        $("hHint").innerHTML=s?`<span lang="en">${s.replace(/\*(.+?)\*/,(m,inner)=>inner.split(" ").map(t=>norm(t)===w?"___":t).join(" "))}</span>`:"";
+        if(won||hinted||miss>=6||!G.running)return;hinted=true;miss++;balloons();$("hHintBtn").disabled=true;
+        const g=gapSentence(v,k);$("hHint").innerHTML=g?`<span lang="en">${g.html.replace("@@GAP@@","___")}</span>`:"";
         if(miss>=6)lost();
       };
       const guess=c=>{
-        if(!G.running||got.has(c)||miss>=6)return;const b=$("kbd").querySelector(`[data-c="${c}"]`);if(!b||b.disabled)return;
+        if(won||!G.running||got.has(c)||miss>=6)return;const b=$("kbd").querySelector(`[data-c="${c}"]`);if(!b||b.disabled)return;
         b.disabled=true;
         if(w.includes(c)){got.add(c);b.classList.add("ok");draw();
-          if([...w].every(x=>got.has(x))){streak++;G.score=streak;mark(v,true);tone(true,streak);buzz(true);burst($("hWord"));speakForm(v,k);
+          if([...w].every(x=>got.has(x))){won=true;streak++;G.score=streak;mark(v,true);tone(true,streak);buzz(true);burst($("hWord"));speakForm(v,k);
             $("hMsg").className="say ok";$("hMsg").textContent=cheer();GT(word,1300);}}
         else{miss++;b.classList.add("bad");tone(false);balloons();if(miss>=6)lost();}
       };
@@ -2316,7 +2474,7 @@ function playDuel(){
       if(!G.running)return;done=false;locked=[false,false];$("dTrip").innerHTML="";[0,1].forEach(pp=>$("ds"+pp).classList.remove("locked"));
       const v=pick(P),k=askForm(v);
       const fakes=shuffle(trapsFor(v,k)).slice(0,2);
-      let g=0;while(fakes.length<2&&g++<40){const o=pick(V)[k];if(o!=="—"&&norm(o)!==norm(v[k])&&!fakes.includes(o))fakes.push(o);}
+      let g=0;while(fakes.length<2&&g++<40){const o=firstForm(pick(V)[k]);if(o!=="—"&&!okForms(v,k).includes(norm(o))&&!fakes.includes(o))fakes.push(o);}
       q={v,k,ch:shuffle([v[k],...fakes])};
       [0,1].forEach(p=>{$("ds"+p).innerHTML=`<div class="dname">${esc(n[p])} · <b>${pts[p]}</b>/${target}</div><div class="dq"><span lang="en">${v.inf}</span> → <span style="color:var(--${k==="past"?"past":"part"}-x)">${k==="past"?"past":"participle"}</span><small class="des">${v.es}</small></div>
         <div class="dopts" lang="en">${q.ch.map(c=>`<button class="opt" data-p="${p}">${c}</button>`).join("")}</div>`;});
@@ -2373,7 +2531,7 @@ function makeDraggable(el,zoneSel,onDrop,onTap){
 // ===== 7. Une las tres formas =====
 function playLink(){
   const G=newGame("unir");
-  gameIntro("unir",["En el tablero hay fichas con las formas de 3 verbos, mezcladas.","Une con el dedo las tres formas de un verbo <b>en orden</b>: infinitivo → pasado → participio. También puedes tocarlas una a una.","Cada verbo unido suma un punto. "+(S.tmode==="libre"?"Sin límite de tiempo: pulsa Terminar cuando quieras.":"Tienes "+TL(60)+" segundos.")],"",()=>S.tmode==="libre"?start():countdown(start));
+  gameIntro("unir",["En el tablero hay fichas con las formas de 3 verbos, mezcladas.","Une con el dedo las tres formas de un verbo <b>en orden</b>: infinitivo → pasado → participio. También puedes tocarlas una a una; si te equivocas, toca la ficha otra vez para soltarla.","Cada verbo unido suma un punto. "+(S.tmode==="libre"?"Sin límite de tiempo: pulsa Terminar cuando quieras.":"Tienes "+TL(60)+" segundos.")],"",()=>S.tmode==="libre"?start():countdown(start));
   function start(){
     G.running=true;G.score=0;let T0=TL(60),left=T0,lastTick=Date.now(),path=[],board=[],drawing=false,combo=0;
     $("p-game").innerHTML=`<div class="ghud"><span>🔗 <b id="gScore">0</b></span><span id="gCombo"></span>${S.tmode==="libre"?`<button class="btn w" id="gFinish">Terminar</button><span class="hidden"><b id="gTime">${T0}</b></span>`:`<span>⏱️ <b id="gTime">${T0}</b> s</span>`}${pauseButton()}</div>
@@ -2425,11 +2583,12 @@ function playLink(){
     const lg=$("lg");
     gOn(lg,"pointerdown",e=>{if(!G.running||G.paused)return;const t=e.target.closest(".ltile");if(!t)return;
       e.preventDefault();drawing=true;try{lg.setPointerCapture(e.pointerId);}catch(_){}
-      const i=+t.dataset.i;if(path.length&&path[path.length-1]===i)return;add(i);});
-    gOn(lg,"pointermove",e=>{if(!drawing)return;const t=under(e.clientX,e.clientY,".ltile");if(t)add(+t.dataset.i);});
-    const stop=()=>{drawing=false;};
-    gOn(lg,"pointerup",stop);gOn(lg,"pointercancel",stop);
-    gOn(lg,"keydown",e=>{const t=e.target.closest(".ltile");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();add(+t.dataset.i);}});
+      const i=+t.dataset.i,at=path.indexOf(i);undo=at;if(at<0)add(i);});
+    gOn(lg,"pointermove",e=>{if(!drawing)return;const t=under(e.clientX,e.clientY,".ltile");if(!t)return;const i=+t.dataset.i;if(!path.includes(i)){undo=-1;add(i);}});
+    let undo=-1; // tocar una ficha ya elegida la suelta, y las que van detrás
+    const stop=()=>{if(drawing&&undo>=0&&undo<path.length){path=path.slice(0,undo);draw();}undo=-1;drawing=false;};
+    gOn(lg,"pointerup",stop);gOn(lg,"pointercancel",()=>{undo=-1;drawing=false;});
+    gOn(lg,"keydown",e=>{const t=e.target.closest(".ltile");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const i=+t.dataset.i,at=path.indexOf(i);if(at<0)add(i);else{path=path.slice(0,at);draw();}}});
     gOn(window,"resize",draw);
     GI(()=>{if(!G.running)return;const now=Date.now();if(!G.paused&&S.tmode!=="libre")left-=(now-lastTick)/1000;lastTick=now;
       $("gTime").textContent=Math.max(0,Math.ceil(left));$("gBar").style.width=Math.max(0,left/T0*100)+"%";
@@ -2446,7 +2605,7 @@ function playTower(){
   function start(){
     G.running=true;G.score=0;let lives=3,cur=null,slots=[null,null,null],lock=false;
     $("p-game").innerHTML=`<div class="ghud"><span>🧱 Pisos: <b id="gScore">0</b></span><span id="gLives" aria-label="Vidas">${lives3(3)}</span></div>
-      <div class="tower" id="tw" aria-label="Tu torre"></div>
+      <div class="tower" id="tw" role="group" aria-label="Tu torre"></div>
       <div class="ask"><span class="es" id="tEs"></span><div class="how">Pon cada forma en su sitio</div></div>
       <div class="tslots" id="ts">${FORMS.map(([k,l,c],i)=>`<button class="tslot ${c}" data-s="${i}" aria-label="${l}: vacío"><small>${l}</small><span></span></button>`).join("")}</div>
       <div class="tpool" id="tp" lang="en"></div>
@@ -2526,9 +2685,9 @@ function playGap(){
       $("hs").innerHTML=g.html.replace("@@GAP@@",`<span class="gap" id="gap" tabindex="-1">&nbsp;</span> <small class="gapv">(${v.inf})</small>`)+(g.es?`<span class="hes" lang="es">${g.es}</span>`:"");
       // trampa principal: la otra forma del mismo verbo; luego -ed, infinitivo o faltas
       const other=k==="past"?v.part:v.past;const fakes=[];
-      if(other!=="—"&&!opts(v[k]).includes(norm(firstForm(other))))fakes.push(firstForm(other));
-      const candidates=S.traps?trapsFor(v,k):[v.inf,...V.flatMap(x=>[firstForm(x.past),firstForm(x.part)])];
-      shuffle(candidates).forEach(t=>{if(fakes.length<2&&t!=="—"&&!opts(v[k]).includes(norm(t))&&!fakes.some(x=>norm(x)===norm(t)))fakes.push(t);});
+      if(other!=="—"&&!okForms(v,k).includes(norm(firstForm(other))))fakes.push(firstForm(other));
+      const candidates=[...shuffle(trapsFor(v,k)),...shuffle(nearForms(v,k,6))];
+      candidates.forEach(t=>{if(fakes.length<2&&t!=="—"&&!okForms(v,k).includes(norm(t))&&!fakes.some(x=>norm(x)===norm(t)))fakes.push(t);});
       const chips=shuffle([firstForm(v[k]),...fakes.slice(0,2)]);
       $("hc").innerHTML=chips.map(c=>`<button class="hchip">${c}</button>`).join("");
       [...$("hc").children].forEach(b=>makeDraggable(b,".gap",()=>answer(b),()=>answer(b)));
@@ -2562,6 +2721,7 @@ function playTranslate(){
       <div class="say" id="tMsg" role="status" aria-live="polite"></div>`;
     wirePause();G.onResume=()=>{lastTick=Date.now();};
     const P=gPool();
+    const means=v=>v.es.replace(/\(.*?\)/g,"").split(",").map(x=>x.trim());
     const FLBL={inf:"infinitive",past:"past",part:"participle"};
     function newRound(){
       round++;done=0;sel=null;
@@ -2570,8 +2730,8 @@ function playTranslate(){
       for(const v of shuffle(P.length>=5?P:V)){
         const k=v.part==="—"?pick(["inf","past"]):pick(["inf","past","part"]);
         const w=norm(firstForm(v[k]));
-        if(seenEs.has(v.es)||seenEn.has(w)||V.some(o=>o!==v&&[o.inf,o.past,o.part].some(f=>opts(f).includes(w))))continue;
-        seenEs.add(v.es);seenEn.add(w);pickV.push({v,k,w:firstForm(v[k])});if(pickV.length===5)break;
+        if(means(v).some(m=>seenEs.has(m))||seenEn.has(w)||V.some(o=>o!==v&&[o.inf,o.past,o.part].some(f=>opts(f).includes(w))))continue;
+        means(v).forEach(m=>seenEs.add(m));seenEn.add(w);pickV.push({v,k,w:firstForm(v[k])});if(pickV.length===5)break;
       }
       pairs=pickV;
       const enLeft=round%2===1;
@@ -2597,7 +2757,7 @@ function playTranslate(){
       if(ok){
         done++;combo++;G.score++;$("gScore").textContent=G.score;$("gCombo").textContent=combo>=3?`🔥 ${combo}`:"";
         a.classList.add("ok");b.classList.add("ok");a.disabled=b.disabled=true;lineBetween(a,b,"ok");
-        mark(p.v,true);tone(true,combo);buzz(true);burst(b);sayText(p.k==="inf"||p.w!=="read"?p.w:"red");
+        mark(p.v,true,"m");tone(true,combo);buzz(true);burst(b);sayText(p.k==="inf"||p.w!=="read"?p.w:"red");
         $("tMsg").className="say ok";$("tMsg").innerHTML=`<span lang="en">${p.v.inf} – ${p.v.past} – ${p.v.part}</span> <span class="esm">(${p.v.es})</span>`;
         if(done===5)GT(newRound,700);
       }else{
@@ -2667,7 +2827,7 @@ const ACH=[
 ];
 function checkAch(silent){
   const got=[];
-  ACH.forEach(([id,ico,name,,test])=>{if(!S.ach[id]&&test()){S.ach[id]=new Date().toISOString().slice(0,10);got.push(ico+" "+name);}});
+  ACH.forEach(([id,ico,name,,test])=>{if(!S.ach[id]&&test()){S.ach[id]=dayKey();got.push(ico+" "+name);}});
   if(got.length){save();if(!silent){tone("ach");got.forEach((g,i)=>setTimeout(()=>toast("Nuevo logro: "+g,3200),i*1200));}}
   const n=ACH.filter(a=>S.ach[a[0]]).length;
   $("achN").textContent=n+"/"+ACH.length;$("achBtn").setAttribute("aria-label",`Logros: ${n} de ${ACH.length}`);
@@ -2683,6 +2843,7 @@ function renderAch(){
 // ---------- ajustes ----------
 const ACC={GB:"Reino Unido",US:"Estados Unidos",AU:"Australia",IE:"Irlanda",IN:"India",ZA:"Sudáfrica",NZ:"Nueva Zelanda",CA:"Canadá"};
 let confirmReset=false,allVoices=false;
+const hasPrev=()=>{try{return !!localStorage.getItem(PREV);}catch(e){return false;}};
 function renderSettings(){
   const cur=pickVoice();
   const sorted=[...VOICES].sort((a,b)=>(isGB(b)-isGB(a))||(!!FEMALE.test(b.name)-!!FEMALE.test(a.name))||a.name.localeCompare(b.name));
@@ -2708,8 +2869,8 @@ function renderSettings(){
     <p style="margin:10px 0 14px">Con más tiempo no cuentan los récords de esos juegos.</p>
     <button class="switch" id="autoSw" role="switch" aria-checked="${!!S.autonext}"><i></i>Pasar sola a la siguiente pregunta: ${S.autonext?"Sí":"No"}</button>
     <p style="margin:6px 0 14px">Si está en «No», tú pulsas «Siguiente» cuando termines de leer.</p>
-    <button class="switch" id="trapSw" role="switch" aria-checked="${!!S.traps}"><i></i>Trampas de ortografía: ${S.traps?"Sí":"No"}</button>
-    <p style="margin:6px 0 0">Mezclan formas mal escritas entre las respuestas. Mejor dejarlo en «No» para no memorizar faltas.</p></div>
+    <button class="switch" id="trapSw" role="switch" aria-checked="${!!S.traps}"><i></i>Trampas inventadas: ${S.traps?"Sí":"No"}</button>
+    <p style="margin:6px 0 0">Mezclan entre las respuestas formas que no existen (swimmed) o mal escritas. Mejor dejarlo en «No» para no memorizar faltas.</p></div>
   <div class="set"><h3>Sonidos</h3><p>Un pequeño sonido al acertar, al fallar y al conseguir un logro. En iPhone no suenan con el interruptor de silencio activado.</p>
     <button class="switch" id="sndSw" role="switch" aria-checked="${!S.mute}"><i></i>${S.mute?"Desactivados":"Activados"}</button></div>
   <div class="set"><h3>Voz</h3><p>Las voces en inglés de este dispositivo. Primero salen las británicas. Ahora: <b>${cur?esc(cur.name):"ninguna"}</b>.</p>
@@ -2728,6 +2889,7 @@ function renderSettings(){
     <p id="updMsg" role="status" style="margin-top:8px">La app lo comprueba sola cada vez que la abres o vuelves a ella.</p></div>
   <div class="set"><h3>Copia de seguridad</h3><p>Tu progreso se guarda solo en este dispositivo. Copia el código y guárdalo (por ejemplo, envíatelo por WhatsApp) para recuperarlo si cambias de móvil o se borra la app.</p>
     <div class="pick" style="justify-content:flex-start"><button class="btn v" id="bkCopy">Copiar mi código</button><button class="btn w" id="bkShow">Restaurar desde un código</button></div>
+    ${hasPrev()?`<div class="pick" style="justify-content:flex-start;margin-top:10px"><button class="btn w" id="bkPrev">↩︎ Volver a lo de antes de restaurar</button></div>`:""}
     <div id="bkArea"></div></div>
   <div class="set"><h3>Empezar de cero</h3><p>Borra los verbos dominados, las rachas y los logros. Útil antes de un nuevo trimestre.</p>
     ${confirmReset?`<div class="confirm"><p>¿Seguro? Se borrarán ${nM} verbos dominados y ${nA} logros. No se puede deshacer.</p><div class="pick" style="justify-content:flex-start"><button class="btn r" id="rsYes">Sí, borrar mi progreso</button><button class="btn w" id="rsNo">Cancelar</button></div></div>`:`<button class="btn w" id="rsAsk">Borrar mi progreso</button>`}</div>`;
@@ -2749,27 +2911,46 @@ function renderSettings(){
     $("bkArea").innerHTML=`<textarea class="code" readonly aria-label="Tu código de copia de seguridad">${code}</textarea><p style="margin-top:8px">${copied?"✅ Código copiado. Pégalo donde quieras guardarlo.":"Selecciona el código y cópialo."}</p>`;
     if(!copied)$("bkArea").querySelector("textarea").select();
   };
+  if($("bkPrev"))$("bkPrev").onclick=undoRestore;
   $("bkShow").onclick=()=>{
     $("bkArea").innerHTML=`<textarea class="code" id="bkIn" placeholder="Pega aquí tu código (empieza por IV1:)" aria-label="Pega tu código"></textarea><div class="pick" style="justify-content:flex-start;margin-top:10px"><button class="btn g" id="bkGo">Restaurar</button></div><p id="bkMsg" role="status"></p>`;
-    $("bkGo").onclick=()=>{const r=readCode($("bkIn").value);$("bkMsg").textContent=r;};
+    $("bkGo").onclick=()=>askRestore($("bkIn").value);
   };
   if(confirmReset){
-    $("rsYes").onclick=()=>{const keep={theme:S.theme,mute:S.mute,voice:S.voice,textSize:S.textSize,easy:S.easy,ipa:S.ipa,hl:S.hl,mineOpen:S.mineOpen,tmode:S.tmode,traps:S.traps,autonext:S.autonext,seenVersion:S.seenVersion,iosTipDone:S.iosTipDone};S=Object.assign(FRESH(),keep);save();confirmReset=false;stats();checkAch(true);renderSettings();toast("Progreso borrado. ¡A por ello!");};
+    $("rsYes").onclick=()=>{const keep={theme:S.theme,mute:S.mute,voice:S.voice,textSize:S.textSize,easy:S.easy,ipa:S.ipa,hl:S.hl,mineOpen:S.mineOpen,tmode:S.tmode,traps:S.traps,autonext:S.autonext,seenVersion:S.seenVersion,iosTipDone:S.iosTipDone};S=Object.assign(FRESH(),keep);S.intro=1;dropQ();save();confirmReset=false;stats();checkAch(true);renderSettings();toast("Progreso borrado. ¡A por ello!");};
     $("rsNo").onclick=()=>{confirmReset=false;renderSettings();};
   }else $("rsAsk").onclick=()=>{confirmReset=true;renderSettings();$("rsNo").focus();};
 }
 function makeCode(){
-  const d={lv:S.lv,streak:S.streak,best:S.best,ach:S.ach,ok:S.ok,exams:S.exams,bestGrade:S.bestGrade,everFailed:S.everFailed,rec:S.rec,games:S.games,daily:S.daily};
+  const d={lv:S.lv,streak:S.streak,best:S.best,ach:S.ach,ok:S.ok,exams:S.exams,bestGrade:S.bestGrade,everFailed:S.everFailed,rec:S.rec,games:S.games,daily:S.daily,d:S.d,hoy:S.hoy};
   return "IV1:"+btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
+// lee el código sin tocar nada: devuelve el progreso ya revisado o el motivo por el que no vale
 function readCode(txt){
+  const t=txt.trim();if(!t.startsWith("IV1:"))return {err:"Ese código no es válido: debe empezar por IV1:"};
   try{
-    const t=txt.trim();if(!t.startsWith("IV1:"))return "Ese código no es válido: debe empezar por IV1:";
     const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));
-    if(typeof d.lv!=="object")throw 0;
-    Object.assign(S,d);save();stats();checkAch(true);
-    return `✅ Progreso restaurado: ${nMastered()} verbos dominados y ${Object.keys(S.ach).length} logros.`;
-  }catch(e){return "No se ha podido leer el código. Comprueba que lo has pegado entero.";}
+    if(!isObj(d)||!isObj(d.lv))throw 0;
+    return {d:cleanProgress(d)};
+  }catch(e){return {err:"No se ha podido leer el código. Comprueba que lo has pegado entero. Tu progreso sigue como estaba."};}
+}
+const PREV=KEY+"-antes";
+const countM=l=>Object.values(l).filter(x=>x===4).length;
+const countP=l=>Object.values(l).filter(x=>x>0).length;
+function applyProgress(d,keepPrev){
+  if(keepPrev)try{localStorage.setItem(PREV,JSON.stringify(cleanProgress(S)));}catch(e){}
+  delete S.daily;Object.assign(S,{hoy:{}},d);dropQ();save();stats();checkAch(true);
+}
+function undoRestore(){
+  try{const p=JSON.parse(localStorage.getItem(PREV));if(!isObj(p)||!isObj(p.lv))return;applyProgress(cleanProgress(p));localStorage.removeItem(PREV);renderSettings();toast("Has recuperado el progreso de antes");}catch(e){}
+}
+function askRestore(txt){
+  const r=readCode(txt);if(r.err){$("bkMsg").textContent=r.err;return;}
+  const f=l=>`${countP(l)} verbos practicados y ${countM(l)} dominados`;
+  confirmDialog("¿Restaurar esta copia?",`La copia tiene ${f(r.d.lv)}. Ahora tienes ${f(S.lv)}. La copia sustituye a lo de ahora; luego podrás volver atrás.`,"Restaurar","Cancelar",()=>{
+    applyProgress(r.d,true);renderSettings();
+    toast(`Progreso restaurado: ${nMastered()} verbos dominados`,8000,{label:"Deshacer",fn:undoRestore});
+  });
 }
 
 // ---------- confeti (solo al sacar buena nota) ----------
@@ -2785,6 +2966,8 @@ function confetti(){
 
 // ---------- versión, actualizaciones y modo sin conexión ----------
 const CHANGELOG={
+  51:["⭐ «Hoy» mezcla los verbos que toca repasar con alguno nuevo, de todos los grupos, y te dice cuándo está hecho.","🌳 Un verbo queda dominado cuando lo escribes bien, sin ayuda, en dos días distintos. Los que ya tenías dominados se quedan: volverán de vez en cuando para repasarlos.","✍️ Al corregir, distingue una errata de confundirte de verbo: «brought es de bring».","🃏 Tarjetas de 10 en 10, con resumen al final. Primero se gira la tarjeta y luego dices si te lo sabías.","⏸ Si se cierra la app en mitad de un examen o repaso, puedes seguir donde lo dejaste.","🔊 Familias completas: los 88 verbos, cada uno en su sitio."],
+  50:["💬 Nuevo modo «Frases»: elige la forma correcta dentro de una frase.","⏱️ Ajustes → Ritmo: «Sin límite» de tiempo en los juegos.","🔁 «Practicar otra vez» después de un fallo."],
   49:["💡 Botón «Pista» al escribir: primero la primera letra y luego la mitad. En «Hoy», los dos primeros verbos se contestan tocando la forma correcta.","📖 «Las tres formas» ahora va en pasos cortos, con «Atrás» y «Siguiente».","👆 Las pastillas del muro de «Mi progreso» son más grandes para tocarlas mejor.","🔤 Con tamaño de letra Grande, Estudiar ya no parte las palabras por la mitad."],
   48:["🎨 Más contraste al marcar lo que cambia en modo oscuro y un mensaje de «Casi» más corto."],
   47:["⭐ Botón «Hoy»: 5 verbos, unos 3 minutos, sin prisa. La portada es más corta: lo demás está en «Elegir yo qué practicar».","✍️ Si fallas solo una letra, sale «¡Casi!»: no pierdes la racha ni bajas de nivel, y en el examen cuenta medio punto.","🎨 Se marca la parte que cambia (s<u>a</u>ng) y las pronunciaciones escritas salen ocultas. Letra más espaciada y, si quieres, «Letra fácil de leer».","⏱️ Ajustes → Ritmo: más tiempo en los juegos con cuenta atrás, sin trampas de ortografía y «Siguiente» a tu ritmo en Elegir.","🔊 Nuevas «Familias» de verbos que suenan y se escriben parecido."],
@@ -2823,13 +3006,17 @@ async function checkUpdate(){
   try{
     const v=await IK.versionPublicada();const version=Number(v);
     if(v&&version>APP_VERSION){
-      const idle=Date.now()-lastTouch>120000||Date.now()-loadedAt<6000;
+      // nunca se corta un examen, un repaso o una partida; y solo se intenta sola una vez (con mala cobertura se quedaría recargando)
+      const working=(GAME&&GAME.running)||(["examen","fallos","hoy","escribir"].includes(view)&&Q.list&&Q.mode&&(Q.mode==="escribir"||Q.i<Q.list.length));
+      let tried=false;try{tried=sessionStorage.getItem("verbos-upd")===String(version);}catch(e){}
+      const idle=!working&&!tried&&(Date.now()-lastTouch>120000||Date.now()-loadedAt<6000);
       if(idle)doUpdate(version);else showUpdBar(version);
     }
   }catch(e){}
   checking=false;
 }
 function doUpdate(version){
+  try{sessionStorage.setItem("verbos-upd",String(version));}catch(e){}
   toast(`Actualizando a la versión ${version}…`,5000);
   setTimeout(()=>{const u=new URL(location.href);u.searchParams.set("v",version);location.replace(u.toString());},900);
 }
@@ -2858,16 +3045,9 @@ function showNews(todas){
   $("newsOk").onclick=close;m.onclick=e=>{if(e.target===m)close();};
   $("newsOk").focus();
 }
-function iosTip(){
-  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
-  if(!ios||standalone||S.iosTipDone)return;
-  const d=document.createElement("div");d.className="iostip";
-  d.innerHTML=`<div class="ico" aria-hidden="true">📲</div><div><b>Instálala en tu iPhone</b><p>Pulsa el botón Compartir de Safari y elige «Añadir a pantalla de inicio». Así se abre como una app, funciona sin internet y tu progreso queda más seguro. Hazlo antes de empezar: lo que practiques en Safari no pasa a la app.</p></div><button id="iosX">Entendido</button>`;
-  $("v-home").prepend(d);
-  $("iosX").onclick=()=>{S.iosTipDone=true;save();d.remove();};
-}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(syncS())stats();checkUpdate();}});
+addEventListener("storage",e=>{if(e.key===KEY&&e.newValue&&syncS()){stats();applyTheme();}});
+if(BROKEN)toast("No se ha podido leer tu progreso guardado. Lo hemos apartado sin borrarlo; si tienes un código de copia, restáuralo.",12000,{label:"Ajustes",fn:()=>go("ajustes")});
 addEventListener("pageshow",checkUpdate);
 setInterval(checkUpdate,10*60*1000);
 function netState(){$("offline").classList.toggle("hidden",navigator.onLine);}
